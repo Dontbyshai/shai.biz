@@ -116,16 +116,16 @@ const icon = kind === "icon" && img ? { src: img.src, alt: img.alt[locale], pixe
 
 <style>
   .article {
-    max-width: 1180px;
+    max-width: 73.75rem;
   }
   .back {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: .375rem;
     color: var(--muted);
-    padding: 6px 10px 6px 8px;
-    margin-left: -8px;
-    border-radius: 8px;
+    padding: .375rem .625rem .375rem .5rem;
+    margin-left: -.5rem;
+    border-radius: .5rem;
     transition:
       color 0.2s,
       background 0.2s;
@@ -135,11 +135,11 @@ const icon = kind === "icon" && img ? { src: img.src, alt: img.alt[locale], pixe
     background: var(--tile);
   }
   .head {
-    margin: 26px 0 30px;
+    margin: 1.625rem 0 1.875rem;
   }
   .meta {
     display: flex;
-    gap: 10px;
+    gap: .625rem;
     color: var(--muted);
   }
   .meta time,
@@ -150,17 +150,17 @@ const icon = kind === "icon" && img ? { src: img.src, alt: img.alt[locale], pixe
     opacity: 0.5;
   }
   .title-row {
-    margin-top: 14px;
+    margin-top: .875rem;
   }
   .title-row.has-icon {
     display: flex;
     align-items: center;
-    gap: 22px;
+    gap: 1.375rem;
   }
   .app-icon {
-    width: 88px;
-    height: 88px;
-    border-radius: 22px;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 1.375rem;
     border: 1px solid var(--line);
     background: #fff;
     flex: none;
@@ -170,28 +170,28 @@ const icon = kind === "icon" && img ? { src: img.src, alt: img.alt[locale], pixe
   .app-icon.pixel {
     image-rendering: pixelated;
     object-fit: contain;
-    padding: 12px;
+    padding: .75rem;
   }
   .app-icon.dark {
     background: #0b0b0d;
   }
   h1 {
-    font-size: clamp(38px, 5.4vw, 76px);
+    font-size: clamp(2.375rem, 5.4vw, 4.75rem);
     max-width: 18ch;
     text-wrap: balance;
   }
   .lede {
-    margin-top: 18px;
+    margin-top: 1.125rem;
     max-width: 60ch;
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: 22px;
+    font-size: 1.375rem;
     line-height: 1.45;
     color: var(--muted);
     text-wrap: pretty;
   }
   .hero {
-    margin: 0 0 48px;
+    margin: 0 0 3rem;
   }
   .frame {
     border-radius: var(--radius);
@@ -205,14 +205,14 @@ const icon = kind === "icon" && img ? { src: img.src, alt: img.alt[locale], pixe
     height: auto;
   }
   figcaption {
-    margin-top: 10px;
+    margin-top: .625rem;
     color: var(--muted);
-    font-size: 11.5px;
+    font-size: .71875rem;
   }
   .layout {
     display: grid;
-    grid-template-columns: minmax(0, 700px) minmax(220px, 280px);
-    gap: clamp(40px, 6vw, 120px);
+    grid-template-columns: minmax(0, 43.75rem) minmax(13.75rem, 17.5rem);
+    gap: clamp(2.5rem, 6vw, 7.5rem);
     justify-content: space-between;
     align-items: start;
   }
@@ -221,27 +221,27 @@ const icon = kind === "icon" && img ? { src: img.src, alt: img.alt[locale], pixe
   }
   .aside {
     position: sticky;
-    top: 30px;
+    top: 1.875rem;
     display: grid;
-    gap: 26px;
+    gap: 1.625rem;
   }
   .links ul {
     list-style: none;
-    margin: 10px 0 0;
+    margin: .625rem 0 0;
     padding: 0;
     display: grid;
-    gap: 6px;
+    gap: .375rem;
   }
   .links a {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 9px 12px;
+    gap: .625rem;
+    padding: .5625rem .75rem;
     border: 1px solid var(--line);
-    border-radius: 9px;
+    border-radius: .5625rem;
     background: var(--tile);
-    font-size: 13.5px;
+    font-size: .84375rem;
     transition:
       border-color 0.2s,
       color 0.2s,
@@ -255,15 +255,15 @@ const icon = kind === "icon" && img ? { src: img.src, alt: img.alt[locale], pixe
   .links a:hover {
     border-color: var(--accent);
     color: var(--accent-ink);
-    transform: translateX(2px);
+    transform: translateX(.125rem);
   }
   .phone-fig {
-    margin: 0 0 28px;
-    max-width: 280px;
+    margin: 0 0 1.75rem;
+    max-width: 17.5rem;
   }
   .phone-fig figcaption {
-    margin-top: 14px;
-    font-size: 11.5px;
+    margin-top: .875rem;
+    font-size: .71875rem;
     color: var(--muted);
   }
   .phone-fig :global(.phone) {
@@ -276,20 +276,20 @@ const icon = kind === "icon" && img ? { src: img.src, alt: img.alt[locale], pixe
   .pager {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 64px;
+    gap: .75rem;
+    margin-top: 4rem;
   }
   .pg {
-    padding: 16px 18px;
+    padding: 1rem 1.125rem;
     display: grid;
-    gap: 6px;
+    gap: .375rem;
   }
   .pg .mono {
     color: var(--muted);
   }
   .pg-title {
     font-family: var(--font-serif);
-    font-size: 19px;
+    font-size: 1.1875rem;
     line-height: 1.25;
   }
   .pg:hover .pg-title {
@@ -306,25 +306,25 @@ const icon = kind === "icon" && img ? { src: img.src, alt: img.alt[locale], pixe
       position: static;
     }
     .phone-fig {
-      max-width: 240px;
+      max-width: 15rem;
     }
   }
   @media (max-width: 560px) {
     .title-row.has-icon {
       flex-direction: column;
       align-items: flex-start;
-      gap: 16px;
+      gap: 1rem;
     }
     .app-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
+      width: 4rem;
+      height: 4rem;
+      border-radius: 1rem;
     }
     .lede {
-      font-size: 19px;
+      font-size: 1.1875rem;
     }
     .prose {
-      font-size: 18.5px;
+      font-size: 1.15625rem;
     }
     .pager {
       grid-template-columns: 1fr;

@@ -81,9 +81,9 @@ const uid = Math.random().toString(36).slice(2, 8)
   .pl-front, .pl-big { scale: 1.04; }
   .s-sun { transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), filter 1.2s; transform-box: fill-box; transform-origin: center; }
   .pl-sun circle:first-child { transition: opacity 1.2s, transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); transform-box: fill-box; transform-origin: center; }
-  :global([data-scene-host]:hover) .s-sun { transform: translateY(-9px) scale(1.06); }
-  :global([data-scene-host]:hover) .pl-sun circle:first-child { transform: translateY(-9px) scale(1.25); }
-  :global([data-scene-host]:hover) .s-blink { filter: drop-shadow(0 0 4px var(--accent)); }
+  :global([data-scene-host]:hover) .s-sun { transform: translateY(-.5625rem) scale(1.06); }
+  :global([data-scene-host]:hover) .pl-sun circle:first-child { transform: translateY(-.5625rem) scale(1.25); }
+  :global([data-scene-host]:hover) .s-blink { filter: drop-shadow(0 0 .25rem var(--accent)); }
   :global([data-theme="dark"] [data-scene-host]:hover) .s-stars { opacity: 1; }
   .st-sky-top { stop-color: var(--scene-sky-top); }
   .st-sky { stop-color: var(--scene-sky); }
@@ -117,8 +117,8 @@ const uid = Math.random().toString(36).slice(2, 8)
   @media (prefers-reduced-motion: reduce) {
     .pl, .s-sun, .pl-sun circle { transition: none !important; transform: none !important; }
   }
-  @keyframes drift { from { transform: translateX(-40px); } to { transform: translateX(70px); } }
-  @keyframes fly { from { transform: translate(60px, 10px); } to { transform: translate(-700px, -30px); } }
+  @keyframes drift { from { transform: translateX(-2.5rem); } to { transform: translateX(4.375rem); } }
+  @keyframes fly { from { transform: translate(3.75rem, .625rem); } to { transform: translate(-43.75rem, -1.875rem); } }
   @keyframes blink { 50% { opacity: 0.15; } }
   @keyframes twinkle { 50% { opacity: 0.25; } }
 </style>

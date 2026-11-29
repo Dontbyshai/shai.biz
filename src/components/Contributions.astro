@@ -136,13 +136,13 @@ for (const d of days) {
     display: flex;
     flex-direction: column;
     height: 100%;
-    gap: 12px;
+    gap: .75rem;
   }
   .c-head {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 12px;
+    gap: .75rem;
     flex-wrap: wrap;
   }
   .c-readout {
@@ -153,11 +153,11 @@ for (const d of days) {
     color: var(--accent-ink);
   }
   .c-body {
-    --gap: 3px;
-    --cell: clamp(9px, calc((100cqw - 34px - (var(--weeks) - 1) * var(--gap)) / var(--weeks)), 17px);
+    --gap: .1875rem;
+    --cell: clamp(.5625rem, calc((100cqw - 2.125rem - (var(--weeks) - 1) * var(--gap)) / var(--weeks)), 1.0625rem);
     container-type: inline-size;
     display: flex;
-    gap: 8px;
+    gap: .5rem;
     margin-top: auto;
     min-width: 0;
   }
@@ -168,26 +168,26 @@ for (const d of days) {
     display: flex;
     justify-content: flex-end;
   }
-  @container (max-width: 680px) {
+  @container (max-width: 42.5rem) {
     .c-clip {
-      -webkit-mask: linear-gradient(90deg, transparent, #000 32px);
-      mask: linear-gradient(90deg, transparent, #000 32px);
+      -webkit-mask: linear-gradient(90deg, transparent, #000 2rem);
+      mask: linear-gradient(90deg, transparent, #000 2rem);
     }
   }
   .c-grid {
     display: grid;
     grid-template-columns: repeat(var(--weeks), var(--cell));
-    grid-template-rows: 16px repeat(7, var(--cell));
+    grid-template-rows: 1rem repeat(7, var(--cell));
     gap: var(--gap);
     flex: none;
   }
   .c-days {
     display: grid;
-    grid-template-rows: 16px repeat(7, var(--cell));
+    grid-template-rows: 1rem repeat(7, var(--cell));
     gap: var(--gap);
-    width: 26px;
+    width: 1.625rem;
     flex: none;
-    font-size: 10px;
+    font-size: .625rem;
     color: var(--muted);
     padding-top: 0;
   }
@@ -204,7 +204,7 @@ for (const d of days) {
   }
   .c-month {
     grid-row: 1;
-    font-size: 10px;
+    font-size: .625rem;
     color: var(--muted);
     white-space: nowrap;
     align-self: end;
@@ -214,7 +214,7 @@ for (const d of days) {
     display: block;
     width: 100%;
     aspect-ratio: 1;
-    border-radius: 3px;
+    border-radius: .1875rem;
     background: var(--tile-2);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent);
     transition:
@@ -238,26 +238,26 @@ for (const d of days) {
   }
   .c-cell[data-tip]:hover {
     transform: scale(1.35);
-    box-shadow: 0 0 0 1.5px var(--ink);
+    box-shadow: 0 0 0 .09375rem var(--ink);
     position: relative;
     z-index: 1;
   }
   .c-foot {
     display: flex;
     justify-content: space-between;
-    gap: 10px;
+    gap: .625rem;
     flex-wrap: wrap;
     color: var(--muted);
-    font-size: 11px;
+    font-size: .6875rem;
   }
   .c-legend {
     display: inline-flex;
     align-items: center;
-    gap: 3px;
+    gap: .1875rem;
   }
   .c-legend .c-cell {
-    width: 10px;
-    height: 10px;
+    width: .625rem;
+    height: .625rem;
   }
   .c-empty {
     margin: auto 0;

@@ -54,7 +54,7 @@
     opacity: 0.8;
   }
   .tk {
-    font: 500 8.5px var(--font-mono);
+    font: 500 .53125rem var(--font-mono);
     fill: var(--muted);
     opacity: 0.85;
   }
@@ -66,7 +66,7 @@
     opacity: 0.55;
   }
   .faille-t {
-    font: italic 400 11px var(--font-serif);
+    font: italic 400 .6875rem var(--font-serif);
     fill: var(--accent-ink);
     opacity: 0.8;
     letter-spacing: 0.04em;
@@ -75,22 +75,22 @@
     fill: var(--ink);
   }
   .pk text {
-    font: 500 10.5px var(--font-sans);
+    font: 500 .65625rem var(--font-sans);
     fill: var(--ink);
     paint-order: stroke;
     stroke: var(--tile-2);
-    stroke-width: 3px;
+    stroke-width: .1875rem;
     stroke-linejoin: round;
   }
   .pk tspan {
-    font: 400 8.5px var(--font-mono);
+    font: 400 .53125rem var(--font-mono);
     fill: var(--muted);
   }
   .pk-main path {
     fill: var(--accent);
   }
   .pk-main text {
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 600;
   }
   .city .pin {
@@ -107,11 +107,11 @@
     animation: radar 2.8s var(--ease) infinite;
   }
   .city text {
-    font: 600 11px var(--font-sans);
+    font: 600 .6875rem var(--font-sans);
     fill: var(--ink);
     paint-order: stroke;
     stroke: var(--tile-2);
-    stroke-width: 3px;
+    stroke-width: .1875rem;
   }
   .north circle {
     fill: color-mix(in srgb, var(--tile) 85%, transparent);
@@ -122,7 +122,7 @@
   }
   .north text,
   .scale text {
-    font: 600 8.5px var(--font-mono);
+    font: 600 .53125rem var(--font-mono);
     fill: var(--ink-2);
   }
   .scale path {
@@ -137,7 +137,7 @@
     from { transform: scale(0.35); opacity: 1; }
     to { transform: scale(1.7); opacity: 0; }
   }
-  @container topo (max-width: 420px) {
+  @container topo (max-width: 26.25rem) {
     .pk-minor, .tk, .faille-t { display: none; }
   }
 </style>

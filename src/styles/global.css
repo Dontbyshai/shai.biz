@@ -17,7 +17,7 @@
   --accent-soft: #f5dccf;
   --moss: #4d7a52;
   --sky: #dfe5e4;
-  --shadow: 0 1px 0 rgb(34 30 25 / 0.04), 0 12px 30px -18px rgb(34 30 25 / 0.25);
+  --shadow: 0 1px 0 rgb(34 30 25 / 0.04), 0 .75rem 1.875rem -1.125rem rgb(34 30 25 / 0.25);
 
   --scene-sky-top: #f2d6ba;
   --scene-sky: #f7ede1;
@@ -35,10 +35,10 @@
   --topo-line: #9a7a58;
   --topo-minor: 0.55;
 
-  --radius: 10px;
-  --radius-sm: 6px;
-  --side: 232px;
-  --gap: clamp(10px, 0.9vw, 16px);
+  --radius: .625rem;
+  --radius-sm: .375rem;
+  --side: 14.5rem;
+  --gap: clamp(.625rem, 0.9vw, 1rem);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   color-scheme: light;
 }
@@ -58,7 +58,7 @@
   --accent-soft: #3a2219;
   --moss: #7fb487;
   --sky: #1d2222;
-  --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 18px 40px -24px rgb(0 0 0 / 0.8);
+  --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 1.125rem 2.5rem -1.5rem rgb(0 0 0 / 0.8);
 
   --scene-sky-top: #0c1020;
   --scene-sky: #221f27;
@@ -90,12 +90,23 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Échelle fluide sur ordinateur : tout est en rem (1rem = 16px de maquette).
+   La maquette fait 1680px de large ; sur un écran de largeur L, 1rem = L / 105,
+   donc la page garde les mêmes proportions sur tous les écrans et à tous les zooms
+   (1512px -> 14,4px, soit l'aspect « zoom 90 % » sur un MacBook 14").
+   Sous 860px (mobile), on garde 16px. */
+@media (min-width: 861px) {
+  html {
+    font-size: max(12px, calc(100vw / 105));
+  }
+}
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: .9375rem;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -137,9 +148,9 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: .125rem solid var(--accent);
+  outline-offset: .1875rem;
+  border-radius: .25rem;
 }
 
 h1,
@@ -165,13 +176,13 @@ p {
 
 .mono {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: .75rem;
   letter-spacing: 0.01em;
 }
 
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: .71875rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -202,16 +213,16 @@ a.tile:hover,
 .tile.is-link:hover {
   border-color: var(--line-strong);
   box-shadow: var(--shadow);
-  transform: translateY(-2px);
+  transform: translateY(-.125rem);
 }
 
 .go {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
+  right: .75rem;
+  bottom: .75rem;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 62.4375rem;
   display: grid;
   place-items: center;
   background: var(--tile-2);
@@ -240,20 +251,20 @@ a:hover > .go svg {
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: .375rem;
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  padding: 3px 8px;
-  border-radius: 999px;
+  font-size: .71875rem;
+  padding: .1875rem .5rem;
+  border-radius: 62.4375rem;
   border: 1px solid var(--line);
   color: var(--ink-2);
   background: var(--tile);
   white-space: nowrap;
 }
 .dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
+  width: .4375rem;
+  height: .4375rem;
+  border-radius: 62.4375rem;
   background: var(--accent);
   flex: none;
 }
@@ -268,7 +279,7 @@ a:hover > .go svg {
   }
   70%,
   100% {
-    box-shadow: 0 0 0 7px color-mix(in srgb, var(--moss) 0%, transparent);
+    box-shadow: 0 0 0 .4375rem color-mix(in srgb, var(--moss) 0%, transparent);
   }
 }
 
@@ -284,37 +295,37 @@ a:hover > .go svg {
 }
 .link:hover {
   color: var(--accent-ink);
-  background-size: 100% 2px;
+  background-size: 100% .125rem;
 }
 
 .page-head {
-  padding: 8px 0 34px;
+  padding: .5rem 0 2.125rem;
   border-bottom: 1px solid var(--line);
-  margin-bottom: 34px;
+  margin-bottom: 2.125rem;
 }
 .page-head h1 {
-  font-size: clamp(44px, 7vw, 76px);
-  margin-top: 14px;
+  font-size: clamp(2.75rem, 7vw, 4.75rem);
+  margin-top: .875rem;
 }
 .page-head .lede {
-  margin-top: 16px;
+  margin-top: 1rem;
   max-width: 56ch;
   color: var(--ink-2);
-  font-size: 16.5px;
+  font-size: 1.03125rem;
 }
 .page-head .count {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: .8125rem;
   color: var(--accent-ink);
   vertical-align: super;
-  margin-left: 6px;
+  margin-left: .375rem;
   letter-spacing: 0;
 }
 
 /* Prose */
 .prose {
   font-family: var(--font-serif);
-  font-size: 20px;
+  font-size: 1.25rem;
   line-height: 1.62;
   color: var(--ink-2);
   font-variation-settings: "opsz" 16;
@@ -328,8 +339,8 @@ a:hover > .go svg {
   color: var(--ink);
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 3px;
+  text-decoration-thickness: .09375rem;
+  text-underline-offset: .1875rem;
   transition:
     color 0.2s,
     text-decoration-color 0.2s;
@@ -345,15 +356,15 @@ a:hover > .go svg {
 .prose code {
   font-family: var(--font-mono);
   font-size: 0.72em;
-  padding: 2px 6px;
-  border-radius: 5px;
+  padding: .125rem .375rem;
+  border-radius: .3125rem;
   background: var(--tile-2);
   border: 1px solid var(--line);
   color: var(--ink);
 }
 .prose h2 {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: .75rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -382,7 +393,7 @@ a:hover > .go svg {
 @media (prefers-reduced-motion: no-preference) {
   .rise {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(.875rem);
     animation: rise 0.7s var(--ease) forwards;
     animation-delay: calc(var(--i, 0) * 55ms + 60ms);
   }

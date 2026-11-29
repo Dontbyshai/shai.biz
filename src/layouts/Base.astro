@@ -90,7 +90,7 @@ const ogImage = new URL(image ?? "/apple-touch-icon.png", Astro.site).href
   .frame {
     display: grid;
     grid-template-columns: var(--side) minmax(0, 1fr);
-    max-width: 1880px;
+    max-width: 117.5rem;
     margin: 0 auto;
     min-height: 100vh;
     min-height: 100dvh;
@@ -99,7 +99,7 @@ const ogImage = new URL(image ?? "/apple-touch-icon.png", Astro.site).href
     display: flex;
     flex-direction: column;
     min-width: 0;
-    padding: 36px clamp(24px, 3vw, 56px) 28px 4px;
+    padding: 2.25rem clamp(1.5rem, 3vw, 3.5rem) 1.75rem .25rem;
   }
   .main {
     flex: 1;
@@ -112,7 +112,7 @@ const ogImage = new URL(image ?? "/apple-touch-icon.png", Astro.site).href
       grid-template-columns: 1fr;
     }
     .column {
-      padding: 18px 16px 24px;
+      padding: 1.125rem 1rem 1.5rem;
     }
   }
 </style>

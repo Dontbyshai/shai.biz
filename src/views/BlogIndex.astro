@@ -102,33 +102,33 @@ let i = 0
 <style>
   .year {
     display: grid;
-    grid-template-columns: clamp(130px, 12vw, 200px) minmax(0, 1fr);
-    gap: 24px;
-    padding: 6px 0 26px;
+    grid-template-columns: clamp(8.125rem, 12vw, 12.5rem) minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: .375rem 0 1.625rem;
   }
   .year + .year {
     border-top: 1px solid var(--line);
-    padding-top: 26px;
+    padding-top: 1.625rem;
   }
   .year-label {
     position: sticky;
-    top: 28px;
+    top: 1.75rem;
     align-self: start;
     display: flex;
     align-items: baseline;
-    gap: 10px;
+    gap: .625rem;
     font-weight: 400;
   }
   .year-label .display {
-    font-size: 44px;
+    font-size: 2.75rem;
     color: var(--ink);
   }
   .year-label.mono {
-    font-size: 12px;
+    font-size: .75rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--accent-ink);
-    padding-top: 18px;
+    padding-top: 1.125rem;
   }
   .year-label .n {
     color: var(--muted);
@@ -138,17 +138,17 @@ let i = 0
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 2px clamp(28px, 3vw, 56px);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr));
+    gap: .125rem clamp(1.75rem, 3vw, 3.5rem);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 35rem), 1fr));
   }
   .row {
     position: relative;
     display: grid;
-    grid-template-columns: 84px minmax(0, 1fr) 64px 20px;
-    gap: 18px;
+    grid-template-columns: 5.25rem minmax(0, 1fr) 4rem 1.25rem;
+    gap: 1.125rem;
     align-items: center;
-    padding: 14px 14px;
-    margin: 0 -14px;
+    padding: .875rem .875rem;
+    margin: 0 -.875rem;
     border-radius: var(--radius);
     border: 1px solid transparent;
     transition:
@@ -162,15 +162,15 @@ let i = 0
   .date {
     color: var(--muted);
     align-self: start;
-    padding-top: 5px;
+    padding-top: .3125rem;
   }
   .body {
     display: grid;
-    gap: 3px;
+    gap: .1875rem;
   }
   .title {
     font-family: var(--font-serif);
-    font-size: 23px;
+    font-size: 1.4375rem;
     line-height: 1.2;
     letter-spacing: -0.01em;
     color: var(--ink);
@@ -181,17 +181,17 @@ let i = 0
   }
   .desc {
     color: var(--ink-2);
-    font-size: 14.5px;
+    font-size: .90625rem;
   }
   .meta {
     color: var(--muted);
-    font-size: 11px;
-    margin-top: 2px;
+    font-size: .6875rem;
+    margin-top: .125rem;
   }
   .thumb {
-    width: 64px;
-    height: 64px;
-    border-radius: 12px;
+    width: 4rem;
+    height: 4rem;
+    border-radius: .75rem;
     overflow: hidden;
     border: 1px solid var(--line);
     background: #fff;
@@ -216,12 +216,12 @@ let i = 0
   .thumb img.pixel {
     image-rendering: pixelated;
     object-fit: contain;
-    padding: 8px;
+    padding: .5rem;
   }
   .letter {
     background: var(--tile-2);
     color: var(--muted);
-    font-size: 22px;
+    font-size: 1.375rem;
   }
   .row:hover .thumb {
     transform: rotate(-4deg) scale(1.06);
@@ -229,7 +229,7 @@ let i = 0
   .row :global(.row-arrow) {
     color: var(--muted);
     opacity: 0;
-    transform: translate(-6px, 6px);
+    transform: translate(-.375rem, .375rem);
     transition:
       opacity 0.2s,
       transform 0.3s var(--ease);
@@ -250,9 +250,9 @@ let i = 0
   }
   .snowthumb i {
     position: absolute;
-    width: 4px;
-    height: 4px;
-    border-radius: 9px;
+    width: .25rem;
+    height: .25rem;
+    border-radius: .5625rem;
     background: #fff;
     animation: sn 3s linear infinite;
   }
@@ -269,51 +269,51 @@ let i = 0
   }
   @keyframes sn {
     from {
-      transform: translateY(-34px);
+      transform: translateY(-2.125rem);
     }
     to {
-      transform: translateY(34px);
+      transform: translateY(2.125rem);
     }
   }
 
   @media (max-width: 760px) {
     .year {
       grid-template-columns: 1fr;
-      gap: 6px;
+      gap: .375rem;
     }
     .year-label {
       position: static;
     }
     .year-label .display {
-      font-size: 36px;
+      font-size: 2.25rem;
     }
     .year-label.mono {
       padding-top: 0;
     }
     .row {
-      grid-template-columns: minmax(0, 1fr) 56px;
-      gap: 14px;
-      padding: 14px 12px;
-      margin: 0 -12px;
+      grid-template-columns: minmax(0, 1fr) 3.5rem;
+      gap: .875rem;
+      padding: .875rem .75rem;
+      margin: 0 -.75rem;
     }
     .date {
       grid-column: 1 / -1;
       padding: 0;
       order: -1;
-      margin-bottom: -10px;
+      margin-bottom: -.625rem;
     }
     .thumb {
-      width: 56px;
-      height: 56px;
+      width: 3.5rem;
+      height: 3.5rem;
     }
     .row :global(.row-arrow) {
       display: none;
     }
     .title {
-      font-size: 20px;
+      font-size: 1.25rem;
     }
     .desc {
-      font-size: 14px;
+      font-size: .875rem;
     }
   }
 </style>
