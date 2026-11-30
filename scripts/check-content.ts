@@ -32,6 +32,9 @@ const expected: Record<string, string | null> = {
   serpentix: "2026-11-09",
   "notianote-ia": "2026-11-16",
   snowbound: "2026-11-12",
+  "fuel-tracker-app-store": "2026-11-19",
+  "shaicompany-domaine": "2026-11-30",
+  "shai-biz-mail": "2026-11-30",
 }
 
 const banned = [

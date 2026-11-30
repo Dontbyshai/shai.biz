@@ -58,5 +58,6 @@ export default defineConfig({
   redirects: {
     "/music": "/",
     "/projects": "/work/",
+    "/serpentix": "http://141.11.185.92:5100/",
   },
 })

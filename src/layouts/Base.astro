@@ -46,7 +46,6 @@ const ogImage = new URL(image ?? "/apple-touch-icon.png", Astro.site).href
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="alternate" type="application/rss+xml" title="shai.biz" href={locale === "fr" ? "/rss.xml" : "/en/rss.xml"} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical.href} />

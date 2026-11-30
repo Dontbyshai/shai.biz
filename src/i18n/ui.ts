@@ -47,7 +47,7 @@ export const ui = {
     allPosts: "Tout le blog",
     flagship: "Projet phare",
     notianoteText: "L'app scolaire que j'ai lancée : notes, emploi du temps, devoirs. Et Notia, son IA, refaite de zéro.",
-    nnAi: "Notia 2 le 18 nov.",
+    nnAi: "Notia 2 depuis le 18 nov.",
     notianoteMeta: "App Store · 3 mars 2026",
     releases: "2026, mois par mois",
     releasesNote: "articles publiés",
@@ -99,7 +99,6 @@ export const ui = {
     notFoundTitle: "Rien ici.",
     notFoundText: "Ce lien ne mène nulle part sur shai.biz.",
     notFoundHome: "Retour à l'accueil",
-    rss: "RSS",
   },
   en: {
     skip: "Skip to content",
@@ -147,7 +146,7 @@ export const ui = {
     allPosts: "All posts",
     flagship: "Flagship",
     notianoteText: "The school app I launched: grades, timetable, homework. And Notia, its AI, rebuilt from scratch.",
-    nnAi: "Notia 2 on 18 Nov",
+    nnAi: "Notia 2 since 18 Nov",
     notianoteMeta: "App Store · 3 March 2026",
     releases: "2026, month by month",
     releasesNote: "posts published",
@@ -199,7 +198,6 @@ export const ui = {
     notFoundTitle: "Nothing here.",
     notFoundText: "This link does not lead anywhere on shai.biz.",
     notFoundHome: "Back home",
-    rss: "RSS",
   },
 } as const
 

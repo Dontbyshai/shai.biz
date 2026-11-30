@@ -1,20 +1,17 @@
 ---
 import Icon from "@/components/Icon.astro"
 import type { Locale } from "@/data/types"
-import { t } from "@/i18n/ui"
 
 interface Props {
   locale: Locale
   path: string
 }
-const { locale } = Astro.props
 const links = [
   { href: "https://github.com/Dontbyshai", label: "GitHub", icon: "github" },
   { href: "https://twitter.com/Dontbyshai", label: "X", icon: "x" },
   { href: "https://www.linkedin.com/in/shai-chomette-dugat-276a542a0/", label: "LinkedIn", icon: "linkedin" },
   { href: "https://www.instagram.com/dontbyshai/", label: "Instagram", icon: "instagram" },
   { href: "mailto:hello@shai.biz", label: "E-mail", icon: "mail" },
-  { href: locale === "fr" ? "/rss.xml" : "/en/rss.xml", label: t(locale, "rss"), icon: "rss" },
 ] as const
 ---
 
