@@ -1,0 +1,308 @@
+---
+import Base from "@/layouts/Base.astro"
+import "@/styles/mail.css"
+---
+
+<Base locale="fr" path="/mail/" title="Une adresse @shai.biz" description="Demande ton adresse perso en @shai.biz : je valide chaque demande moi-même." frOnly>
+  <header class="page-head rise" style="--i:0">
+    <p class="eyebrow">shai.biz / mail</p>
+    <h1 class="display">Une adresse <em>@shai.biz</em></h1>
+    <p class="lede">
+      Tu veux une adresse mail à ton nom en @shai.biz ? Choisis-la, dis-moi en deux lignes pourquoi, et je valide moi-même chaque
+      demande. Pas de pub, et ta boîte reste à toi.
+    </p>
+  </header>
+
+  <div class="grid">
+    <section class="tile m-card form-card rise" style="--i:1" aria-labelledby="form-title">
+      <div class="preview" aria-live="polite">
+        <p class="m-kicker" id="form-title">Ton adresse</p>
+        <p class="addr"><span data-preview>ton-nom</span><span class="dom">@shai.biz</span></p>
+        <p class="avail" data-avail></p>
+      </div>
+
+      <form data-form novalidate>
+        <div class="m-field">
+          <label class="m-label" for="nom">Le nom que tu veux</label>
+          <div class="m-suffix">
+            <input class="m-input" id="nom" name="nom" required minlength="3" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="prenom.nom" />
+            <span>@shai.biz</span>
+          </div>
+          <p class="m-hint">3 à 30 caractères : lettres sans accent, chiffres, et . _ - au milieu.</p>
+        </div>
+        <div class="m-field">
+          <label class="m-label" for="contact">Ton adresse mail actuelle</label>
+          <input class="m-input" id="contact" name="contact" type="email" required maxlength="254" autocomplete="email" placeholder="toi@exemple.fr" />
+          <p class="m-hint">C'est là que je te réponds, et là que tu recevras le lien d'activation.</p>
+        </div>
+        <div class="m-field">
+          <label class="m-label" for="raison">Pourquoi tu la veux</label>
+          <textarea class="m-textarea" id="raison" name="raison" required minlength="10" maxlength="500" placeholder="Qui tu es, ce que tu comptes en faire…"></textarea>
+          <p class="m-hint"><span data-count>0</span> / 500</p>
+        </div>
+        <div class="m-hp" aria-hidden="true">
+          <label for="site">Ne pas remplir</label>
+          <input id="site" name="site" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="m-row">
+          <button class="m-btn" type="submit" data-submit>Envoyer ma demande</button>
+          <p class="pow mono" data-pow><span class="spin" aria-hidden="true"></span> Vérification anti-robot…</p>
+        </div>
+        <p class="m-msg" data-msg role="alert"></p>
+      </form>
+
+      <div class="done" data-done hidden>
+        <p class="m-kicker">Demande envoyée</p>
+        <p class="m-title">Merci !</p>
+        <p class="m-sub">
+          J'ai bien reçu ta demande pour <strong data-done-addr></strong>. Je la regarde moi-même, et tu reçois ma réponse par mail.
+          Si c'est oui, le mail contient le lien pour choisir ton mot de passe et activer la double authentification.
+        </p>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="tile m-card rise" style="--i:2">
+        <p class="m-kicker">Comment ça marche</p>
+        <ol class="how">
+          <li><b>Tu demandes</b><span>Le nom que tu veux et pourquoi.</span></li>
+          <li><b>Je valide</b><span>Je reçois ta demande par mail et je réponds oui ou non.</span></li>
+          <li><b>Tu actives</b><span>Mot de passe + double authentification avec une app 2FA.</span></li>
+          <li><b>Tu lis tes mails</b><span>Ici sur shai.biz, ou dans l'app mail de ton téléphone.</span></li>
+        </ol>
+      </section>
+      <section class="tile m-card rise" style="--i:3">
+        <p class="m-kicker">Ce que tu as</p>
+        <ul class="perks">
+          <li>Une boîte de réception sur shai.biz, sans pub</li>
+          <li>Double authentification obligatoire</li>
+          <li>IMAP et SMTP pour Mail, Outlook ou Thunderbird</li>
+          <li>Une adresse à ton nom, que tu choisis</li>
+        </ul>
+        <a class="m-btn ghost small login" href="/mail/connexion/">Déjà une adresse ? Se connecter</a>
+      </section>
+    </aside>
+  </div>
+</Base>
+
+<style>
+  .page-head em {
+    font-style: italic;
+    color: var(--accent-ink);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: var(--gap);
+    align-items: start;
+  }
+  .side {
+    display: grid;
+    gap: var(--gap);
+  }
+  .preview {
+    padding-bottom: 1.375rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px dashed var(--line-strong);
+  }
+  .addr {
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-top: .375rem;
+    word-break: break-all;
+  }
+  .addr .dom {
+    color: var(--accent-ink);
+  }
+  .avail {
+    margin-top: .5rem;
+    font-size: .8125rem;
+    min-height: 1.2em;
+    color: var(--muted);
+  }
+  .avail.ok {
+    color: var(--moss);
+  }
+  .avail.no {
+    color: var(--accent-ink);
+  }
+  .pow {
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .pow.ok {
+    color: var(--moss);
+  }
+  .spin {
+    width: .75rem;
+    height: .75rem;
+    border-radius: 50%;
+    border: .125rem solid var(--line-strong);
+    border-top-color: var(--accent);
+    animation: spin 0.8s linear infinite;
+  }
+  .pow.ok .spin {
+    display: none;
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .how {
+    list-style: none;
+    counter-reset: s;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: .875rem;
+  }
+  .how li {
+    counter-increment: s;
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    column-gap: .625rem;
+  }
+  .how li::before {
+    content: counter(s);
+    grid-row: span 2;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+  .how b {
+    font-weight: 600;
+    font-size: .9375rem;
+  }
+  .how span {
+    color: var(--ink-2);
+    font-size: .875rem;
+  }
+  .perks {
+    list-style: none;
+    padding: 0;
+    margin: .875rem 0 1.25rem;
+    display: grid;
+    gap: .5rem;
+    font-size: .90625rem;
+    color: var(--ink-2);
+  }
+  .perks li {
+    display: flex;
+    gap: .625rem;
+    align-items: baseline;
+  }
+  .perks li::before {
+    content: "";
+    width: .4375rem;
+    height: .4375rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--moss);
+    transform: translateY(-.0625rem);
+  }
+  .done .m-title {
+    font-size: 2.5rem;
+  }
+  @container main (max-width: 760px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  import { api, solveChallenge } from "@/lib/mail-api"
+
+  const form = document.querySelector<HTMLFormElement>("[data-form]")!
+  const nom = form.querySelector<HTMLInputElement>("#nom")!
+  const raison = form.querySelector<HTMLTextAreaElement>("#raison")!
+  const preview = document.querySelector<HTMLElement>("[data-preview]")!
+  const avail = document.querySelector<HTMLElement>("[data-avail]")!
+  const powEl = document.querySelector<HTMLElement>("[data-pow]")!
+  const msg = document.querySelector<HTMLElement>("[data-msg]")!
+  const submit = document.querySelector<HTMLButtonElement>("[data-submit]")!
+  const count = document.querySelector<HTMLElement>("[data-count]")!
+
+  let solution: Awaited<ReturnType<typeof solveChallenge>> | null = null
+  let solving: Promise<void> | null = null
+  let powStart = 0
+  const startPow = () => {
+    solution = null
+    powStart = Date.now()
+    powEl.classList.remove("ok")
+    powEl.innerHTML = '<span class="spin" aria-hidden="true"></span> Vérification anti-robot…'
+    solving = solveChallenge()
+      .then((s) => {
+        solution = s
+        powEl.classList.add("ok")
+        powEl.textContent = "✓ Vérifié, tu n'es pas un robot"
+      })
+      .catch(() => {
+        powEl.textContent = "Vérification impossible, recharge la page."
+      })
+  }
+  startPow()
+
+  let timer = 0
+  nom.addEventListener("input", () => {
+    nom.value = nom.value.toLowerCase().replace(/\s+/g, "")
+    preview.textContent = nom.value || "ton-nom"
+    avail.className = "avail"
+    avail.textContent = ""
+    clearTimeout(timer)
+    if (nom.value.length < 3) return
+    timer = window.setTimeout(async () => {
+      const r = await api<{ address?: string }>(`/disponible?nom=${encodeURIComponent(nom.value)}`)
+      if (nom.value.length < 3) return
+      avail.className = r.ok ? "avail ok" : "avail no"
+      avail.textContent = r.ok ? "✓ Disponible" : (r.error ?? "")
+    }, 350)
+  })
+  raison.addEventListener("input", () => (count.textContent = String(raison.value.length)))
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault()
+    msg.className = "m-msg"
+    msg.textContent = ""
+    const data = new FormData(form)
+    if (!form.reportValidity()) return
+    submit.disabled = true
+    submit.textContent = "Envoi…"
+    if (!solution) await solving
+    // Le serveur refuse un défi rendu en moins de 3 s (les robots vont trop vite) : on attend si besoin.
+    const wait = 3500 - (Date.now() - powStart)
+    if (wait > 0) await new Promise((r) => setTimeout(r, wait))
+    const r = await api<{ address?: string }>("/demande", {
+      body: {
+        nom: data.get("nom"),
+        contact: data.get("contact"),
+        raison: data.get("raison"),
+        site: data.get("site"),
+        pow: solution,
+      },
+    })
+    submit.disabled = false
+    submit.textContent = "Envoyer ma demande"
+    if (r.ok) {
+      form.hidden = true
+      document.querySelector<HTMLElement>("[data-done-addr]")!.textContent = r.address ?? `${data.get("nom")}@shai.biz`
+      document.querySelector<HTMLElement>("[data-done]")!.hidden = false
+      return
+    }
+    msg.className = "m-msg err"
+    msg.textContent = r.error ?? "Une erreur est survenue."
+    startPow()
+  })
+</script>

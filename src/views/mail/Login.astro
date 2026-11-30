@@ -1,0 +1,121 @@
+---
+import Base from "@/layouts/Base.astro"
+import "@/styles/mail.css"
+---
+
+<Base locale="fr" path="/mail/connexion/" title="Connexion à ta boîte" frOnly noindex>
+  <div class="m-center">
+    <section class="tile m-card rise" style="--i:0">
+      <div class="m-steps" aria-hidden="true"><i class="on"></i><i data-s2></i></div>
+
+      <form data-step1 novalidate>
+        <p class="m-kicker">Webmail @shai.biz</p>
+        <h1 class="m-title">Connexion</h1>
+        <p class="m-sub">Ton adresse et ton mot de passe, puis le code de ton app 2FA.</p>
+        <div class="m-field">
+          <label class="m-label" for="adresse">Adresse</label>
+          <div class="m-suffix">
+            <input class="m-input" id="adresse" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="ton-nom" />
+            <span>@shai.biz</span>
+          </div>
+        </div>
+        <div class="m-field">
+          <label class="m-label" for="pw">Mot de passe</label>
+          <input class="m-input" id="pw" type="password" autocomplete="current-password" required />
+        </div>
+        <div class="m-row">
+          <button class="m-btn" type="submit">Continuer</button>
+          <a class="link small" href="/mail/">Pas encore d'adresse ?</a>
+        </div>
+        <p class="m-msg" data-msg1 role="alert"></p>
+      </form>
+
+      <form data-step2 hidden novalidate>
+        <p class="m-kicker">Double authentification</p>
+        <h1 class="m-title">Ton code</h1>
+        <p class="m-sub">Ouvre ton app 2FA et tape le code à 6 chiffres pour <strong data-who></strong>.</p>
+        <div class="m-field">
+          <label class="m-label" for="code">Code à 6 chiffres</label>
+          <input class="m-input code" id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required />
+        </div>
+        <div class="m-row">
+          <button class="m-btn" type="submit" data-submit2>Se connecter</button>
+          <button class="m-btn ghost" type="button" data-back>Retour</button>
+        </div>
+        <p class="m-msg" data-msg2 role="alert"></p>
+      </form>
+    </section>
+    <p class="note mono">Connexion protégée : mot de passe + code 2FA, cookie sécurisé, 10 essais max par quart d'heure.</p>
+  </div>
+</Base>
+
+<style>
+  .small {
+    font-size: .875rem;
+  }
+  .note {
+    margin-top: 1rem;
+    text-align: center;
+    color: var(--muted);
+  }
+</style>
+
+<script>
+  import { api, me } from "@/lib/mail-api"
+
+  const s1 = document.querySelector<HTMLFormElement>("[data-step1]")!
+  const s2 = document.querySelector<HTMLFormElement>("[data-step2]")!
+  const m1 = document.querySelector<HTMLElement>("[data-msg1]")!
+  const m2 = document.querySelector<HTMLElement>("[data-msg2]")!
+  const code = s2.querySelector<HTMLInputElement>("#code")!
+  let ticket = ""
+
+  me().then((r) => r.ok && location.replace("/mail/boite/"))
+
+  const show = (el: HTMLElement, text: string) => {
+    el.className = "m-msg err"
+    el.textContent = text
+  }
+
+  s1.addEventListener("submit", async (e) => {
+    e.preventDefault()
+    m1.textContent = ""
+    const adresse = (s1.querySelector("#adresse") as HTMLInputElement).value.trim().toLowerCase()
+    const motDePasse = (s1.querySelector("#pw") as HTMLInputElement).value
+    if (!adresse || !motDePasse) return show(m1, "Remplis ton adresse et ton mot de passe.")
+    const btn = s1.querySelector("button")!
+    btn.disabled = true
+    const r = await api<{ ticket: string }>("/connexion", { body: { adresse, motDePasse } })
+    btn.disabled = false
+    if (!r.ok) return show(m1, r.error ?? "Connexion impossible.")
+    ticket = r.ticket
+    document.querySelector("[data-who]")!.textContent = adresse.includes("@") ? adresse : `${adresse}@shai.biz`
+    s1.hidden = true
+    s2.hidden = false
+    document.querySelector("[data-s2]")!.classList.add("on")
+    code.focus()
+  })
+
+  code.addEventListener("input", () => {
+    code.value = code.value.replace(/\D/g, "").slice(0, 6)
+    if (code.value.length === 6) s2.requestSubmit()
+  })
+
+  s2.addEventListener("submit", async (e) => {
+    e.preventDefault()
+    m2.textContent = ""
+    const btn = s2.querySelector<HTMLButtonElement>("[data-submit2]")!
+    btn.disabled = true
+    const r = await api("/connexion/code", { body: { ticket, code: code.value } })
+    btn.disabled = false
+    if (r.ok) return location.replace("/mail/boite/")
+    code.value = ""
+    show(m2, r.error ?? "Code incorrect.")
+  })
+
+  s2.querySelector("[data-back]")!.addEventListener("click", () => {
+    s2.hidden = true
+    s1.hidden = false
+    document.querySelector("[data-s2]")!.classList.remove("on")
+  })
+</script>

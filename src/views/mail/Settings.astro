@@ -1,0 +1,157 @@
+---
+import Base from "@/layouts/Base.astro"
+import "@/styles/mail.css"
+---
+
+<Base locale="fr" path="/mail/reglages/" title="Réglages mail" frOnly noindex>
+  <header class="page-head rise" style="--i:0">
+    <p class="eyebrow">shai.biz / mail / réglages</p>
+    <h1 class="display">Réglages</h1>
+    <p class="lede">Pour lire <span class="mono me" data-me>ton adresse</span> dans l'app Mail de l'iPhone, Outlook, Thunderbird ou Gmail, entre ces infos.</p>
+    <div class="m-row"><a class="m-btn ghost small" href="/mail/boite/">← Retour à ma boîte</a></div>
+  </header>
+
+  <div class="grid">
+    <section class="tile m-card rise" style="--i:1">
+      <p class="m-kicker">Réception · IMAP</p>
+      <dl class="conf" data-imap>
+        <dt>Serveur</dt><dd data-k="host">…</dd>
+        <dt>Port</dt><dd data-k="port">…</dd>
+        <dt>Sécurité</dt><dd data-k="security">…</dd>
+        <dt>Identifiant</dt><dd data-k="user">…</dd>
+        <dt>Mot de passe</dt><dd class="plain">Celui de ton adresse</dd>
+      </dl>
+    </section>
+    <section class="tile m-card rise" style="--i:2">
+      <p class="m-kicker">Envoi · SMTP</p>
+      <dl class="conf" data-smtp>
+        <dt>Serveur</dt><dd data-k="host">…</dd>
+        <dt>Port</dt><dd data-k="port">…</dd>
+        <dt>Sécurité</dt><dd data-k="security">…</dd>
+        <dt>Identifiant</dt><dd data-k="user">…</dd>
+        <dt>Authentification</dt><dd class="plain">Mot de passe normal</dd>
+      </dl>
+    </section>
+
+    <section class="tile m-card wide rise" style="--i:3">
+      <p class="m-kicker">Sécurité</p>
+      <h2 class="h">Changer de mot de passe</h2>
+      <p class="m-hint">Le nouveau mot de passe marche tout de suite sur le site et dans ton app mail. Tes autres sessions sont déconnectées.</p>
+      <form class="pw" data-pw novalidate>
+        <div class="m-field"><label class="m-label" for="cur">Mot de passe actuel</label><input class="m-input" id="cur" type="password" autocomplete="current-password" required /></div>
+        <div class="m-field"><label class="m-label" for="new">Nouveau mot de passe</label><input class="m-input" id="new" type="password" autocomplete="new-password" minlength="12" required /></div>
+        <div class="m-field"><label class="m-label" for="code">Code 2FA</label><input class="m-input" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required /></div>
+        <button class="m-btn" type="submit">Changer</button>
+      </form>
+      <p class="m-msg" data-pwmsg role="alert"></p>
+      <div class="sess">
+        <p class="m-hint"><span data-sessions>…</span> · double authentification active depuis le <span data-since>…</span></p>
+        <button class="m-btn ghost small" type="button" data-everywhere>Déconnecter mes autres appareils</button>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .me {
+    font-size: .9em;
+    color: var(--ink);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap);
+  }
+  .wide {
+    grid-column: 1 / -1;
+  }
+  .conf {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .625rem 1.25rem;
+    margin: 1rem 0 0;
+    font-size: .9375rem;
+  }
+  .conf dt {
+    color: var(--muted);
+  }
+  .conf dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: .84375rem;
+    color: var(--ink);
+    word-break: break-all;
+  }
+  .conf dd.plain {
+    font-family: var(--font-sans);
+    font-size: .9375rem;
+    color: var(--ink-2);
+  }
+  .h {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.625rem;
+    margin: .375rem 0 .375rem;
+  }
+  .pw {
+    display: grid;
+    grid-template-columns: 1fr 1fr 10rem auto;
+    gap: .75rem;
+    align-items: end;
+    margin-top: 1.125rem;
+  }
+  .pw .m-field + .m-field {
+    margin-top: 0;
+  }
+  .sess {
+    margin-top: 1.5rem;
+    padding-top: 1.125rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    flex-wrap: wrap;
+  }
+  @container main (max-width: 760px) {
+    .grid,
+    .pw {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  import { api, me } from "@/lib/mail-api"
+
+  const fill = (sel: string, v: Record<string, string>) =>
+    document.querySelectorAll<HTMLElement>(`${sel} [data-k]`).forEach((el) => (el.textContent = v[el.dataset.k!] ?? ""))
+
+  me().then(async (r) => {
+    if (!r.ok) return location.replace("/mail/connexion/")
+    const s = await api<any>("/reglages")
+    if (!s.ok) return location.replace("/mail/connexion/")
+    document.querySelector("[data-me]")!.textContent = s.address
+    fill("[data-imap]", { host: s.imap.host, port: String(s.imap.port), security: s.imap.security, user: s.address })
+    fill("[data-smtp]", { host: s.smtp.host, port: String(s.smtp.port), security: s.smtp.security, user: s.address })
+    document.querySelector("[data-sessions]")!.textContent = `${s.sessions} session${s.sessions > 1 ? "s" : ""} ouverte${s.sessions > 1 ? "s" : ""}`
+    document.querySelector("[data-since]")!.textContent = s.since ? new Date(s.since).toLocaleDateString("fr-FR", { dateStyle: "long" }) : "—"
+  })
+
+  const form = document.querySelector<HTMLFormElement>("[data-pw]")!
+  const msg = document.querySelector<HTMLElement>("[data-pwmsg]")!
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault()
+    const v = (id: string) => (form.querySelector(`#${id}`) as HTMLInputElement).value
+    const r = await api("/reglages/mot-de-passe", { body: { actuel: v("cur"), nouveau: v("new"), code: v("code") } })
+    msg.className = r.ok ? "m-msg ok" : "m-msg err"
+    msg.textContent = r.ok ? "C'est changé. Pense à le mettre à jour dans ton app mail." : (r.error ?? "Erreur")
+    if (r.ok) form.reset()
+  })
+  document.querySelector("[data-everywhere]")!.addEventListener("click", async () => {
+    const r = await api("/reglages/deconnecter-partout", { method: "POST" })
+    msg.className = r.ok ? "m-msg ok" : "m-msg err"
+    msg.textContent = r.ok ? "Tes autres appareils sont déconnectés." : (r.error ?? "Erreur")
+    if (r.ok) document.querySelector("[data-sessions]")!.textContent = "1 session ouverte"
+  })
+</script>

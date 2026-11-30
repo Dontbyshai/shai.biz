@@ -8,14 +8,16 @@ import { isCurrent, localizedPath, otherLocale } from "@/lib/paths"
 interface Props {
   locale: Locale
   path: string
+  frOnly?: boolean
 }
-const { locale, path } = Astro.props
+const { locale, path, frOnly = false } = Astro.props
 const here = localizedPath(locale, path)
 const items = [
   { href: localizedPath(locale, "/blog/"), label: t(locale, "blog") },
   { href: localizedPath(locale, "/work/"), label: t(locale, "work") },
   { href: localizedPath(locale, "/plan/"), label: t(locale, "plan") },
   { href: localizedPath(locale, "/about/"), label: t(locale, "about") },
+  ...(locale === "fr" ? [{ href: "/mail/", label: t(locale, "mail") }] : []),
 ]
 const other = otherLocale(locale)
 ---
@@ -40,7 +42,7 @@ const other = otherLocale(locale)
       </ul>
     </nav>
     <div class="tools">
-      <a class="tool lang" href={localizedPath(other, path)} hreflang={other} lang={other} title={t(locale, "langSwitch")}>
+      <a class="tool lang" href={frOnly ? localizedPath(other, "/") : localizedPath(other, path)} hreflang={other} lang={other} title={t(locale, "langSwitch")}>
         {t(locale, "langShort")}
       </a>
       <button class="tool" type="button" data-theme-toggle aria-label={t(locale, "theme")} title={t(locale, "theme")}>
