@@ -876,8 +876,8 @@ export const posts: Post[] = [
     },
     links: [
       {
-        href: "http://141.11.185.92:5100/",
-        label: { fr: "Jouer", en: "Play" },
+        href: "https://shai.biz/serpentix/",
+        label: { fr: "Jouer sur shai.biz/serpentix", en: "Play at shai.biz/serpentix" },
       },
       {
         href: "https://github.com/Dontbyshai/Serpentix",
@@ -887,14 +887,16 @@ export const posts: Post[] = [
     image: serpentixShot,
     paragraphs: {
       fr: [
-        "Serpentix, c'est mon projet de NSI de novembre 2026 : un site web en Flask avec une base SQLite, et un jeu dans le navigateur entre Snake et Slither.io. Le jeu est en ligne, et [shai.biz/serpentix](/serpentix/) y mène.",
+        "Serpentix, c'est mon projet de NSI de novembre 2026 : un site web en Flask avec une base SQLite, et un jeu dans le navigateur entre Snake et Slither.io. Le jeu est en ligne, et [shai.biz/serpentix](https://shai.biz/serpentix/) y mène.",
         "Le 9 novembre, je pousse tout en 14 commits. Il y a les comptes (mots de passe hachés, jeton CSRF), une boutique de skins avec des pièces, un classement en SQL qu'on peut trier, un mode solo et des parties en temps réel à 2 ou 3 joueurs avec Socket.IO.",
         "Pour le jeu : collisions case par case, bouclier, compte à rebours et des bonus comme le fantôme, l'aimant, les ciseaux ou le gel. Le tout est couvert par 31 tests unitaires, avec une interface entièrement en noir et blanc et des contrôles tactiles.",
+        "**Mise à jour du 30 novembre 2026 :** depuis le 30 novembre, on peut jouer directement sur [shai.biz/serpentix](https://shai.biz/serpentix/), en HTTPS. Plus besoin de passer par l'adresse IP du serveur.",
       ],
       en: [
-        "Serpentix is my November 2026 computer-science project: a Flask website with a SQLite database, and a browser game somewhere between Snake and Slither.io. The game is live, and [shai.biz/serpentix](/serpentix/) takes you there.",
+        "Serpentix is my November 2026 computer-science project: a Flask website with a SQLite database, and a browser game somewhere between Snake and Slither.io. The game is live, and [shai.biz/serpentix](https://shai.biz/serpentix/) takes you there.",
         "On 9 November I pushed it all in 14 commits. There are accounts (hashed passwords, CSRF token), a skin shop with coins, a sortable SQL leaderboard, a solo mode and real-time matches for 2 or 3 players with Socket.IO.",
         "For the game: cell-by-cell collisions, a shield, a countdown and power-ups like ghost, magnet, scissors or freeze. It's covered by 31 unit tests, with a fully black-and-white interface and touch controls.",
+        "**Update, 30 November 2026:** since 30 November, you can play directly at [shai.biz/serpentix](https://shai.biz/serpentix/), over HTTPS. No more going through the server's IP address.",
       ],
     },
   },

@@ -115,7 +115,7 @@ export const repos: Repo[] = [
     stack: ["Flask", "SQLite", "Socket.IO"],
     language: "Python",
     created: "2026-11-06",
-    site: "http://141.11.185.92:5100",
+    site: "https://shai.biz/serpentix/",
     blogSlug: "serpentix",
   },
   {
