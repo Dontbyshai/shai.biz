@@ -138,6 +138,8 @@ const requireSession = async (c: Context<Env>, next: () => Promise<void>) => {
 
 // ---------- 1. demande d'adresse ----------
 
+app.get("/health", (c) => c.json({ ok: true }))
+
 app.get("/config", (c) =>
   c.json({ domain: config.mailDomain, imap: config.publicMail.imapHost, smtp: config.publicMail.smtpHost }),
 )
