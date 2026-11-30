@@ -3,7 +3,7 @@ import type { Locale } from "@/data/types"
 export const SITE = {
   name: "shai.biz",
   author: "Shaï Chomette-Dugat",
-  email: "dontbyshai@gmail.com",
+  email: "hello@shai.biz",
   description: {
     fr: "Développeur, cybersécurité, crypto, entrepreneur.",
     en: "Developer, cybersecurity, crypto, entrepreneur.",
@@ -18,5 +18,5 @@ export const SOCIALS = [
     label: "LinkedIn",
   },
   { href: "https://www.instagram.com/dontbyshai/", label: "Instagram" },
-  { href: "mailto:dontbyshai@gmail.com", label: "E-mail" },
+  { href: "mailto:hello@shai.biz", label: "E-mail" },
 ] as const
