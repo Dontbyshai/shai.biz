@@ -1,0 +1,17 @@
+# Alternative à pm2 : /etc/systemd/system/shai-mail-api.service
+[Unit]
+Description=shai.biz - API des adresses @shai.biz
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/shai-mail-api
+ExecStart=/root/.bun/bin/bun --env-file=.env src/index.ts
+Restart=on-failure
+MemoryMax=150M
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/shai-mail-api/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

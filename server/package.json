@@ -1,0 +1,28 @@
+{
+  "name": "shai-mail-api",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "API des adresses @shai.biz : demandes, validation, comptes, 2FA et webmail",
+  "scripts": {
+    "start": "bun src/index.ts",
+    "dev": "bun --watch src/index.ts",
+    "mock:poste": "bun dev/mock-poste.ts",
+    "test:flow": "bun dev/flow-test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "hono": "^4",
+    "imapflow": "^1",
+    "mailparser": "^3",
+    "nodemailer": "^7",
+    "qrcode": "^1"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/mailparser": "^3",
+    "@types/nodemailer": "^6",
+    "@types/qrcode": "^1",
+    "typescript": "^5"
+  }
+}

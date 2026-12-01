@@ -82,8 +82,9 @@ export const companies: Company[] = [
       {
         name: "Fuel Tracker",
         icon: "/images/fuel-tracker-icon.webp",
-        slug: "fuel-tracker",
-        note: { fr: "Prototype, soumis à Apple", en: "Prototype, submitted to Apple" },
+        slug: "fuel-tracker-app-store",
+        href: "https://fueltracker.fr",
+        note: { fr: "App Store · web · Play Store bientôt", en: "App Store · web · Play Store soon" },
       },
       {
         name: "Love Map",
@@ -122,4 +123,5 @@ export const personalProjects: GroupProject[] = [
   { name: "QCM interactif", slug: "qcm-interactif", note: { fr: "Projet NSI", en: "School project" } },
   { name: "Animation Manim", slug: "animation-manim", note: { fr: "Python · Manim", en: "Python · Manim" } },
   { name: "shai.biz", icon: "/apple-touch-icon.png", dark: true, slug: "shai-biz", note: { fr: "Ce site", en: "This site" } },
+  { name: "Mail @shai.biz", icon: "/apple-touch-icon.png", dark: true, slug: "shai-biz-mail", href: "https://shai.biz/mail/", note: { fr: "Adresses mail perso", en: "Personal email addresses" } },
 ]

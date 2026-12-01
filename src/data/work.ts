@@ -85,7 +85,7 @@ export const repos: Repo[] = [
     stack: ["React 19", "TypeScript", "Vite"],
     language: "TypeScript",
     created: "2026-02-01",
-    site: "https://shaiscompany.com",
+    site: "https://shaicompany.com",
     blogSlug: "shai-company",
     image: "/images/shai-company-mark.webp",
   },
@@ -115,6 +115,7 @@ export const repos: Repo[] = [
     stack: ["Flask", "SQLite", "Socket.IO"],
     language: "Python",
     created: "2026-11-06",
+    site: "https://shai.biz/serpentix/",
     blogSlug: "serpentix",
   },
   {

@@ -1,0 +1,685 @@
+---
+import Base from "@/layouts/Base.astro"
+import "@/styles/mail.css"
+---
+
+<Base locale="fr" path="/mail/boite/" title="Ma boîte" frOnly noindex wide>
+  <div class="wm" data-wm data-view="list">
+    <header class="bar">
+      <div class="who">
+        <span class="dot live" aria-hidden="true"></span>
+        <span class="mono" data-me>…</span>
+      </div>
+      <div class="acts">
+        <button class="m-btn small" type="button" data-compose>Écrire</button>
+        <a class="m-btn ghost small" href="/mail/reglages/">Réglages</a>
+        <button class="m-btn ghost small" type="button" data-logout>Déconnexion</button>
+      </div>
+    </header>
+
+    <div class="panes">
+      <nav class="tile folders" aria-label="Dossiers">
+        <ul data-folders></ul>
+        <button class="newf mono" type="button" data-newfolder>+ Nouveau dossier</button>
+      </nav>
+
+      <section class="tile list" aria-label="Messages">
+        <div class="list-head">
+          <h1 data-ftitle>Boîte de réception</h1>
+          <button class="m-btn ghost small" type="button" data-refresh aria-label="Actualiser">Actualiser</button>
+        </div>
+        <ul data-list></ul>
+        <div class="pager" data-pager hidden>
+          <button class="m-btn ghost small" type="button" data-prev>Plus récents</button>
+          <span class="mono" data-pageinfo></span>
+          <button class="m-btn ghost small" type="button" data-next>Plus anciens</button>
+        </div>
+      </section>
+
+      <article class="tile reader" aria-label="Message" data-reader>
+        <div class="empty" data-empty>
+          <p class="m-kicker">Aucun message ouvert</p>
+          <p>Choisis un mail dans la liste.</p>
+        </div>
+        <div class="msg" data-msg hidden>
+          <div class="msg-tools">
+            <button class="m-btn ghost small back" type="button" data-back>← Retour</button>
+            <button class="m-btn ghost small" type="button" data-reply>Répondre</button>
+            <button class="m-btn ghost small" type="button" data-unread>Non lu</button>
+            <label class="move">
+              <span class="sr">Déplacer vers</span>
+              <select class="m-select small" data-move><option value="">Déplacer…</option></select>
+            </label>
+            <button class="m-btn ghost small danger" type="button" data-delete>Supprimer</button>
+          </div>
+          <h2 data-subject></h2>
+          <div class="meta">
+            <p><b data-from></b> <span class="mono" data-fromaddr></span></p>
+            <p class="mono small" data-to></p>
+            <p class="mono small" data-date></p>
+          </div>
+          <iframe data-frame title="Contenu du message" sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>
+          <ul class="att" data-att></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <dialog class="tile compose" data-dialog>
+    <form method="dialog" data-cform novalidate>
+      <div class="c-head">
+        <p class="m-kicker">Nouveau message</p>
+        <button class="x" type="button" data-close aria-label="Fermer">×</button>
+      </div>
+      <div class="m-field"><label class="m-label" for="c-to">À</label><input class="m-input" id="c-to" autocomplete="email" placeholder="nom@exemple.fr, autre@exemple.fr" /></div>
+      <div class="m-field"><label class="m-label" for="c-cc">Cc</label><input class="m-input" id="c-cc" /></div>
+      <div class="m-field"><label class="m-label" for="c-subject">Objet</label><input class="m-input" id="c-subject" maxlength="200" /></div>
+      <div class="m-field"><label class="m-label" for="c-text">Message</label><textarea class="m-textarea" id="c-text" rows="10"></textarea></div>
+      <div class="m-row">
+        <button class="m-btn" type="submit" data-send>Envoyer</button>
+        <span class="mono from">depuis <span data-me2></span></span>
+      </div>
+      <p class="m-msg" data-cmsg role="alert"></p>
+    </form>
+  </dialog>
+  <p class="toast" data-toast role="status" hidden></p>
+</Base>
+
+<style>
+  .wm {
+    display: grid;
+    gap: var(--gap);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    flex-wrap: wrap;
+  }
+  .who {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .4375rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: 9rem;
+    background: var(--tile);
+  }
+  .who .mono {
+    font-size: .8125rem;
+    color: var(--ink);
+  }
+  .acts {
+    display: flex;
+    gap: .375rem;
+  }
+  .panes {
+    display: grid;
+    grid-template-columns: 12.5rem minmax(17rem, 24rem) minmax(0, 1fr);
+    gap: var(--gap);
+    height: calc(100dvh - 9.5rem);
+    min-height: 32rem;
+  }
+  .folders,
+  .list,
+  .reader {
+    overflow: auto;
+  }
+  .folders {
+    padding: .625rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .folders ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: .125rem;
+  }
+  .folders :global(button.f) {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    text-align: left;
+    padding: .5rem .625rem;
+    border-radius: .4375rem;
+    font-size: .875rem;
+    color: var(--ink-2);
+  }
+  .folders :global(button.f:hover) {
+    background: var(--tile-2);
+    color: var(--ink);
+  }
+  .folders :global(button.f[aria-current="true"]) {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+  .folders :global(.n) {
+    font-family: var(--font-mono);
+    font-size: .6875rem;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 9rem;
+    padding: .0625rem .4375rem;
+  }
+  .newf {
+    margin-top: auto;
+    padding: .625rem;
+    text-align: left;
+    color: var(--muted);
+  }
+  .newf:hover {
+    color: var(--accent-ink);
+  }
+  .list {
+    display: flex;
+    flex-direction: column;
+  }
+  .list-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .875rem 1rem;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: var(--tile);
+    z-index: 1;
+  }
+  .list-head h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+  .list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .list :global(button.item) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .125rem .5rem;
+    width: 100%;
+    text-align: left;
+    padding: .75rem 1rem;
+    border-bottom: 1px solid var(--line);
+    position: relative;
+  }
+  .list :global(button.item:hover) {
+    background: var(--tile-2);
+  }
+  .list :global(button.item[aria-current="true"]) {
+    background: var(--accent-soft);
+  }
+  .list :global(.it-from) {
+    font-size: .875rem;
+    color: var(--ink-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .list :global(.it-date) {
+    font-family: var(--font-mono);
+    font-size: .6875rem;
+    color: var(--muted);
+  }
+  .list :global(.it-subj) {
+    grid-column: 1 / -1;
+    font-size: .875rem;
+    color: var(--ink-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .list :global(.unseen .it-from),
+  .list :global(.unseen .it-subj) {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .list :global(.unseen)::before {
+    content: "";
+    position: absolute;
+    left: .375rem;
+    top: 1.125rem;
+    width: .375rem;
+    height: .375rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .list :global(.none) {
+    padding: 2.5rem 1rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: .875rem;
+  }
+  .pager {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .625rem 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .reader {
+    padding: 1.25rem 1.5rem;
+  }
+  .empty {
+    height: 100%;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    color: var(--muted);
+    gap: .375rem;
+  }
+  .msg {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+  .msg-tools {
+    display: flex;
+    gap: .375rem;
+    flex-wrap: wrap;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .msg-tools .back {
+    display: none;
+  }
+  .m-select.small {
+    padding: .375rem .625rem;
+    font-size: .8125rem;
+    width: auto;
+  }
+  .danger:hover {
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .msg h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.875rem;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 1.125rem 0 .75rem;
+  }
+  .meta {
+    display: grid;
+    gap: .125rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+    font-size: .875rem;
+  }
+  .meta .small {
+    font-size: .71875rem;
+    color: var(--muted);
+  }
+  .meta .mono {
+    color: var(--muted);
+  }
+  iframe {
+    flex: 1;
+    width: 100%;
+    min-height: 18rem;
+    border: 0;
+    margin-top: 1rem;
+    background: transparent;
+  }
+  .att {
+    list-style: none;
+    padding: 0;
+    margin: .75rem 0 0;
+    display: flex;
+    gap: .375rem;
+    flex-wrap: wrap;
+  }
+  .att :global(li) {
+    font-family: var(--font-mono);
+    font-size: .71875rem;
+    padding: .25rem .5rem;
+    border: 1px solid var(--line);
+    border-radius: .375rem;
+    color: var(--ink-2);
+  }
+  .compose {
+    width: min(40rem, calc(100vw - 2rem));
+    padding: 1.5rem;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+  .compose::backdrop {
+    background: rgb(18 17 15 / 0.35);
+    backdrop-filter: blur(.1875rem);
+  }
+  .compose .m-field + .m-field {
+    margin-top: .75rem;
+  }
+  .c-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+  .x {
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--muted);
+    padding: 0 .25rem;
+  }
+  .from {
+    color: var(--muted);
+  }
+  .toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: var(--bg);
+    padding: .625rem 1rem;
+    border-radius: .625rem;
+    font-size: .875rem;
+    z-index: 60;
+    box-shadow: var(--shadow);
+  }
+
+  @media (max-width: 1100px) and (min-width: 861px) {
+    .panes {
+      grid-template-columns: 10.5rem minmax(15rem, 20rem) minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 860px) {
+    .panes {
+      grid-template-columns: 1fr;
+      height: auto;
+      min-height: 0;
+    }
+    .folders {
+      overflow-x: auto;
+      padding: .375rem;
+    }
+    .folders ul {
+      display: flex;
+      gap: .25rem;
+    }
+    .folders :global(button.f) {
+      white-space: nowrap;
+      padding: .4375rem .625rem;
+    }
+    .newf {
+      display: none;
+    }
+    .list {
+      max-height: none;
+    }
+    .reader {
+      display: none;
+      padding: 1rem;
+    }
+    .wm[data-view="read"] .reader {
+      display: block;
+    }
+    .wm[data-view="read"] .list,
+    .wm[data-view="read"] .folders {
+      display: none;
+    }
+    .msg-tools .back {
+      display: inline-flex;
+    }
+    .acts .m-btn {
+      padding: .4375rem .625rem;
+    }
+    iframe {
+      min-height: 22rem;
+    }
+  }
+</style>
+
+<script>
+  import { api, escapeHtml, me } from "@/lib/mail-api"
+
+  type Folder = { path: string; role: string; label: string; unseen: number; total: number }
+  type Item = { uid: number; subject: string; from: { name: string; address: string } | null; date: string; seen: boolean; attachments: boolean }
+
+  const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!
+  const wmEl = $("[data-wm]")
+  let folders: Folder[] = []
+  let current = "INBOX"
+  let page = 1
+  let total = 0
+  let open: { uid: number; subject: string; from: any; messageId: string | null; text: string; date: string } | null = null
+
+  const toast = (t: string) => {
+    const el = $("[data-toast]")
+    el.textContent = t
+    el.hidden = false
+    clearTimeout((el as any)._t)
+    ;(el as any)._t = setTimeout(() => (el.hidden = true), 2600)
+  }
+  const guard = (r: { ok: boolean; error?: string; unauthorized?: boolean }) => {
+    if ((r as any).unauthorized) location.replace("/mail/connexion/")
+    else if (!r.ok) toast(r.error ?? "Erreur")
+    return r.ok
+  }
+  const fmtDate = (iso: string) => {
+    const d = new Date(iso)
+    const today = new Date()
+    return d.toDateString() === today.toDateString()
+      ? d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
+      : d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" })
+  }
+
+  async function loadFolders() {
+    const r = await api<{ folders: Folder[] }>("/mail/dossiers")
+    if (!guard(r)) return
+    folders = r.folders
+    $("[data-folders]").innerHTML = folders
+      .map(
+        (f) =>
+          `<li><button class="f" type="button" data-path="${escapeHtml(f.path)}" aria-current="${f.path === current}"><span>${escapeHtml(f.label)}</span>${f.unseen ? `<span class="n">${f.unseen}</span>` : ""}</button></li>`,
+      )
+      .join("")
+    const sel = $<HTMLSelectElement>("[data-move]")
+    sel.innerHTML = `<option value="">Déplacer…</option>` + folders.map((f) => `<option value="${escapeHtml(f.path)}">${escapeHtml(f.label)}</option>`).join("")
+    $("[data-ftitle]").textContent = folders.find((f) => f.path === current)?.label ?? current
+  }
+
+  async function loadList() {
+    const r = await api<{ total: number; messages: Item[] }>(`/mail/messages?dossier=${encodeURIComponent(current)}&page=${page}`)
+    if (!guard(r)) return
+    total = r.total
+    const ul = $("[data-list]")
+    ul.innerHTML = r.messages.length
+      ? r.messages
+          .map(
+            (m) =>
+              `<li><button class="item${m.seen ? "" : " unseen"}" type="button" data-uid="${m.uid}" aria-current="${open?.uid === m.uid}">
+              <span class="it-from">${escapeHtml(m.from?.name || m.from?.address || "Inconnu")}</span>
+              <span class="it-date">${fmtDate(m.date)}</span>
+              <span class="it-subj">${m.attachments ? "📎 " : ""}${escapeHtml(m.subject)}</span></button></li>`,
+          )
+          .join("")
+      : `<li class="none">Rien ici pour l'instant.</li>`
+    const pages = Math.max(1, Math.ceil(total / 30))
+    $("[data-pager]").hidden = pages <= 1
+    $("[data-pageinfo]").textContent = `${page} / ${pages}`
+    $<HTMLButtonElement>("[data-prev]").disabled = page <= 1
+    $<HTMLButtonElement>("[data-next]").disabled = page >= pages
+  }
+
+  function frameDoc(html: string | null, text: string) {
+    const dark = document.documentElement.dataset.theme === "dark"
+    const body = html ?? `<pre>${escapeHtml(text)}</pre>`
+    // CSP stricte dans l'iframe : pas de script, pas d'image distante (pas de pixel espion)
+    return `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: cid:; style-src 'unsafe-inline'; font-src data:"><base target="_blank">
+<style>body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:${dark ? "#efe8dc" : "#221e19"};background:transparent;word-wrap:break-word}pre{white-space:pre-wrap;font:inherit;margin:0}a{color:${dark ? "#ff8f69" : "#b7421d"}}img{max-width:100%;height:auto}blockquote{margin:0;padding-left:12px;border-left:3px solid #c9bca8;color:#675d50}</style></head><body>${body}</body></html>`
+  }
+
+  async function openMessage(uid: number) {
+    const r = await api<{ message: any }>(`/mail/message?dossier=${encodeURIComponent(current)}&uid=${uid}`)
+    if (!guard(r)) return
+    const m = r.message
+    open = m
+    $("[data-empty]").hidden = true
+    $("[data-msg]").hidden = false
+    $("[data-subject]").textContent = m.subject
+    $("[data-from]").textContent = m.from?.name || m.from?.address || "Inconnu"
+    $("[data-fromaddr]").textContent = m.from?.name ? `<${m.from.address}>` : ""
+    $("[data-to]").textContent = `À : ${m.to.map((a: any) => a.address).join(", ")}${m.cc.length ? ` · Cc : ${m.cc.map((a: any) => a.address).join(", ")}` : ""}`
+    $("[data-date]").textContent = new Date(m.date).toLocaleString("fr-FR", { dateStyle: "full", timeStyle: "short" })
+    $<HTMLIFrameElement>("[data-frame]").srcdoc = frameDoc(m.html, m.text)
+    $("[data-att]").innerHTML = m.attachments.map((a: any) => `<li>📎 ${escapeHtml(a.filename)} · ${Math.ceil(a.size / 1024)} Ko</li>`).join("")
+    wmEl.dataset.view = "read"
+    document.querySelectorAll<HTMLElement>("[data-uid]").forEach((b) => {
+      b.setAttribute("aria-current", String(Number(b.dataset.uid) === uid))
+      if (Number(b.dataset.uid) === uid) b.classList.remove("unseen")
+    })
+    loadFolders()
+  }
+
+  function closeMessage() {
+    open = null
+    $("[data-empty]").hidden = false
+    $("[data-msg]").hidden = true
+    wmEl.dataset.view = "list"
+  }
+
+  async function switchFolder(path: string) {
+    current = path
+    page = 1
+    closeMessage()
+    await loadFolders()
+    await loadList()
+  }
+
+  $("[data-folders]").addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>("[data-path]")
+    if (b) switchFolder(b.dataset.path!)
+  })
+  $("[data-list]").addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>("[data-uid]")
+    if (b) openMessage(Number(b.dataset.uid))
+  })
+  $("[data-back]").addEventListener("click", closeMessage)
+  $("[data-refresh]").addEventListener("click", () => Promise.all([loadFolders(), loadList()]).then(() => toast("À jour")))
+  $("[data-prev]").addEventListener("click", () => (page--, loadList()))
+  $("[data-next]").addEventListener("click", () => (page++, loadList()))
+
+  $("[data-unread]").addEventListener("click", async () => {
+    if (!open) return
+    if (guard(await api("/mail/lu", { body: { dossier: current, uid: open.uid, lu: false } }))) {
+      closeMessage()
+      await Promise.all([loadFolders(), loadList()])
+    }
+  })
+  $("[data-delete]").addEventListener("click", async () => {
+    if (!open) return
+    const trash = folders.find((f) => f.role === "trash")?.path
+    if (current === trash && !confirm("Supprimer définitivement ce message ?")) return
+    if (guard(await api("/mail/supprimer", { body: { dossier: current, uid: open.uid } }))) {
+      toast(current === trash ? "Supprimé définitivement" : "Mis à la corbeille")
+      closeMessage()
+      await Promise.all([loadFolders(), loadList()])
+    }
+  })
+  $<HTMLSelectElement>("[data-move]").addEventListener("change", async (e) => {
+    const sel = e.target as HTMLSelectElement
+    const vers = sel.value
+    sel.value = ""
+    if (!open || !vers || vers === current) return
+    if (guard(await api("/mail/deplacer", { body: { dossier: current, uid: open.uid, vers } }))) {
+      toast(`Déplacé dans ${folders.find((f) => f.path === vers)?.label ?? vers}`)
+      closeMessage()
+      await Promise.all([loadFolders(), loadList()])
+    }
+  })
+  $("[data-newfolder]").addEventListener("click", async () => {
+    const nom = prompt("Nom du nouveau dossier")?.trim()
+    if (!nom) return
+    if (guard(await api("/mail/dossier", { body: { nom } }))) {
+      toast("Dossier créé")
+      loadFolders()
+    }
+  })
+
+  // Écrire / répondre
+  const dialog = $<HTMLDialogElement>("[data-dialog]")
+  const cform = $<HTMLFormElement>("[data-cform]")
+  const field = (id: string) => cform.querySelector<HTMLInputElement | HTMLTextAreaElement>(`#${id}`)!
+  let replyTo: string | null = null
+  function compose(prefill?: { to: string; subject: string; text: string; replyTo: string | null }) {
+    field("c-to").value = prefill?.to ?? ""
+    field("c-cc").value = ""
+    field("c-subject").value = prefill?.subject ?? ""
+    field("c-text").value = prefill?.text ?? ""
+    replyTo = prefill?.replyTo ?? null
+    $("[data-cmsg]").textContent = ""
+    dialog.showModal()
+    ;(prefill ? field("c-text") : field("c-to")).focus()
+    if (prefill) (field("c-text") as HTMLTextAreaElement).setSelectionRange(0, 0)
+  }
+  $("[data-compose]").addEventListener("click", () => compose())
+  $("[data-close]").addEventListener("click", () => dialog.close())
+  $("[data-reply]").addEventListener("click", () => {
+    if (!open) return
+    const quoted = open.text
+      .split("\n")
+      .map((l) => `> ${l}`)
+      .join("\n")
+    const when = new Date(open.date).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" })
+    compose({
+      to: open.from?.address ?? "",
+      subject: /^re\s*:/i.test(open.subject) ? open.subject : `Re: ${open.subject}`,
+      text: `\n\nLe ${when}, ${open.from?.name || open.from?.address} a écrit :\n${quoted}`,
+      replyTo: open.messageId,
+    })
+  })
+  cform.addEventListener("submit", async (e) => {
+    e.preventDefault()
+    const btn = $<HTMLButtonElement>("[data-send]")
+    btn.disabled = true
+    btn.textContent = "Envoi…"
+    const r = await api("/mail/envoyer", {
+      body: { a: field("c-to").value, cc: field("c-cc").value, objet: field("c-subject").value, texte: field("c-text").value, reponseA: replyTo },
+    })
+    btn.disabled = false
+    btn.textContent = "Envoyer"
+    if (r.ok) {
+      dialog.close()
+      toast("Message envoyé")
+      loadFolders()
+      if (folders.find((f) => f.path === current)?.role === "sent") loadList()
+      return
+    }
+    const m = $("[data-cmsg]")
+    m.className = "m-msg err"
+    m.textContent = r.error ?? "Envoi impossible."
+  })
+
+  $("[data-logout]").addEventListener("click", async () => {
+    await api("/deconnexion", { method: "POST" })
+    location.replace("/mail/connexion/")
+  })
+
+  me().then(async (r) => {
+    if (!r.ok) return location.replace("/mail/connexion/")
+    $("[data-me]").textContent = r.address!
+    $("[data-me2]").textContent = r.address!
+    await loadFolders()
+    await loadList()
+  })
+</script>

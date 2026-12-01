@@ -17,3 +17,6 @@ yarn-debug.log*
 bun-debug.log*
 wrangler.toml.bak
 .dev.vars
+
+# API mail
+server/data/

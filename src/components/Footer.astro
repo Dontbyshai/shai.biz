@@ -1,20 +1,17 @@
 ---
 import Icon from "@/components/Icon.astro"
 import type { Locale } from "@/data/types"
-import { t } from "@/i18n/ui"
 
 interface Props {
   locale: Locale
   path: string
 }
-const { locale } = Astro.props
 const links = [
   { href: "https://github.com/Dontbyshai", label: "GitHub", icon: "github" },
   { href: "https://twitter.com/Dontbyshai", label: "X", icon: "x" },
   { href: "https://www.linkedin.com/in/shai-chomette-dugat-276a542a0/", label: "LinkedIn", icon: "linkedin" },
   { href: "https://www.instagram.com/dontbyshai/", label: "Instagram", icon: "instagram" },
-  { href: "mailto:dontbyshai@gmail.com", label: "E-mail", icon: "mail" },
-  { href: locale === "fr" ? "/rss.xml" : "/en/rss.xml", label: t(locale, "rss"), icon: "rss" },
+  { href: "mailto:hello@shai.biz", label: "E-mail", icon: "mail" },
 ] as const
 ---
 
@@ -38,45 +35,45 @@ const links = [
 
 <style>
   .foot {
-    margin-top: 56px;
-    padding-top: 18px;
+    margin-top: 3.5rem;
+    padding-top: 1.125rem;
     border-top: 1px solid var(--line);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 1rem;
     flex-wrap: wrap;
     color: var(--muted);
-    font-size: 13px;
+    font-size: .8125rem;
   }
   p {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: .75rem;
   }
   .mark {
     font-family: var(--font-serif);
-    font-size: 15px;
+    font-size: .9375rem;
     font-style: italic;
     color: var(--ink);
-    padding: 1px 8px 2px;
+    padding: 1px .5rem .125rem;
     background: var(--tile-2);
     border: 1px solid var(--line);
-    border-radius: 6px;
+    border-radius: .375rem;
   }
   ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
-    gap: 4px;
+    gap: .25rem;
   }
   a {
-    width: 32px;
-    height: 32px;
+    width: 2rem;
+    height: 2rem;
     display: grid;
     place-items: center;
-    border-radius: 8px;
+    border-radius: .5rem;
     color: var(--muted);
     transition:
       color 0.2s,
@@ -86,6 +83,6 @@ const links = [
   a:hover {
     color: var(--accent-ink);
     background: var(--tile-2);
-    transform: translateY(-2px);
+    transform: translateY(-.125rem);
   }
 </style>

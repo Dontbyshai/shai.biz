@@ -9,7 +9,6 @@ type Name =
   | "arrow-left"
   | "sun"
   | "moon"
-  | "rss"
   | "globe"
 interface Props {
   name: Name
@@ -67,14 +66,6 @@ const filled = ["github", "x", "linkedin", "instagram"].includes(name)
     )
   }
   {name === "moon" && <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />}
-  {
-    name === "rss" && (
-      <>
-        <path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14" />
-        <circle cx="6" cy="18" r="1.2" fill="currentColor" />
-      </>
-    )
-  }
   {
     name === "globe" && (
       <>

@@ -1,0 +1,191 @@
+/* Pages @shai.biz : formulaires et webmail, dans le style du site */
+.m-field {
+  display: grid;
+  gap: .375rem;
+}
+.m-field + .m-field {
+  margin-top: 1.125rem;
+}
+.m-label {
+  font-size: .8125rem;
+  font-weight: 550;
+  color: var(--ink);
+}
+.m-hint {
+  font-size: .78125rem;
+  color: var(--muted);
+}
+.m-input,
+.m-textarea,
+.m-select {
+  width: 100%;
+  font: inherit;
+  font-size: .9375rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: .5rem;
+  padding: .6875rem .8125rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.m-textarea {
+  min-height: 7rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+.m-input:focus,
+.m-textarea:focus,
+.m-select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .1875rem color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.m-input.code {
+  font-family: var(--font-mono);
+  font-size: 1.375rem;
+  letter-spacing: .4em;
+  text-align: center;
+  padding: .75rem;
+}
+.m-suffix {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--line-strong);
+  border-radius: .5rem;
+  background: var(--bg);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.m-suffix:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .1875rem color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.m-suffix .m-input {
+  border: 0;
+  box-shadow: none !important;
+  background: transparent;
+}
+.m-suffix span {
+  display: grid;
+  place-items: center;
+  padding: 0 .875rem;
+  font-family: var(--font-mono);
+  font-size: .8125rem;
+  color: var(--muted);
+  background: var(--tile-2);
+  border-left: 1px solid var(--line);
+}
+.m-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .6875rem 1.125rem;
+  border-radius: .625rem;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 550;
+  font-size: .9375rem;
+  transition: background 0.2s, color 0.2s, opacity 0.2s, transform 0.2s var(--ease);
+}
+.m-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+.m-btn:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+.m-btn.ghost {
+  background: var(--tile);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.m-btn.ghost:hover {
+  border-color: var(--line-strong);
+  color: var(--accent-ink);
+}
+.m-btn.small {
+  padding: .4375rem .75rem;
+  font-size: .8125rem;
+  border-radius: .5rem;
+}
+.m-msg {
+  font-size: .84375rem;
+  border-radius: .5rem;
+  padding: .625rem .8125rem;
+  margin-top: 1rem;
+}
+.m-msg:empty {
+  display: none;
+}
+.m-msg.err {
+  background: color-mix(in srgb, var(--accent) 12%, var(--tile));
+  color: var(--accent-ink);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+}
+.m-msg.ok {
+  background: color-mix(in srgb, var(--moss) 14%, var(--tile));
+  color: var(--moss);
+  border: 1px solid color-mix(in srgb, var(--moss) 35%, var(--line));
+}
+.m-card {
+  padding: clamp(1.25rem, 2.2vw, 2rem);
+}
+.m-hp {
+  position: absolute !important;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.m-center {
+  max-width: 30rem;
+  margin: 0 auto;
+  padding-top: clamp(0rem, 3vw, 2.5rem);
+}
+.m-kicker {
+  font-family: var(--font-mono);
+  font-size: .71875rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+}
+.m-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  margin: .5rem 0 .75rem;
+}
+.m-sub {
+  color: var(--ink-2);
+  margin-bottom: 1.5rem;
+}
+.m-steps {
+  display: flex;
+  gap: .375rem;
+  margin-bottom: 1.25rem;
+}
+.m-steps i {
+  flex: 1;
+  height: .1875rem;
+  border-radius: 9rem;
+  background: var(--line);
+}
+.m-steps i.on {
+  background: var(--accent);
+}
+.m-row {
+  display: flex;
+  gap: .625rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 1.375rem;
+}
+
+/* Les blocs masqués restent masqués, même avec un display défini */
+[hidden] {
+  display: none !important;
+}

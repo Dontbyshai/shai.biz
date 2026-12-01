@@ -94,14 +94,14 @@ const year = (iso: string) => iso.slice(0, 4)
 <style>
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
     gap: var(--gap);
   }
   .card {
-    padding: 20px;
+    padding: 1.25rem;
     display: flex;
     flex-direction: column;
-    min-height: 300px;
+    min-height: 18.75rem;
   }
   .card.feat {
     grid-column: span 1;
@@ -111,10 +111,10 @@ const year = (iso: string) => iso.slice(0, 4)
   }
   .grid > .feat:first-child .sum {
     max-width: 52ch;
-    font-size: 15.5px;
+    font-size: .96875rem;
   }
   .grid > .feat:first-child .name {
-    font-size: 34px;
+    font-size: 2.125rem;
   }
   .card-top {
     display: flex;
@@ -122,20 +122,20 @@ const year = (iso: string) => iso.slice(0, 4)
     align-items: center;
   }
   .ico {
-    width: 44px;
-    height: 44px;
-    border-radius: 11px;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: .6875rem;
     border: 1px solid var(--line);
     background: #fff;
     object-fit: contain;
-    padding: 3px;
+    padding: .1875rem;
   }
   .mono-ico {
     display: grid;
     place-items: center;
     background: color-mix(in srgb, var(--c) 14%, var(--tile));
     color: color-mix(in srgb, var(--c) 70%, var(--ink));
-    font-size: 14px;
+    font-size: .875rem;
     font-weight: 600;
     border-color: color-mix(in srgb, var(--c) 30%, var(--line));
   }
@@ -149,10 +149,10 @@ const year = (iso: string) => iso.slice(0, 4)
     background: var(--muted);
   }
   .name {
-    margin-top: 22px;
+    margin-top: 1.375rem;
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: 26px;
+    font-size: 1.625rem;
     line-height: 1.1;
     letter-spacing: -0.015em;
   }
@@ -166,55 +166,55 @@ const year = (iso: string) => iso.slice(0, 4)
     color: var(--accent-ink);
   }
   .repo {
-    margin-top: 4px;
+    margin-top: .25rem;
     color: var(--muted);
-    font-size: 11.5px;
+    font-size: .71875rem;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
   .sum {
-    margin-top: 12px;
+    margin-top: .75rem;
     color: var(--ink-2);
-    font-size: 14px;
+    font-size: .875rem;
   }
   .stack {
     list-style: none;
     padding: 0;
-    margin: 16px 0 0;
+    margin: 1rem 0 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: .375rem;
   }
   .stack .chip {
     background: var(--tile-2);
   }
   .foot {
     margin-top: auto;
-    padding-top: 18px;
-    padding-right: 44px;
+    padding-top: 1.125rem;
+    padding-right: 2.75rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px 14px;
+    gap: .375rem .875rem;
     color: var(--muted);
   }
   .lang {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: .375rem;
   }
   .sw {
-    width: 8px;
-    height: 8px;
-    border-radius: 99px;
+    width: .5rem;
+    height: .5rem;
+    border-radius: 6.1875rem;
   }
   .story {
     position: relative;
     z-index: 2;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: .25rem;
     color: var(--ink-2);
     border-bottom: 1px solid var(--line-strong);
     transition:
@@ -231,7 +231,7 @@ const year = (iso: string) => iso.slice(0, 4)
     color: var(--bg);
   }
   .others {
-    padding: 20px;
+    padding: 1.25rem;
     display: flex;
     flex-direction: column;
     background: var(--tile-2);
@@ -240,14 +240,14 @@ const year = (iso: string) => iso.slice(0, 4)
   .others ul {
     list-style: none;
     padding: 0;
-    margin: 16px 0 0;
+    margin: 1rem 0 0;
   }
   .others li a {
     display: grid;
     grid-template-columns: 1fr auto;
-    gap: 2px 12px;
+    gap: .125rem .75rem;
     align-items: center;
-    padding: 12px 0;
+    padding: .75rem 0;
     border-bottom: 1px dashed var(--line-strong);
     color: var(--ink-2);
     transition: color 0.2s;
@@ -257,10 +257,10 @@ const year = (iso: string) => iso.slice(0, 4)
   }
   .all-gh {
     margin-top: auto;
-    padding-top: 18px;
+    padding-top: 1.125rem;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: .5rem;
     color: var(--ink-2);
   }
   .all-gh:hover {
@@ -271,14 +271,14 @@ const year = (iso: string) => iso.slice(0, 4)
   }
   .o-text {
     color: var(--muted);
-    font-size: 14px;
+    font-size: .875rem;
   }
   @media (max-width: 620px) {
     .grid > .feat:first-child {
       grid-column: auto;
     }
     .grid > .feat:first-child .name {
-      font-size: 28px;
+      font-size: 1.75rem;
     }
     .card {
       min-height: 0;

@@ -14,6 +14,7 @@ export const postIcon: Record<string, { src: string; pixel?: boolean; dark?: boo
   "left-to-live-app-store": { src: "/images/lefttolive-icon.webp" },
   "love-map": { src: "/images/lovemap-icon.webp" },
   "fuel-tracker": { src: "/images/fuel-tracker-icon.webp" },
+  "fuel-tracker-app-store": { src: "/images/fuel-tracker-icon.webp" },
   bitixe: { src: "/images/bitixe-icon.webp", dark: true },
   solarscan: { src: "/images/solarscan-icon.webp" },
   "shaicraft-economy": { src: "/images/shaicraft-icon.webp", pixel: true },
@@ -21,4 +22,6 @@ export const postIcon: Record<string, { src: string; pixel?: boolean; dark?: boo
   "shai-company": { src: "/images/shai-company-mark.webp", dark: true },
   "shaiscompany-deploiement": { src: "/images/shai-company-mark.webp", dark: true },
   "shai-biz": { src: "/apple-touch-icon.png", dark: true },
+  "shai-biz-mail": { src: "/apple-touch-icon.png", dark: true },
+  "shaicompany-domaine": { src: "/images/shai-company-mark.webp", dark: true },
 }

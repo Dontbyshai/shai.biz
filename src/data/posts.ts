@@ -299,8 +299,8 @@ export const posts: Post[] = [
     },
     links: [
       {
-        href: "https://shaiscompany.com",
-        label: { fr: "shaiscompany.com", en: "shaiscompany.com" },
+        href: "https://shaicompany.com",
+        label: { fr: "shaicompany.com", en: "shaicompany.com" },
       },
       {
         href: "https://github.com/Shai-Company-Ltd/Shai-company-website",
@@ -313,14 +313,14 @@ export const posts: Post[] = [
         "Le site est en React 19 et TypeScript avec Vite. Les animations passent par Framer Motion, le fond dégradé par ShaderGradient, et la 3D par React Three Fiber.",
         "Les mises à jour :",
         "- 10 août : pages IA, Web3 et Investissement.\n- 30 août : v1.1, le site devient vraiment lisible sur mobile.\n- 9 octobre : pages légales de Fuel Tracker.\n- 13 novembre : politique de confidentialité complète de Fuel Tracker.",
-        "Le site est en ligne sur [shaiscompany.com](https://shaiscompany.com). Pour savoir quelle société porte quel projet, j'ai fait la page [Plan](/plan/).",
+        "Le site est en ligne sur [shaicompany.com](https://shaicompany.com). Le 30 novembre 2026, il a quitté shaiscompany.com, qui redirige maintenant vers le nouveau nom. Le site est en refonte pour l'instant. Pour savoir quelle société porte quel projet, j'ai fait la page [Plan](/plan/).",
       ],
       en: [
         "Shaï Company is the name I ship my apps under. The showcase site repo, Shai-company-website, was created on 1 February 2026, and the clean code landed on the night of 2 to 3 August.",
         "The site is React 19 and TypeScript with Vite. Animations use Framer Motion, the gradient background uses ShaderGradient, and the 3D uses React Three Fiber.",
         "Updates:",
         "- 10 August: AI, Web3 and Investment pages.\n- 30 August: v1.1, the site becomes properly readable on mobile.\n- 9 October: Fuel Tracker legal pages.\n- 13 November: Fuel Tracker's full privacy policy.",
-        "The site is live at [shaiscompany.com](https://shaiscompany.com). To see which company runs which project, I made the [Map](/plan/) page.",
+        "The site is live at [shaicompany.com](https://shaicompany.com). On 30 November 2026 it left shaiscompany.com, which now redirects to the new name. The site is being redesigned for now. To see which company runs which project, I made the [Map](/plan/) page.",
       ],
     },
   },
@@ -348,13 +348,13 @@ export const posts: Post[] = [
         "Le 3 mars 2026, NotiaNote sort sur l'App Store français. Elle est gratuite, rangée dans Éducation, et tourne à partir d'iOS 15.1. La version Android arrive sur le Play Store début décembre 2026.",
         "Le principe ne change pas : on connecte son compte scolaire, et on retrouve au même endroit les notes, l'emploi du temps et les devoirs. L'écran d'accueil résume la journée : moyenne, devoirs, cours et messages.",
         "Depuis, l'appli continue d'avancer : la [[notianote-uca|connexion à l'UCA]] en septembre, puis la [[notianote-2-7-2|2.7.2]] en octobre. Mi-novembre 2026, elle a une note de 4,5 sur 5 sur l'App Store, avec 16 avis.",
-        "Je n'ai pas de chiffres à montrer, mais depuis la rentrée, l'appli grandit fort. Et son IA, [[notianote-ia|Notia]], revient le 18 novembre, refaite de zéro.",
+        "Je n'ai pas de chiffres à montrer, mais depuis la rentrée, l'appli grandit fort. Et son IA, [[notianote-ia|Notia]], est revenue le 18 novembre, refaite de zéro.",
       ],
       en: [
         "On 3 March 2026 NotiaNote went live on the French App Store. It's free, listed under Education, and runs on iOS 15.1 and later. The Android version is coming to the Play Store in early December 2026.",
         "The idea stays the same: you connect your school account and find your grades, timetable and homework in one place. The home screen sums up the day: average, homework, classes and messages.",
         "Since then the app has kept moving: the [[notianote-uca|UCA sign-in]] in September, then [[notianote-2-7-2|2.7.2]] in October. In mid-November 2026 it's rated 4.5 out of 5 on the App Store, from 16 ratings.",
-        "I don't have numbers to show, but since the start of the school year the app has been growing fast. And its AI, [[notianote-ia|Notia]], comes back on 18 November, rebuilt from scratch.",
+        "I don't have numbers to show, but since the start of the school year the app has been growing fast. And its AI, [[notianote-ia|Notia]], came back on 18 November, rebuilt from scratch.",
       ],
     },
   },
@@ -440,11 +440,11 @@ export const posts: Post[] = [
     },
     links: [
       {
-        href: "https://shaiscompany.com/love-map/privacy",
+        href: "https://shaicompany.com/love-map/privacy",
         label: { fr: "Confidentialité", en: "Privacy" },
       },
       {
-        href: "https://shaiscompany.com/love-map/cgu",
+        href: "https://shaicompany.com/love-map/cgu",
         label: { fr: "CGU", en: "Terms" },
       },
     ],
@@ -624,7 +624,7 @@ export const posts: Post[] = [
         label: { fr: "App Store", en: "App Store" },
       },
       {
-        href: "https://shaiscompany.com/left-to-live/privacy",
+        href: "https://shaicompany.com/left-to-live/privacy",
         label: { fr: "Confidentialité", en: "Privacy" },
       },
     ],
@@ -710,30 +710,42 @@ export const posts: Post[] = [
     date: "2026-09-23",
     title: { fr: "Fuel Tracker", en: "Fuel Tracker" },
     description: {
-      fr: "Une appli pour trouver le carburant ou la recharge au meilleur prix, en Expo et React Native. Encore un prototype.",
-      en: "An app to find fuel or charging at the best price, in Expo and React Native. Still a prototype.",
+      fr: "Une appli pour trouver le carburant ou la recharge au meilleur prix. Sur l'App Store depuis le 19 novembre 2026. Gratuite, avec des publicités.",
+      en: "An app to find fuel or charging at the best price. On the App Store since 19 November 2026. Free, with ads.",
     },
     links: [
       {
-        href: "https://shaiscompany.com/fuel-tracker/privacy",
+        href: "https://apps.apple.com/fr/app/fuel-tracker-prix-carburant/id6818145924",
+        label: { fr: "App Store", en: "App Store" },
+      },
+      {
+        href: "https://fueltracker.fr",
+        label: { fr: "fueltracker.fr", en: "fueltracker.fr" },
+      },
+      {
+        href: "https://app.fueltracker.fr",
+        label: { fr: "Appli web", en: "Web app" },
+      },
+      {
+        href: "https://fueltracker.fr/confidentialite/",
         label: { fr: "Confidentialité", en: "Privacy" },
       },
     ],
     image: fuelIcon,
     paragraphs: {
       fr: [
-        "Fuel Tracker, c'est une appli iOS et Android pour savoir où faire le plein ou recharger au meilleur prix. Elle affiche sur une carte les stations-service, les bornes de recharge et les stations hydrogène avec les prix en direct, à partir des données ouvertes officielles : France, Espagne, Portugal, Andorre, Autriche, Allemagne et Royaume-Uni.",
-        "On peut calculer le coût d'un plein, voir l'historique des prix, garder des favoris, recevoir des alertes et signaler un prix. Les comptes passent par Apple, Google ou l'e-mail (Firebase), et l'appli existe en cinq langues. Une partie de la couche données vient du projet open source Plein (licence MIT), crédité dans l'appli.",
+        "Fuel Tracker — Prix Carburant, c'est une appli iPhone, iPad et web pour trouver le carburant ou la recharge électrique au meilleur prix. Elle affiche sur une carte les stations autour de soi, en vert quand c'est moins cher et en rouge quand c'est plus cher.",
+        "On peut chercher une ville ou une station, voir les bornes électriques, ouvrir la fiche d'une station et lancer l'itinéraire, garder des favoris sans compte (et un widget sur l'écran d'accueil), et calculer un plein. Depuis la v1.2, on peut aussi planifier un trajet. Elle couvre plusieurs pays européens, existe en cinq langues, et a un mode sombre.",
         "## Le chemin",
-        "- 23 septembre 2026 : premier commit, avec create-expo.\n- 5 octobre : publicités AdMob et connexion Google native.\n- 2 novembre : plus de pays, préparation de la sortie Play Store.\n- 13 novembre : corrections demandées par la review d'Apple (règles 4.3 et 4.2.6) : suppression de compte dans les réglages, localisation seulement pendant l'utilisation, publicités qui respectent le suivi (ATT), manifeste de confidentialité. Et des règles de sécurité Firestore.\n- 15 novembre : tag v1.0.0-release.",
-        "C'est du TypeScript, avec Expo, Firebase et AdMob. Pour l'instant, Fuel Tracker est un prototype : le dossier est soumis à Apple, mais l'appli n'est pas encore sur l'App Store.",
+        "- 23 septembre 2026 : premier commit, avec create-expo.\n- 5 octobre : publicités AdMob et connexion Google native.\n- 2 novembre : plus de pays, préparation de la sortie Play Store.\n- 13 novembre : corrections demandées par la review d'Apple (règles 4.3 et 4.2.6) : suppression de compte dans les réglages, localisation seulement pendant l'utilisation, publicités qui respectent le suivi (ATT), manifeste de confidentialité. Et des règles de sécurité Firestore.\n- 15 novembre : tag v1.0.0-release.\n- 19 novembre : sortie sur l'App Store, sur iPhone et iPad.\n- 28 novembre : v1.2, avec le planificateur de trajet. L'appli web est sur app.fueltracker.fr.",
+        "C'est du TypeScript, avec Expo, Firebase et AdMob. L'appli est gratuite, avec des publicités. Elle est sur l'App Store depuis le 19 novembre 2026, et sur le web. Google Play n'est pas encore public. CarPlay est prêt, en attente d'Apple. J'ai raconté la sortie dans l'article du [[fuel-tracker-app-store|19 novembre]].",
       ],
       en: [
-        "Fuel Tracker is an iOS and Android app to find where to fill up or charge for the best price. It maps petrol stations, charging points and hydrogen stations with live prices, from official open data: France, Spain, Portugal, Andorra, Austria, Germany and the UK.",
-        "You can work out the cost of a fill-up, see price history, keep favourites, get alerts and report a price. Accounts go through Apple, Google or email (Firebase), and the app comes in five languages. Part of the data layer comes from the open-source project Plein (MIT), credited in the app.",
+        "Fuel Tracker — Prix Carburant is an iPhone, iPad and web app to find fuel or electric charging at the best price. It maps the stations around you, in green when it's cheaper and in red when it's more expensive.",
+        "You can search for a city or a station, see charging points, open a station's page and start directions, keep favourites without an account (and a home-screen widget), and work out the cost of a fill-up. Since v1.2 you can also plan a trip. It covers several European countries, comes in five languages, and has a dark mode.",
         "## The road so far",
-        "- 23 September 2026: first commit, with create-expo.\n- 5 October: AdMob ads and native Google sign-in.\n- 2 November: more countries, getting ready for the Play Store.\n- 13 November: fixes asked for by Apple's review (guidelines 4.3 and 4.2.6): account deletion in settings, location only while in use, ads that respect tracking (ATT), a privacy manifest. Plus Firestore security rules.\n- 15 November: tag v1.0.0-release.",
-        "It's TypeScript, with Expo, Firebase and AdMob. For now Fuel Tracker is a prototype: it has been submitted to Apple, but the app isn't on the App Store yet.",
+        "- 23 September 2026: first commit, with create-expo.\n- 5 October: AdMob ads and native Google sign-in.\n- 2 November: more countries, getting ready for the Play Store.\n- 13 November: fixes asked for by Apple's review (guidelines 4.3 and 4.2.6): account deletion in settings, location only while in use, ads that respect tracking (ATT), a privacy manifest. Plus Firestore security rules.\n- 15 November: tag v1.0.0-release.\n- 19 November: it ships on the App Store, for iPhone and iPad.\n- 28 November: v1.2, with the trip planner. The web app is at app.fueltracker.fr.",
+        "It's TypeScript, with Expo, Firebase and AdMob. The app is free, with ads. It's been on the App Store since 19 November 2026, and on the web. It isn't public on Google Play yet. CarPlay is ready, waiting on Apple. I wrote about the launch in the [[fuel-tracker-app-store|19 November]] post.",
       ],
     },
   },
@@ -838,8 +850,8 @@ export const posts: Post[] = [
     },
     links: [
       {
-        href: "https://shaiscompany.com",
-        label: { fr: "shaiscompany.com", en: "shaiscompany.com" },
+        href: "https://shaicompany.com",
+        label: { fr: "shaicompany.com", en: "shaicompany.com" },
       },
     ],
     image: shaiscompanySite,
@@ -864,6 +876,10 @@ export const posts: Post[] = [
     },
     links: [
       {
+        href: "https://shai.biz/serpentix/",
+        label: { fr: "Jouer sur shai.biz/serpentix", en: "Play at shai.biz/serpentix" },
+      },
+      {
         href: "https://github.com/Dontbyshai/Serpentix",
         label: { fr: "Dépôt GitHub", en: "GitHub repo" },
       },
@@ -871,14 +887,16 @@ export const posts: Post[] = [
     image: serpentixShot,
     paragraphs: {
       fr: [
-        "Serpentix, c'est mon projet de NSI de novembre 2026 : un site web en Flask avec une base SQLite, et un jeu dans le navigateur entre Snake et Slither.io.",
+        "Serpentix, c'est mon projet de NSI de novembre 2026 : un site web en Flask avec une base SQLite, et un jeu dans le navigateur entre Snake et Slither.io. Le jeu est en ligne, et [shai.biz/serpentix](https://shai.biz/serpentix/) y mène.",
         "Le 9 novembre, je pousse tout en 14 commits. Il y a les comptes (mots de passe hachés, jeton CSRF), une boutique de skins avec des pièces, un classement en SQL qu'on peut trier, un mode solo et des parties en temps réel à 2 ou 3 joueurs avec Socket.IO.",
         "Pour le jeu : collisions case par case, bouclier, compte à rebours et des bonus comme le fantôme, l'aimant, les ciseaux ou le gel. Le tout est couvert par 31 tests unitaires, avec une interface entièrement en noir et blanc et des contrôles tactiles.",
+        "**Mise à jour du 30 novembre 2026 :** depuis le 30 novembre, on peut jouer directement sur [shai.biz/serpentix](https://shai.biz/serpentix/), en HTTPS. Plus besoin de passer par l'adresse IP du serveur.",
       ],
       en: [
-        "Serpentix is my November 2026 computer-science project: a Flask website with a SQLite database, and a browser game somewhere between Snake and Slither.io.",
+        "Serpentix is my November 2026 computer-science project: a Flask website with a SQLite database, and a browser game somewhere between Snake and Slither.io. The game is live, and [shai.biz/serpentix](https://shai.biz/serpentix/) takes you there.",
         "On 9 November I pushed it all in 14 commits. There are accounts (hashed passwords, CSRF token), a skin shop with coins, a sortable SQL leaderboard, a solo mode and real-time matches for 2 or 3 players with Socket.IO.",
         "For the game: cell-by-cell collisions, a shield, a countdown and power-ups like ghost, magnet, scissors or freeze. It's covered by 31 unit tests, with a fully black-and-white interface and touch controls.",
+        "**Update, 30 November 2026:** since 30 November, you can play directly at [shai.biz/serpentix](https://shai.biz/serpentix/), over HTTPS. No more going through the server's IP address.",
       ],
     },
   },
@@ -887,8 +905,8 @@ export const posts: Post[] = [
     date: "2026-11-16",
     title: { fr: "Notia 2 : j'ai refait l'IA de NotiaNote", en: "Notia 2: I rebuilt NotiaNote's AI" },
     description: {
-      fr: "La première version de mon IA était ratée. Je l'ai refaite de zéro : la nouvelle Notia sort le 18 novembre.",
-      en: "The first version of my AI was a miss. I rebuilt it from scratch: the new Notia comes out on 18 November.",
+      fr: "La première version de mon IA était ratée. Je l'ai refaite de zéro : la nouvelle Notia est sortie le 18 novembre.",
+      en: "The first version of my AI was a miss. I rebuilt it from scratch: the new Notia came out on 18 November.",
     },
     image: notianoteIa,
     links: [
@@ -904,7 +922,7 @@ export const posts: Post[] = [
     paragraphs: {
       fr: [
         "Je vais être honnête sur Notia, l'IA de NotiaNote. La première version est sortie le 20 mai 2026, avec la [[notianote-2-7-2|2.5]] de l'appli mobile, la deuxième version publiée sur l'App Store. Et elle était nulle : franchement décevante.",
-        "Alors je l'ai refaite de zéro. La nouvelle version, qui tourne avec le modèle Tia 2, sort le 18 novembre 2026 sur [ia.notianote.fr](https://ia.notianote.fr). Mon idée cette fois : une IA qui t'aide sans faire à ta place.",
+        "Alors je l'ai refaite de zéro. La nouvelle version, qui tourne avec le modèle Tia 2, est sortie le 18 novembre 2026 sur [ia.notianote.fr](https://ia.notianote.fr). Mon idée cette fois : une IA qui t'aide sans faire à ta place.",
         "Par défaut, elle est en mode guide. Tu poses ta question ou tu envoies la photo de ton exercice (photo, PDF, Word ou PowerPoint). Elle te dit ce qui est demandé, te pose une question, puis te donne un indice à la fois, et elle vérifie chaque étape que tu proposes. La solution complète, c'est seulement si tu la demandes. Pour un devoir noté, elle corrige ce que tu as écrit, sans rédiger à ta place.",
         "## Ce qu'elle sait faire",
         "- Des fiches de révision toujours sur le même plan : l'essentiel, la méthode, un exemple corrigé, les pièges à éviter, et 5 questions pour te tester.\n- Des QCM qui expliquent chaque réponse, des flashcards, et tes erreurs qui reviennent dans « À revoir » à 1, 3, 7 puis 14 jours.\n- Un planning de révision avant un contrôle ou un examen.\n- La correction d'une copie critère par critère, avec une note indicative sur 20 : contrôles, brevet, bac de français, bac général et technologique.\n- L'entraînement à l'oral du bac de français, déroulé comme devant le jury, et au grand oral.\n- La lecture à voix haute et la dictée au micro. L'audio passe par le navigateur, il n'est pas envoyé sur nos serveurs.",
@@ -914,7 +932,7 @@ export const posts: Post[] = [
       ],
       en: [
         "I'll be honest about Notia, NotiaNote's AI. The first version came out on 20 May 2026, with [[notianote-2-7-2|2.5]] of the mobile app, the second version published on the App Store. And it was bad: honestly disappointing.",
-        "So I rebuilt it from scratch. The new version, running on the Tia 2 model, comes out on 18 November 2026 at [ia.notianote.fr](https://ia.notianote.fr). My idea this time: an AI that helps you without doing the work for you.",
+        "So I rebuilt it from scratch. The new version, running on the Tia 2 model, came out on 18 November 2026 at [ia.notianote.fr](https://ia.notianote.fr). My idea this time: an AI that helps you without doing the work for you.",
         "By default it's in guide mode. You ask your question or send a photo of your exercise (photo, PDF, Word or PowerPoint). It tells you what's being asked, asks you a question, then gives you one hint at a time, and checks every step you suggest. The full solution only comes if you ask for it. For graded homework, it corrects what you wrote without writing it for you.",
         "## What it can do",
         "- Revision sheets that always follow the same plan: the key points, the method, a worked example, the traps to avoid, and 5 questions to test yourself.\n- Quizzes that explain every answer, flashcards, and your mistakes coming back in “To review” after 1, 3, 7 and 14 days.\n- A revision schedule before a test or an exam.\n- Marking a paper criterion by criterion, with an indicative grade out of 20: tests, the brevet, the French bac, the general and technological bac.\n- Practice for the French bac oral, run like the real jury, and for the grand oral.\n- Read-aloud and mic dictation. The audio goes through the browser and isn't sent to our servers.",
@@ -950,6 +968,97 @@ export const posts: Post[] = [
         "The main product is the willow light garland: a willow branch covered in small warm-white LEDs, to put on a wall, above a bed, a fireplace or a mirror. It comes in three sizes: 72, 96 or 144 LEDs.",
         "Around it, I added small decorations to hang on the branches: mini gold baubles, natural wood snowflakes and mini pine cones.",
         "The first product went into the shop on 12 November 2026. Snowbound is run by Shai Company France (see the [Map](/plan/)).",
+      ],
+    },
+  },
+
+  {
+    slug: "fuel-tracker-app-store",
+    date: "2026-11-19",
+    title: { fr: "Fuel Tracker sort sur l'App Store", en: "Fuel Tracker is out on the App Store" },
+    description: {
+      fr: "Le 19 novembre 2026, Fuel Tracker - Prix Carburant est sur l'App Store. Gratuite, avec des publicités. Une v1.2 le 28 novembre.",
+      en: "On 19 November 2026, Fuel Tracker - Prix Carburant went live on the App Store. Free, with ads. Version 1.2 followed on 28 November.",
+    },
+    links: [
+      {
+        href: "https://apps.apple.com/fr/app/fuel-tracker-prix-carburant/id6818145924",
+        label: { fr: "App Store", en: "App Store" },
+      },
+      {
+        href: "https://fueltracker.fr",
+        label: { fr: "fueltracker.fr", en: "fueltracker.fr" },
+      },
+      {
+        href: "https://app.fueltracker.fr",
+        label: { fr: "Appli web", en: "Web app" },
+      },
+    ],
+    image: fuelIcon,
+    paragraphs: {
+      fr: [
+        "Le 19 novembre 2026, [Fuel Tracker - Prix Carburant](https://apps.apple.com/fr/app/fuel-tracker-prix-carburant/id6818145924) sort sur l'App Store. L'appli est gratuite, avec des publicités. Elle marche sur iPhone et iPad.",
+        "Elle affiche sur une carte les stations autour de soi, en vert quand c'est moins cher et en rouge quand c'est plus cher. On peut chercher une ville ou une station, voir les bornes électriques, lancer un itinéraire, garder des favoris sans compte, avec un widget, et calculer un plein. Cinq langues, mode sombre, plusieurs pays européens.",
+        "Le 28 novembre, la v1.2 ajoute un planificateur de trajet. CarPlay est prêt, en attente d'Apple. Google Play n'est pas encore public. Le site est [fueltracker.fr](https://fueltracker.fr), et l'appli web est sur [app.fueltracker.fr](https://app.fueltracker.fr).",
+      ],
+      en: [
+        "On 19 November 2026, [Fuel Tracker - Prix Carburant](https://apps.apple.com/fr/app/fuel-tracker-prix-carburant/id6818145924) went live on the App Store. The app is free, with ads. It runs on iPhone and iPad.",
+        "It maps the stations around you, in green when it's cheaper and in red when it's more expensive. You can search for a city or a station, see charging points, start directions, keep favourites without an account, with a widget, and work out a fill-up. Five languages, dark mode, several European countries.",
+        "On 28 November, v1.2 added a trip planner. CarPlay is ready, waiting on Apple. It isn't public on Google Play yet. The site is [fueltracker.fr](https://fueltracker.fr), and the web app is at [app.fueltracker.fr](https://app.fueltracker.fr).",
+      ],
+    },
+  },
+  {
+    slug: "shaicompany-domaine",
+    date: "2026-11-30",
+    title: { fr: "Shaï Company passe sur shaicompany.com", en: "Shaï Company moves to shaicompany.com" },
+    description: {
+      fr: "Le 30 novembre 2026, le site de la société passe sur shaicompany.com. L'ancien nom redirige. Le site est en refonte.",
+      en: "On 30 November 2026, the company site moved to shaicompany.com. The old name redirects. The site is being redesigned.",
+    },
+    links: [
+      {
+        href: "https://shaicompany.com",
+        label: { fr: "shaicompany.com", en: "shaicompany.com" },
+      },
+    ],
+    paragraphs: {
+      fr: [
+        "Le 30 novembre 2026, le site de Shaï Company passe sur [shaicompany.com](https://shaicompany.com). L'ancien nom, shaiscompany.com, redirige vers le nouveau, avec le même chemin. Les pages de confidentialité et les CGU restent accessibles.",
+        "Le site est en refonte complète pour l'instant, et la page d'accueil le dit. Je remettrai un vrai site plus tard.",
+        "J'avais déjà raconté cette vitrine dans l'article du [[shai-company|1er février]], et le petit outil qui la mettait à jour dans celui du [[shaiscompany-deploiement|2 novembre]].",
+      ],
+      en: [
+        "On 30 November 2026, the Shaï Company site moved to [shaicompany.com](https://shaicompany.com). The old name, shaiscompany.com, redirects to the new one, keeping the same path. The privacy and terms pages stay available.",
+        "The site is being fully redesigned for now, and the home page says so. I'll put a real site back later.",
+        "I had already written about this showcase in the [[shai-company|1 February]] post, and about the little tool that updated it in the [[shaiscompany-deploiement|2 November]] one.",
+      ],
+    },
+  },
+  {
+    slug: "shai-biz-mail",
+    date: "2026-11-30",
+    title: { fr: "Une adresse @shai.biz", en: "An @shai.biz address" },
+    description: {
+      fr: "Depuis le 30 novembre 2026, on peut demander une adresse mail en @shai.biz. Je valide chaque demande moi-même.",
+      en: "Since 30 November 2026, you can request an @shai.biz email address. I review every request myself.",
+    },
+    links: [
+      {
+        href: "https://shai.biz/mail/",
+        label: { fr: "Demander une adresse", en: "Request an address" },
+      },
+    ],
+    paragraphs: {
+      fr: [
+        "Le 30 novembre 2026, j'ouvre les adresses mail en @shai.biz. Si tu en veux une, tu la demandes sur [shai.biz/mail](/mail/) : tu choisis le nom, tu dis en deux lignes pourquoi tu la veux, et je valide moi-même chaque demande.",
+        "Une fois l'adresse activée, tu lis et tu envoies tes mails ici sur shai.biz, ou dans l'app mail de ton téléphone. Il n'y a pas de publicité.",
+        "Pour m'écrire, mon adresse de contact reste [hello@shai.biz](mailto:hello@shai.biz).",
+      ],
+      en: [
+        "On 30 November 2026 I opened @shai.biz email addresses. If you want one, you request it at [shai.biz/mail](/mail/): you pick the name, you write in two lines why you want it, and I review every request myself.",
+        "Once the address is activated, you read and send mail here on shai.biz, or in the mail app on your phone. There are no ads.",
+        "To write to me, my contact address remains [hello@shai.biz](mailto:hello@shai.biz).",
       ],
     },
   },

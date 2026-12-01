@@ -107,9 +107,9 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
                   <span class="n-sub">{t(locale, "planGroupSub")}</span>
                 </span>
               </button>
-              <a class="n-site mono" href="https://shaiscompany.com" rel="noopener">
+              <a class="n-site mono" href="https://shaicompany.com" rel="noopener">
                 <Icon name="globe" size={13} />
-                shaiscompany.com
+                shaicompany.com
               </a>
             </div>
             <div class="fork" aria-hidden="true">
@@ -256,8 +256,8 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
     <div class="p-main">
       <p class="p-kicker mono">{t(locale, "planGroupSub")}</p>
       <h3 class="p-title">{groupName}</h3>
-      <a class="p-work mono" href="https://shaiscompany.com" rel="noopener">
-        shaiscompany.com
+      <a class="p-work mono" href="https://shaicompany.com" rel="noopener">
+        shaicompany.com
       </a>
     </div>
     <ul class="p-list">
@@ -662,37 +662,37 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
 
 <style>
   .lede {
-    margin-top: 16px;
+    margin-top: 1rem;
     max-width: 60ch;
     color: var(--ink-2);
-    font-size: 16.5px;
+    font-size: 1.03125rem;
   }
   .stats {
     list-style: none;
     padding: 0;
-    margin: 0 0 22px;
+    margin: 0 0 1.375rem;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: .5rem;
   }
   .stats li {
-    padding: 7px 12px;
+    padding: .4375rem .75rem;
     border: 1px solid var(--line);
-    border-radius: 99px;
+    border-radius: 6.1875rem;
     background: var(--tile);
     color: var(--ink-2);
-    font-size: 12.5px;
+    font-size: .78125rem;
   }
   .stats strong {
     color: var(--accent-ink);
     font-weight: 600;
-    margin-right: 2px;
+    margin-right: .125rem;
   }
 
   .stage {
     --wire: color-mix(in srgb, var(--accent) 48%, var(--line-strong));
     --wire-hot: var(--accent);
-    --wire-w: 2px;
+    --wire-w: .125rem;
     display: grid;
     gap: 0;
   }
@@ -701,29 +701,29 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 0 2px 10px;
+    gap: .75rem;
+    padding: 0 .125rem .625rem;
   }
   .hint {
     color: var(--muted);
-    font-size: 11.5px;
+    font-size: .71875rem;
   }
   .zoom {
     position: absolute;
-    left: 12px;
-    bottom: 12px;
+    left: .75rem;
+    bottom: .75rem;
     z-index: 4;
     display: inline-flex;
     align-items: stretch;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: .5rem;
     overflow: hidden;
     background: color-mix(in srgb, var(--tile) 92%, transparent);
     box-shadow: var(--shadow);
   }
   .z-btn {
-    width: 32px;
-    height: 28px;
+    width: 2rem;
+    height: 1.75rem;
     display: grid;
     place-items: center;
     color: var(--ink-2);
@@ -737,7 +737,7 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
     color: var(--ink);
   }
   .z-btn:focus-visible {
-    outline-offset: -2px;
+    outline-offset: -.125rem;
   }
   .z-btn svg {
     stroke: currentColor;
@@ -747,16 +747,16 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   }
   .z-reset {
     width: auto;
-    padding: 0 9px;
+    padding: 0 .5625rem;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: .6875rem;
     letter-spacing: 0.02em;
     color: var(--ink-2);
   }
 
   .board {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(228px, 272px);
+    grid-template-columns: minmax(0, 1fr) minmax(14.25rem, 17rem);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--tile);
@@ -767,35 +767,35 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   .viewport {
     position: relative;
     min-width: 0;
-    height: min(70vh, 700px);
-    min-height: 560px;
+    height: min(70vh, 43.75rem);
+    min-height: 35rem;
     overflow: hidden;
     cursor: grab;
     touch-action: none;
     background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 0);
-    background-size: 22px 22px;
+    background-size: 1.375rem 1.375rem;
   }
   .viewport:focus-visible {
-    outline-offset: -3px;
+    outline-offset: -.1875rem;
   }
   .viewport.is-grabbing {
     cursor: grabbing;
   }
 
   .world {
-    --col-gap: 20px;
-    --oss-w: 228px;
+    --col-gap: 1.25rem;
+    --oss-w: 14.25rem;
     width: 100%;
-    min-width: 1100px;
+    min-width: 68.75rem;
     box-sizing: border-box;
     transform-origin: 0 0;
-    padding: 28px 28px 40px;
+    padding: 1.75rem 1.75rem 2.5rem;
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--oss-w);
     grid-template-areas:
       "me me"
       "group oss";
-    column-gap: 28px;
+    column-gap: 1.75rem;
     row-gap: 0;
     align-items: start;
   }
@@ -818,8 +818,8 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   .row {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(3, minmax(200px, 1fr));
-    gap: 18px var(--col-gap);
+    grid-template-columns: repeat(3, minmax(12.5rem, 1fr));
+    gap: 1.125rem var(--col-gap);
     position: relative;
   }
   .oss-col {
@@ -836,12 +836,12 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   .me-fork {
     position: relative;
     width: 100%;
-    height: 44px;
+    height: 2.75rem;
   }
   .group-stem,
   .oss-stem {
     width: var(--wire-w);
-    height: 36px;
+    height: 2.25rem;
     margin: 0 auto;
     background: var(--wire);
   }
@@ -849,8 +849,8 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   .stem.part {
     background: repeating-linear-gradient(
       to bottom,
-      var(--wire) 0 5px,
-      transparent 5px 9px
+      var(--wire) 0 .3125rem,
+      transparent .3125rem .5625rem
     );
   }
   .wire-dash.bus-seg {
@@ -878,7 +878,7 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
     grid-template-columns: 1fr 1fr;
   }
   .bus.me-bus {
-    left: calc((100% - 28px - var(--oss-w)) / 2);
+    left: calc((100% - 1.75rem - var(--oss-w)) / 2);
     right: calc(var(--oss-w) / 2);
   }
   .bus-seg {
@@ -887,7 +887,7 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   }
   .stem {
     width: var(--wire-w);
-    height: 36px;
+    height: 2.25rem;
     margin: 0 auto;
     background: var(--wire);
     position: relative;
@@ -895,8 +895,8 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   .stem.part {
     background: repeating-linear-gradient(
       to bottom,
-      var(--wire) 0 5px,
-      transparent 5px 9px
+      var(--wire) 0 .3125rem,
+      transparent .3125rem .5625rem
     );
   }
   .wire {
@@ -928,8 +928,8 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   .stage[data-hot="oss"] .wire-dash.oss-stem {
     background: repeating-linear-gradient(
       to bottom,
-      var(--wire-hot) 0 5px,
-      transparent 5px 9px
+      var(--wire-hot) 0 .3125rem,
+      transparent .3125rem .5625rem
     );
   }
   .stage[data-hot="me"] .wire-dash.bus-seg,
@@ -959,7 +959,7 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
     display: grid;
     width: 100%;
     text-align: left;
-    padding: 11px 12px 10px;
+    padding: .6875rem .75rem .625rem;
     background: var(--tile);
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -985,13 +985,13 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
     max-width: 100%;
     grid-template-columns: auto 1fr;
     align-items: center;
-    gap: 12px;
-    padding: 12px 20px 12px 14px;
+    gap: .75rem;
+    padding: .75rem 1.25rem .75rem .875rem;
   }
   .me-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: .5625rem;
     display: grid;
     place-items: center;
     background: var(--tile-2);
@@ -1013,27 +1013,27 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
     box-shadow: none;
   }
   .group-logo {
-    width: 42px;
-    height: 32px;
+    width: 2.625rem;
+    height: 2rem;
     object-fit: contain;
     background: #0b0b0d;
-    border-radius: 8px;
-    padding: 3px 4px;
+    border-radius: .5rem;
+    padding: .1875rem .25rem;
     border: 1px solid var(--line);
     flex: none;
   }
   .n-site {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: .375rem;
     width: 100%;
-    padding: 7px 14px 9px;
+    padding: .4375rem .875rem .5625rem;
     border: 1px solid var(--line);
     border-top: 0;
     border-radius: 0 0 var(--radius) var(--radius);
     background: var(--tile);
     color: var(--ink-2);
-    font-size: 11.5px;
+    font-size: .71875rem;
   }
   .n-site:hover,
   .n-site:focus-visible {
@@ -1041,47 +1041,47 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
     background: color-mix(in srgb, var(--accent) 12%, var(--tile));
   }
   .n-site:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
+    outline: .125rem solid var(--accent);
+    outline-offset: -.125rem;
   }
   .n-name {
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: 17px;
+    font-size: 1.0625rem;
     line-height: 1.2;
     letter-spacing: -0.01em;
     color: var(--ink);
   }
   .me .n-name,
   .root .n-name {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
   .n-sub,
   .n-meta {
     display: block;
-    margin-top: 2px;
-    font-size: 12px;
+    margin-top: .125rem;
+    font-size: .75rem;
     color: var(--ink-2);
     line-height: 1.35;
   }
   .n-meta {
-    margin-top: 7px;
-    padding-top: 7px;
+    margin-top: .4375rem;
+    padding-top: .4375rem;
     border-top: 1px solid var(--line);
-    font-size: 11.5px;
+    font-size: .71875rem;
     color: var(--muted);
     white-space: normal;
   }
   .n-head {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: .625rem;
   }
   .n-badge {
-    width: 32px;
-    height: 32px;
+    width: 2rem;
+    height: 2rem;
     flex: none;
-    border-radius: 8px;
+    border-radius: .5rem;
     display: grid;
     place-items: center;
     background: var(--tile-2);
@@ -1100,20 +1100,20 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
     top: 50%;
     left: 50%;
     translate: -50% -50%;
-    padding: 2px 7px;
-    border-radius: 99px;
+    padding: .125rem .4375rem;
+    border-radius: 6.1875rem;
     background: var(--accent);
     color: #fff;
-    font-size: 10.5px;
+    font-size: .65625rem;
     font-weight: 600;
     white-space: nowrap;
-    box-shadow: 0 0 0 3px var(--tile);
+    box-shadow: 0 0 0 .1875rem var(--tile);
     z-index: 2;
   }
   .share.part {
     background: var(--tile);
     color: var(--accent-ink);
-    border: 1.5px dashed var(--accent);
+    border: .09375rem dashed var(--accent);
   }
 
   .branch,
@@ -1149,19 +1149,19 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   .pj-main,
   .p-pjs a {
     display: grid;
-    grid-template-columns: 26px 1fr auto;
+    grid-template-columns: 1.625rem 1fr auto;
     align-items: center;
-    gap: 8px;
-    padding: 6px 10px;
+    gap: .5rem;
+    padding: .375rem .625rem;
     color: var(--ink);
   }
   .pj + .pj .pj-main {
     border-top: 1px solid var(--line);
   }
   .pj-ic {
-    width: 26px;
-    height: 26px;
-    border-radius: 6px;
+    width: 1.625rem;
+    height: 1.625rem;
+    border-radius: .375rem;
     border: 1px solid var(--line);
     background: #fff;
     object-fit: cover;
@@ -1172,7 +1172,7 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   .pj-ic.pixel {
     image-rendering: pixelated;
     object-fit: contain;
-    padding: 3px;
+    padding: .1875rem;
   }
   .pj-mono {
     display: grid;
@@ -1180,7 +1180,7 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
     background: var(--tile-2);
     color: var(--ink-2);
     font-family: var(--font-mono);
-    font-size: 9.5px;
+    font-size: .59375rem;
     font-weight: 600;
   }
   .pj-snow {
@@ -1197,7 +1197,7 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   }
   .pj-name {
     font-weight: 500;
-    font-size: 13px;
+    font-size: .8125rem;
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1225,9 +1225,9 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   }
 
   .oss-kicker {
-    margin: 0 0 8px;
+    margin: 0 0 .5rem;
     color: var(--muted);
-    font-size: 11px;
+    font-size: .6875rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
@@ -1245,7 +1245,7 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
     background: transparent;
     grid-template-columns: auto 1fr;
     align-items: center;
-    gap: 10px;
+    gap: .625rem;
   }
   .oss-wrap .pjs {
     border: 0;
@@ -1254,8 +1254,8 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   .n-foot {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 8px 10px 10px;
+    gap: .375rem;
+    padding: .5rem .625rem .625rem;
     width: 100%;
     color: var(--ink-2);
     border-top: 1px solid var(--line);
@@ -1269,40 +1269,40 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   .panel {
     border-left: 1px solid var(--line);
     background: var(--bg);
-    padding: 16px 16px 18px;
+    padding: 1rem 1rem 1.125rem;
     min-width: 0;
     overflow: auto;
   }
   .p-kicker {
     color: var(--muted);
-    font-size: 11px;
+    font-size: .6875rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
   .p-title {
-    margin: 6px 0 0;
+    margin: .375rem 0 0;
     font-family: var(--font-serif);
     font-weight: 400;
-    font-size: 22px;
+    font-size: 1.375rem;
     line-height: 1.15;
     letter-spacing: -0.015em;
     color: var(--ink);
   }
   .p-lead {
-    margin-top: 6px;
-    font-size: 13px;
+    margin-top: .375rem;
+    font-size: .8125rem;
     color: var(--ink-2);
   }
   .p-facts {
-    margin: 12px 0 0;
-    padding: 8px 10px;
+    margin: .75rem 0 0;
+    padding: .5rem .625rem;
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 4px 12px;
-    border-radius: 8px;
+    gap: .25rem .75rem;
+    border-radius: .5rem;
     background: var(--tile);
     border: 1px solid var(--line);
-    font-size: 12.5px;
+    font-size: .78125rem;
   }
   .p-facts dt {
     color: var(--muted);
@@ -1314,33 +1314,33 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   .p-list {
     list-style: none;
     padding: 0;
-    margin: 14px 0 0;
+    margin: .875rem 0 0;
     display: grid;
-    gap: 8px;
+    gap: .5rem;
   }
   .p-list li {
     display: grid;
     gap: 1px;
-    font-size: 12.5px;
+    font-size: .78125rem;
     color: var(--ink-2);
   }
   .p-list strong {
     font-weight: 500;
     color: var(--ink);
-    font-size: 13px;
+    font-size: .8125rem;
   }
   .p-aside {
-    margin-top: 14px;
-    font-size: 12.5px;
+    margin-top: .875rem;
+    font-size: .78125rem;
     color: var(--muted);
   }
   .p-proj-k {
-    margin-top: 16px;
+    margin-top: 1rem;
   }
   .p-pjs {
     list-style: none;
     padding: 0;
-    margin: 8px 0 0;
+    margin: .5rem 0 0;
     display: grid;
   }
   .p-pjs li {
@@ -1351,7 +1351,7 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
     border-top: 0;
   }
   .p-pjs a {
-    padding: 7px 0;
+    padding: .4375rem 0;
   }
   .p-pjs a span {
     display: grid;
@@ -1359,17 +1359,17 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   }
   .p-pjs strong {
     font-weight: 500;
-    font-size: 13.5px;
+    font-size: .84375rem;
   }
   .p-note {
-    font-size: 12px;
+    font-size: .75rem;
     color: var(--ink-2);
   }
   .p-site {
-    margin: -4px 0 8px 34px;
+    margin: -.25rem 0 .5rem 2.125rem;
     width: fit-content;
     color: var(--ink-2);
-    font-size: 11.5px;
+    font-size: .71875rem;
   }
   .p-site:hover {
     color: var(--accent-ink);
@@ -1377,8 +1377,8 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   .p-work {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    margin-top: 10px;
+    gap: .375rem;
+    margin-top: .625rem;
     color: var(--ink-2);
   }
   .p-work:hover {
@@ -1386,20 +1386,20 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   }
 
   .note {
-    margin-top: 22px;
-    font-size: 13px;
+    margin-top: 1.375rem;
+    font-size: .8125rem;
     color: var(--ink-2);
   }
 
-  /* Le contour global (offset 3px, coins 4px) déborde des cartes */
+  /* Le contour global (offset .1875rem, coins .25rem) déborde des cartes */
   .node:focus-visible,
   .pj-main:focus-visible,
   .n-foot:focus-visible,
   .p-pjs a:focus-visible,
   .p-site:focus-visible,
   .p-work:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
+    outline: .125rem solid var(--accent);
+    outline-offset: -.125rem;
   }
   .pj-main:focus-visible,
   .p-pjs a:focus-visible {
@@ -1407,13 +1407,13 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
   }
 
   /* À 1440 le panneau latéral coincé trop les cartes : on le passe en dessous */
-  @container main (max-width: 1200px) {
+  @container main (max-width: 75rem) {
     .board {
       grid-template-columns: 1fr;
     }
     .viewport {
-      height: min(72vh, 720px);
-      min-height: 600px;
+      height: min(72vh, 45rem);
+      min-height: 37.5rem;
     }
     .panel {
       border-left: 0;
@@ -1421,8 +1421,8 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
     }
     .panel-body {
       display: grid;
-      grid-template-columns: minmax(200px, 280px) minmax(0, 1fr);
-      gap: 8px 36px;
+      grid-template-columns: minmax(12.5rem, 17.5rem) minmax(0, 1fr);
+      gap: .5rem 2.25rem;
       align-items: start;
     }
     .p-proj-k {
@@ -1457,8 +1457,8 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
       min-height: 0;
     }
     .viewport {
-      height: min(72vh, 560px);
-      min-height: 420px;
+      height: min(72vh, 35rem);
+      min-height: 26.25rem;
       overflow: hidden;
       cursor: grab;
       touch-action: none;
@@ -1467,8 +1467,8 @@ const companySummary = (c: Company) => `${c.country[locale]} · ${c.owners[local
       display: inline-flex;
     }
     .z-btn {
-      width: 36px;
-      height: 32px;
+      width: 2.25rem;
+      height: 2rem;
     }
     .panel {
       border-left: 0;

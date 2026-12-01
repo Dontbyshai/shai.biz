@@ -156,7 +156,7 @@ const status = {
       <Icon name="github" size={42} class="gh-logo" />
       <div class="gh-text">
         <p class="mono">@Dontbyshai</p>
-        <p><strong>13</strong> <span>{t(locale, "reposPublic")}</span></p>
+        <p><strong>9</strong> <span>{t(locale, "reposPublic")}</span></p>
       </div>
       <span class="go"><Icon name="arrow" size={16} /></span>
     </a>
@@ -218,7 +218,7 @@ const status = {
         <li><a href="https://twitter.com/Dontbyshai" rel="me noopener"><Icon name="x" size={15} /><span>X</span><span class="mono h">@Dontbyshai</span><Icon name="arrow" size={13} class="ea" /></a></li>
         <li><a href="https://www.linkedin.com/in/shai-chomette-dugat-276a542a0/" rel="me noopener"><Icon name="linkedin" size={15} /><span>LinkedIn</span><span class="mono h">Shaï Chomette-Dugat</span><Icon name="arrow" size={13} class="ea" /></a></li>
         <li><a href="https://www.instagram.com/dontbyshai/" rel="me noopener"><Icon name="instagram" size={15} /><span>Instagram</span><span class="mono h">@dontbyshai</span><Icon name="arrow" size={13} class="ea" /></a></li>
-        <li><a href="mailto:dontbyshai@gmail.com"><Icon name="mail" size={15} /><span>E-mail</span><span class="mono h">dontbyshai@gmail.com</span><Icon name="arrow" size={13} class="ea" /></a></li>
+        <li><a href="mailto:hello@shai.biz"><Icon name="mail" size={15} /><span>E-mail</span><span class="mono h">hello@shai.biz</span><Icon name="arrow" size={13} class="ea" /></a></li>
       </ul>
     </section>
   </div>
@@ -262,7 +262,7 @@ const status = {
     clip: rect(0 0 0 0);
   }
   .bento {
-    --row: clamp(172px, 16cqw, 220px);
+    --row: clamp(10.75rem, 16cqw, 13.75rem);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: minmax(var(--row), auto);
@@ -283,9 +283,9 @@ const status = {
       "snow snow"
       "else else";
   }
-  @container main (min-width: 760px) {
+  @container main (min-width: 47.5rem) {
     .bento {
-      --row: clamp(180px, 17cqw, 224px);
+      --row: clamp(11.25rem, 17cqw, 14rem);
       grid-template-columns: repeat(8, minmax(0, 1fr));
       grid-template-areas:
         "intro intro intro intro intro nn nn nn"
@@ -298,9 +298,9 @@ const status = {
         "snow snow snow snow else else else else";
     }
   }
-  @container main (min-width: 1240px) {
+  @container main (min-width: 77.5rem) {
     .bento {
-      --row: clamp(196px, 13.2cqw, 250px);
+      --row: clamp(12.25rem, 13.2cqw, 15.625rem);
       grid-template-columns: repeat(12, minmax(0, 1fr));
       grid-template-areas:
         "intro intro intro intro intro nn nn nn clock clock prof prof"
@@ -311,7 +311,7 @@ const status = {
     }
   }
   .tile {
-    padding: clamp(16px, 1.3vw, 22px);
+    padding: clamp(1rem, 1.3vw, 1.375rem);
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -320,14 +320,14 @@ const status = {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 12px;
+    gap: .75rem;
   }
 
   /* Intro */
   .intro {
     grid-area: intro;
     padding: 0;
-    min-height: 340px;
+    min-height: 21.25rem;
     container-type: inline-size;
     container-name: intro;
   }
@@ -338,25 +338,25 @@ const status = {
   }
   .bubble {
     /* en bas à droite du cadre : le Puy de Dôme et l'antenne restent dégagés à gauche */
-    margin: auto clamp(16px, 1.6vw, 26px) clamp(16px, 1.6vw, 26px) auto;
-    width: clamp(250px, 62cqw, 410px);
+    margin: auto clamp(1rem, 1.6vw, 1.625rem) clamp(1rem, 1.6vw, 1.625rem) auto;
+    width: clamp(15.625rem, 62cqw, 25.625rem);
     background: color-mix(in srgb, var(--tile) 90%, transparent);
-    backdrop-filter: blur(10px) saturate(1.2);
-    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    backdrop-filter: blur(.625rem) saturate(1.2);
+    -webkit-backdrop-filter: blur(.625rem) saturate(1.2);
     border: 1px solid var(--line);
-    border-radius: 4px 14px 14px 14px;
-    padding: 16px 18px;
-    font-size: 14.5px;
+    border-radius: .25rem .875rem .875rem .875rem;
+    padding: 1rem 1.125rem;
+    font-size: .90625rem;
     line-height: 1.55;
     color: var(--ink-2);
     box-shadow: var(--shadow);
   }
   .bubble-name {
     font-family: var(--font-serif);
-    font-size: 22px;
+    font-size: 1.375rem;
     color: var(--ink);
     letter-spacing: -0.01em;
-    margin-bottom: 6px;
+    margin-bottom: .375rem;
     font-variation-settings: "opsz" 40;
   }
   .bubble :global(strong) {
@@ -364,13 +364,13 @@ const status = {
     font-weight: 600;
   }
   .bubble .more {
-    margin-top: 8px;
+    margin-top: .5rem;
     color: var(--muted);
   }
   .bubble :global(a) {
     color: var(--accent-ink);
     text-decoration: underline;
-    text-underline-offset: 2px;
+    text-underline-offset: .125rem;
   }
 
   /* Horloge */
@@ -379,10 +379,10 @@ const status = {
   }
   .time {
     font-family: var(--font-serif);
-    font-size: clamp(50px, 4.6vw, 70px);
+    font-size: clamp(3.125rem, 4.6vw, 4.375rem);
     line-height: 1;
     letter-spacing: -0.03em;
-    margin-top: 14px;
+    margin-top: .875rem;
     font-variant-numeric: tabular-nums;
     font-variation-settings: "opsz" 72;
   }
@@ -399,15 +399,15 @@ const status = {
   .clock-foot {
     margin-top: auto;
     display: grid;
-    gap: 4px;
+    gap: .25rem;
     color: var(--muted);
   }
   .status,
   .prof-now {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 13px;
+    gap: .5rem;
+    font-size: .8125rem;
     color: var(--ink-2);
   }
 
@@ -424,21 +424,21 @@ const status = {
     justify-content: space-between;
   }
   .nn-head img {
-    border-radius: 14px;
+    border-radius: .875rem;
     border: 1px solid var(--line);
     background: #fff;
   }
   .nn h2 {
-    font-size: clamp(30px, 2.4vw, 38px);
-    margin-top: 16px;
+    font-size: clamp(1.875rem, 2.4vw, 2.375rem);
+    margin-top: 1rem;
   }
   .nn-text {
-    margin-top: 6px;
+    margin-top: .375rem;
     color: var(--ink-2);
-    font-size: 13.5px;
+    font-size: .84375rem;
   }
   .nn-meta {
-    margin-top: 8px;
+    margin-top: .5rem;
     color: var(--muted);
   }
   .nn {
@@ -448,8 +448,8 @@ const status = {
   .phone {
     position: absolute;
     left: 50%;
-    top: calc(100% - clamp(190px, 46cqw, 300px));
-    width: clamp(150px, 58cqw, 250px);
+    top: calc(100% - clamp(11.875rem, 46cqw, 18.75rem));
+    width: clamp(9.375rem, 58cqw, 15.625rem);
     translate: -50% 0;
     rotate: -3deg;
     transition:
@@ -458,7 +458,7 @@ const status = {
     z-index: -1;
   }
   .nn:hover .phone {
-    translate: -50% -26px;
+    translate: -50% -1.625rem;
     rotate: 0deg;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -470,17 +470,17 @@ const status = {
   /* Profil */
   .prof {
     grid-area: prof;
-    gap: 10px;
+    gap: .625rem;
   }
   .avatar {
     --ink: var(--bg);
-    width: 48px;
-    height: 48px;
-    border-radius: 999px;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 62.4375rem;
     display: grid;
     place-items: center;
     background: #221e19;
-    box-shadow: inset 0 -6px 14px rgb(0 0 0 / 0.25);
+    box-shadow: inset 0 -.375rem .875rem rgb(0 0 0 / 0.25);
   }
   :global([data-theme="dark"]) .avatar {
     background: #efe8dc;
@@ -495,7 +495,7 @@ const status = {
     color: var(--muted);
   }
   .prof-role {
-    font-size: 13px;
+    font-size: .8125rem;
   }
   .prof-now {
     margin-top: auto;
@@ -508,7 +508,7 @@ const status = {
   .more-link {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: .25rem;
     color: var(--muted);
     transition: color 0.2s;
   }
@@ -526,17 +526,17 @@ const status = {
   }
   .latest li a {
     display: grid;
-    grid-template-columns: 58px 1fr auto;
+    grid-template-columns: 3.625rem 1fr auto;
     align-items: center;
-    gap: 12px;
-    padding: 7px 2px;
+    gap: .75rem;
+    padding: .4375rem .125rem;
   }
   .latest time {
     color: var(--muted);
   }
   .latest-title {
     font-family: var(--font-serif);
-    font-size: 18px;
+    font-size: 1.125rem;
     line-height: 1.25;
     white-space: nowrap;
     overflow: hidden;
@@ -546,7 +546,7 @@ const status = {
   .latest :global(.latest-arrow) {
     color: var(--muted);
     opacity: 0;
-    transform: translate(-4px, 4px);
+    transform: translate(-.25rem, .25rem);
     transition:
       opacity 0.2s,
       transform 0.3s var(--ease);
@@ -574,34 +574,34 @@ const status = {
     padding: 0;
     container-type: inline-size;
     container-name: topo;
-    min-height: 340px;
+    min-height: 21.25rem;
   }
   .topo-label {
     position: absolute;
-    right: 14px;
-    bottom: 14px;
-    max-width: min(280px, calc(100% - 28px));
-    padding: 12px 14px;
+    right: .875rem;
+    bottom: .875rem;
+    max-width: min(17.5rem, calc(100% - 1.75rem));
+    padding: .75rem .875rem;
     background: color-mix(in srgb, var(--tile) 86%, transparent);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(.5rem);
+    -webkit-backdrop-filter: blur(.5rem);
     border: 1px solid var(--line);
-    border-radius: 10px;
+    border-radius: .625rem;
     box-shadow: var(--shadow);
   }
   .topo-label .mono {
     color: var(--muted);
-    font-size: 11px;
+    font-size: .6875rem;
   }
   .topo-name {
     font-family: var(--font-serif);
-    font-size: 22px;
+    font-size: 1.375rem;
     line-height: 1.15;
-    margin-top: 2px;
+    margin-top: .125rem;
   }
   .topo-text {
-    margin-top: 4px;
-    font-size: 12.5px;
+    margin-top: .25rem;
+    font-size: .78125rem;
     color: var(--ink-2);
   }
 
@@ -612,26 +612,26 @@ const status = {
   .apps ul {
     list-style: none;
     margin: auto 0 0;
-    padding: 12px 0 0;
+    padding: .75rem 0 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px 8px;
+    gap: .75rem .5rem;
   }
   .apps a {
     display: grid;
     justify-items: center;
     text-align: center;
-    gap: 2px;
+    gap: .125rem;
   }
   .app-ico {
-    width: 54px;
-    height: 54px;
-    border-radius: 14px;
+    width: 3.375rem;
+    height: 3.375rem;
+    border-radius: .875rem;
     overflow: hidden;
     background: #fff;
     border: 1px solid var(--line);
-    box-shadow: 0 6px 14px -10px rgb(0 0 0 / 0.5);
-    margin-bottom: 4px;
+    box-shadow: 0 .375rem .875rem -.625rem rgb(0 0 0 / 0.5);
+    margin-bottom: .25rem;
     transition: transform 0.35s var(--ease);
   }
   .app-ico img {
@@ -642,19 +642,19 @@ const status = {
   .app-ico img.pixel {
     image-rendering: pixelated;
     object-fit: contain;
-    padding: 6px;
+    padding: .375rem;
   }
   .apps a:hover .app-ico {
-    transform: translateY(-4px) scale(1.04);
+    transform: translateY(-.25rem) scale(1.04);
   }
   .app-name {
-    font-size: 12.5px;
+    font-size: .78125rem;
     font-weight: 500;
     line-height: 1.2;
     white-space: nowrap;
   }
   .app-note {
-    font-size: 10px;
+    font-size: .625rem;
     color: var(--muted);
   }
   .apps a:hover .app-name {
@@ -667,26 +667,26 @@ const status = {
   }
   .ltl-head {
     display: flex;
-    gap: 10px;
+    gap: .625rem;
     align-items: center;
   }
   .ltl-head img {
-    border-radius: 11px;
+    border-radius: .6875rem;
     background: #fff;
     border: 1px solid var(--line);
   }
   .ltl-name {
     font-weight: 600;
-    font-size: 14px;
+    font-size: .875rem;
   }
   .ltl-meta {
     color: var(--muted);
-    font-size: 11px;
+    font-size: .6875rem;
   }
   .ecg {
     width: 100%;
-    height: 46px;
-    margin: auto 0 10px;
+    height: 2.875rem;
+    margin: auto 0 .625rem;
   }
   .ecg path {
     fill: none;
@@ -710,9 +710,9 @@ const status = {
     }
   }
   .ltl-text {
-    font-size: 13px;
+    font-size: .8125rem;
     color: var(--ink-2);
-    padding-right: 40px;
+    padding-right: 2.5rem;
   }
 
   /* GitHub */
@@ -728,19 +728,19 @@ const status = {
     transform: rotate(-8deg) scale(1.05);
   }
   .gh-text {
-    padding-right: 40px;
+    padding-right: 2.5rem;
   }
   .gh-text .mono {
     color: var(--muted);
   }
   .gh-text p:last-child {
-    font-size: 14px;
+    font-size: .875rem;
   }
   .gh-text strong {
     font-family: var(--font-serif);
-    font-size: 30px;
+    font-size: 1.875rem;
     font-weight: 400;
-    margin-right: 2px;
+    margin-right: .125rem;
   }
 
   /* Langages */
@@ -749,34 +749,34 @@ const status = {
   }
   .bar {
     display: flex;
-    height: 10px;
-    gap: 2px;
-    border-radius: 99px;
+    height: .625rem;
+    gap: .125rem;
+    border-radius: 6.1875rem;
     overflow: hidden;
-    margin: 14px 0 12px;
+    margin: .875rem 0 .75rem;
   }
   .lang ul {
     list-style: none;
     margin: auto 0 0;
     padding: 0;
     display: grid;
-    gap: 5px;
-    font-size: 13px;
+    gap: .3125rem;
+    font-size: .8125rem;
   }
   .lang li {
     display: grid;
-    grid-template-columns: 10px 1fr auto;
-    gap: 8px;
+    grid-template-columns: .625rem 1fr auto;
+    gap: .5rem;
     align-items: center;
   }
   .sw {
-    width: 8px;
-    height: 8px;
-    border-radius: 2px;
+    width: .5rem;
+    height: .5rem;
+    border-radius: .125rem;
   }
   .pct {
     color: var(--muted);
-    font-size: 11.5px;
+    font-size: .71875rem;
   }
 
   /* Bitixe */
@@ -789,13 +789,13 @@ const status = {
     align-items: center;
   }
   .bx-head img {
-    border-radius: 11px;
+    border-radius: .6875rem;
     border: 1px solid var(--line);
   }
   .spark {
-    width: calc(100% + 2 * clamp(16px, 1.3vw, 22px));
-    margin: auto calc(-1 * clamp(16px, 1.3vw, 22px)) 8px;
-    height: 44px;
+    width: calc(100% + 2 * clamp(1rem, 1.3vw, 1.375rem));
+    margin: auto calc(-1 * clamp(1rem, 1.3vw, 1.375rem)) .5rem;
+    height: 2.75rem;
   }
   .spark-line {
     fill: none;
@@ -804,7 +804,7 @@ const status = {
     vector-effect: non-scaling-stroke;
   }
   .bx-text {
-    padding-right: 40px;
+    padding-right: 2.5rem;
   }
   .bx-name {
     font-weight: 600;
@@ -833,10 +833,10 @@ const status = {
   }
   .flakes i {
     position: absolute;
-    top: -10px;
+    top: -.625rem;
     width: var(--s);
     height: var(--s);
-    border-radius: 99px;
+    border-radius: 6.1875rem;
     background: #fff;
     opacity: 0.75;
     animation: fall var(--d) linear infinite;
@@ -844,13 +844,13 @@ const status = {
   }
   @keyframes fall {
     to {
-      transform: translate(24px, 280px);
+      transform: translate(1.5rem, 17.5rem);
     }
   }
   .snow-chip {
     position: absolute;
-    top: 18px;
-    left: 18px;
+    top: 1.125rem;
+    left: 1.125rem;
     background: rgb(255 255 255 / 0.1);
     border-color: rgb(255 255 255 / 0.2);
     color: #eef3f8;
@@ -859,18 +859,18 @@ const status = {
     background: #9fd3ff;
   }
   .snow-title {
-    font-size: clamp(38px, 3.4vw, 52px);
+    font-size: clamp(2.375rem, 3.4vw, 3.25rem);
     font-style: italic;
   }
   .snow-text {
     color: rgb(238 243 248 / 0.75);
-    font-size: 14px;
-    margin-top: 4px;
-    padding-right: 44px;
+    font-size: .875rem;
+    margin-top: .25rem;
+    padding-right: 2.75rem;
   }
   .snow-meta {
-    margin-top: 10px;
-    font-size: 11px;
+    margin-top: .625rem;
+    font-size: .6875rem;
     letter-spacing: 0.04em;
     color: rgb(238 243 248 / 0.62);
   }
@@ -889,16 +889,16 @@ const status = {
     padding: 0;
     margin: auto 0 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-    column-gap: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr));
+    column-gap: 1.75rem;
   }
   .else a {
     display: grid;
-    grid-template-columns: 18px auto 1fr 14px;
+    grid-template-columns: 1.125rem auto 1fr .875rem;
     align-items: center;
-    gap: 10px;
-    padding: 7px 0;
-    font-size: 14px;
+    gap: .625rem;
+    padding: .4375rem 0;
+    font-size: .875rem;
     color: var(--ink-2);
     border-bottom: 1px dashed var(--line);
     transition: color 0.2s;
@@ -908,7 +908,7 @@ const status = {
   }
   .else .h {
     color: var(--muted);
-    font-size: 11.5px;
+    font-size: .71875rem;
     text-align: right;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -926,84 +926,84 @@ const status = {
     color: var(--accent);
   }
 
-  @container main (max-width: 759px) {
+  @container main (max-width: 47.4375rem) {
     .intro {
-      min-height: 420px;
+      min-height: 26.25rem;
     }
     .bubble {
       position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 12px;
+      left: .75rem;
+      right: .75rem;
+      bottom: .75rem;
       width: auto;
       margin: 0;
-      border-radius: 4px 14px 14px 14px;
-      padding: 14px 16px;
-      font-size: 14px;
+      border-radius: .25rem .875rem .875rem .875rem;
+      padding: .875rem 1rem;
+      font-size: .875rem;
     }
     .bubble-name {
-      font-size: 20px;
+      font-size: 1.25rem;
     }
     .nn {
-      min-height: 340px;
+      min-height: 21.25rem;
     }
     .phone {
       left: auto;
-      right: 18px;
+      right: 1.125rem;
       width: 40%;
       top: 46%;
       translate: 0 0;
     }
     .nn:hover .phone {
-      translate: 0 -16px;
+      translate: 0 -1rem;
     }
     .nn-text,
     .nn-meta {
       max-width: 54%;
     }
     .time {
-      font-size: 44px;
-      margin-top: 10px;
+      font-size: 2.75rem;
+      margin-top: .625rem;
     }
     .clock-foot {
-      margin-top: 12px;
+      margin-top: .75rem;
     }
     .clock-foot .mono {
-      font-size: 11px;
+      font-size: .6875rem;
     }
     .status,
     .prof-now {
-      font-size: 12.5px;
+      font-size: .78125rem;
       align-items: flex-start;
     }
     .status .dot,
     .prof-now .dot {
-      margin-top: 6px;
+      margin-top: .375rem;
     }
     .prof-name {
-      font-size: 14px;
+      font-size: .875rem;
       line-height: 1.3;
     }
     .prof-role {
       display: none;
     }
     .latest-title {
-      font-size: 16.5px;
+      font-size: 1.03125rem;
     }
     .latest li a {
-      grid-template-columns: 50px 1fr;
+      grid-template-columns: 3.125rem 1fr;
     }
     .latest :global(.latest-arrow) {
       display: none;
     }
     .topo {
-      min-height: 400px;
+      min-height: 25rem;
     }
     .topo-text {
       display: none;
     }
     .app-name {
-      font-size: 11.5px;
+      font-size: .71875rem;
       white-space: normal;
     }
     .ltl-text {
@@ -1012,17 +1012,17 @@ const status = {
     .gh-text,
     .bx-text {
       padding-right: 0;
-      margin-bottom: 42px;
+      margin-bottom: 2.625rem;
     }
     .gh-text p:last-child span {
       display: block;
-      font-size: 13px;
+      font-size: .8125rem;
     }
     .else .h {
       display: none;
     }
     .else a {
-      grid-template-columns: 18px 1fr 14px;
+      grid-template-columns: 1.125rem 1fr .875rem;
     }
   }
 </style>
