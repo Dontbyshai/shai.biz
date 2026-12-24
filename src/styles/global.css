@@ -26,10 +26,10 @@
 
   --side: 212px;
   --gap: 10px;
-  --radius: 4px;
-  --radius-sm: 3px;
-  --tile-shadow: none;
-  --tile-shadow-hover: none;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --tile-shadow: 0 1px 2px rgba(15, 23, 42, .03), 0 6px 20px rgba(15, 23, 42, .035);
+  --tile-shadow-hover: 0 4px 16px rgba(15, 23, 42, .065);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --sans: "Geist Variable", system-ui, -apple-system, sans-serif;
   --mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, monospace;
@@ -68,7 +68,7 @@
   --c-l2: #1d4ed8;
   --c-l3: #3b82f6;
   --c-l4: #93c5fd;
-  --tile-shadow: none;
+  --tile-shadow: 0 1px 2px rgba(15, 23, 42, .03), 0 6px 20px rgba(15, 23, 42, .035);
   --tile-shadow-hover: 0 0 0 1px rgba(96, 165, 250, 0.08);
   color-scheme: dark;
 }
@@ -2141,3 +2141,438 @@ a.tile:hover .go {
 /* Profile card — cleaner line wrapping */
 .prof-name { font-size: 15px; line-height: 1.25; }
 .prof-role, .prof-ref { text-wrap: pretty; }
+
+
+/* ==========================================================================
+   V7 — SOFT MAIN AESTHETIC, ZERO MICRO-LINES, PERSONAL IDENTITY & SPACIOUS VIEWS
+   ========================================================================== */
+
+:root[data-theme="dark"] {
+  --tile-shadow: 0 1px 2px rgba(0, 0, 0, .25), 0 6px 20px rgba(0, 0, 0, .2);
+  --tile-shadow-hover: 0 6px 24px rgba(0, 0, 0, .35);
+}
+
+/* Soft cards instead of harsh square 1px grid boxes */
+.tile {
+  border-radius: var(--radius) !important;
+  border: 1px solid color-mix(in srgb, var(--line) 55%, transparent) !important;
+  background: var(--tile) !important;
+  box-shadow: var(--tile-shadow) !important;
+}
+.tile:hover {
+  box-shadow: var(--tile-shadow-hover) !important;
+}
+
+/* Hero buttons & inner card softened */
+.hero-card {
+  border-radius: 14px !important;
+  border: 1px solid color-mix(in srgb, var(--line) 55%, transparent) !important;
+}
+.btn {
+  border-radius: 10px !important;
+}
+
+/* Remove ALL micro-lines from page headers */
+.page-head {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 36px !important;
+}
+
+/* Sidebar: clean rounded FR/EN language button & theme button */
+.side-foot {
+  margin-top: auto;
+  padding-top: 16px;
+}
+.side-foot .tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px !important;
+  border: 1px solid var(--line);
+  background: var(--tile);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: border-color 150ms var(--ease), color 150ms var(--ease), background-color 150ms var(--ease);
+}
+.lang-pill:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+.lang-pill .active {
+  color: var(--ink);
+  font-weight: 700;
+}
+.lang-pill .sep {
+  opacity: 0.4;
+}
+.tools .tool {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px !important;
+  border: 1px solid var(--line);
+  background: var(--tile);
+}
+
+/* Mobile nav: 6 links fit cleanly with room to breathe */
+@media (max-width: 960px) {
+  .side-nav ul {
+    gap: 12px !important;
+    justify-content: flex-start !important;
+  }
+  .side-nav a {
+    font-size: 13px !important;
+  }
+}
+
+/* Home: tighter, richer Clock tile */
+.clock-tile {
+  grid-area: clock;
+  justify-content: space-between;
+  gap: 8px !important;
+  padding: 18px 20px !important;
+}
+.clock-tz {
+  font-size: 11px;
+  color: var(--muted);
+}
+.clock-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 2px 0;
+}
+.clock-digits {
+  font-family: var(--mono);
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.clock-date {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.clock-foot {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Home: enriched personal Bio tile (zero micro-line) */
+.bio-tile {
+  grid-area: prof;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 20px !important;
+}
+.bio-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.bio-age {
+  font-size: 11px;
+  color: var(--muted);
+}
+.bio-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.bio-body h2 {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+.bio-role {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+.bio-stack {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.bio-ref {
+  font-size: 11px;
+  color: var(--accent-ink);
+  border-top: none !important;
+  padding-top: 0 !important;
+}
+
+/* Home: remove micro-lines inside Latest Posts, Links, Organisation tiles */
+.latest li + li,
+.else-tile li + li {
+  border-top: none !important;
+}
+.latest li a,
+.else-tile a {
+  padding: 7px 10px !important;
+  margin: 0 -10px;
+  border-radius: 8px;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+.latest li a:hover,
+.else-tile a:hover {
+  background: var(--tile-2);
+}
+.mo-perso {
+  border-top: none !important;
+  padding-top: 4px !important;
+}
+
+/* Projets (/work/): soft rounded cards, zero hairline table borders */
+.projects-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+@media (max-width: 1080px) {
+  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+@media (max-width: 640px) {
+  .projects-grid { grid-template-columns: 1fr !important; }
+}
+.project-row {
+  background: var(--tile) !important;
+  border: 1px solid color-mix(in srgb, var(--line) 55%, transparent) !important;
+  border-radius: var(--radius) !important;
+  padding: 22px !important;
+  box-shadow: var(--tile-shadow) !important;
+  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+.project-row:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--tile-shadow-hover) !important;
+}
+.project-row-logo {
+  border-radius: 10px !important;
+}
+
+/* Blog (/blog/): spacious, large full-width soft cards, zero micro-lines */
+.blog-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 36px !important;
+  max-width: 100% !important;
+}
+.blog-year-flat {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.blog-year-title {
+  font-size: 14px !important;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+}
+.post-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  border-top: none !important;
+}
+.post-list li {
+  border-bottom: none !important;
+}
+.post-list li a {
+  display: grid !important;
+  grid-template-columns: 92px minmax(0, 1fr) auto !important;
+  gap: 20px !important;
+  align-items: center !important;
+  padding: 22px 26px !important;
+  background: var(--tile) !important;
+  border: 1px solid color-mix(in srgb, var(--line) 55%, transparent) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--tile-shadow) !important;
+  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), border-color 180ms var(--ease);
+}
+.post-list li a:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--tile-shadow-hover) !important;
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line)) !important;
+}
+.post-list time {
+  font-family: var(--mono);
+  font-size: 13px !important;
+  color: var(--muted);
+}
+.post-list h3 {
+  font-size: 19px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.post-list p {
+  font-size: 15px !important;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.post-list .meta {
+  font-family: var(--mono);
+  font-size: 13px !important;
+  color: var(--muted);
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .post-list li a {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+    padding: 18px 20px !important;
+  }
+  .post-list h3 { font-size: 17px !important; }
+  .post-list p { font-size: 14px !important; }
+}
+
+/* À propos (/about/): generous space under title, zero micro-lines, soft facts card */
+.about-flat {
+  margin-top: 44px !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.85fr);
+  gap: 44px !important;
+  align-items: start;
+}
+@media (max-width: 880px) {
+  .about-flat {
+    grid-template-columns: 1fr;
+    gap: 28px !important;
+    margin-top: 32px !important;
+  }
+}
+.about-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.about-facts-flat {
+  border-left: none !important;
+  border-top: none !important;
+  padding: 24px !important;
+  background: var(--tile) !important;
+  border: 1px solid color-mix(in srgb, var(--line) 55%, transparent) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--tile-shadow) !important;
+}
+.about-facts-flat dl {
+  display: flex;
+  flex-direction: column;
+  gap: 14px !important;
+}
+.about-facts-flat dl > div {
+  border-bottom: none !important;
+  padding: 0 !important;
+}
+.about-contact-line {
+  border-top: none !important;
+  padding-top: 18px !important;
+  margin-top: 10px !important;
+}
+
+/* Plan (/plan/): clean panel, soft cards, zero stray horizontal lines */
+.org-panel {
+  border-radius: var(--radius) !important;
+  border: 1px solid color-mix(in srgb, var(--line) 55%, transparent) !important;
+  box-shadow: var(--tile-shadow) !important;
+  background: var(--tile) !important;
+}
+.o-row {
+  border-radius: 10px !important;
+}
+
+/* Subdomain: remove left vertical line on rules, soft card */
+.sub-rules {
+  border-left: none !important;
+  background: var(--tile) !important;
+  border: 1px solid color-mix(in srgb, var(--line) 55%, transparent) !important;
+  border-radius: var(--radius) !important;
+  padding: 22px 24px !important;
+  box-shadow: var(--tile-shadow) !important;
+}
+
+/* Footer: ultra-simple & clean like origin/main, zero top line */
+.foot {
+  margin-top: 56px !important;
+  padding: 20px 0 8px !important;
+  border-top: none !important;
+  background: transparent !important;
+}
+.foot-simple {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.foot-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.foot-copy {
+  font-size: 13px;
+  color: var(--muted);
+}
+.foot-socials {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.foot-socials a {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--muted);
+  background: transparent;
+  transition: color 160ms var(--ease), background-color 160ms var(--ease), transform 180ms var(--ease);
+}
+.foot-socials a:hover {
+  color: var(--accent-ink);
+  background: var(--tile);
+  transform: translateY(-2px);
+}
+
+/* V7 Theme toggle icon fix */
+:root[data-theme="light"] .tool .i-sun { display: none !important; }
+:root[data-theme="light"] .tool .i-moon { display: block !important; }
+:root[data-theme="dark"] .tool .i-moon { display: none !important; }
+:root[data-theme="dark"] .tool .i-sun { display: block !important; }
+.tool {
+  display: inline-grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+}
+.prof-ref {
+  border-top: none !important;
+  padding-top: 0 !important;
+}

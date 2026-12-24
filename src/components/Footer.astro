@@ -1,8 +1,8 @@
 ---
+import Icon from "@/components/Icon.astro"
 import Logo from "@/components/Logo.astro"
-import { SITE, SOCIALS } from "@/data/site"
+import { SOCIALS } from "@/data/site"
 import type { Locale } from "@/data/types"
-import { t } from "@/i18n/ui"
 import { localizedPath } from "@/lib/paths"
 
 interface Props {
@@ -10,54 +10,33 @@ interface Props {
   path: string
 }
 const { locale } = Astro.props
+const L = (p: string) => localizedPath(locale, p)
 ---
 
-<footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <a href={localizedPath(locale, "/")} aria-label="shai.biz">
-        <Logo size={22} />
+<footer class="foot">
+  <div class="foot-simple">
+    <div class="foot-id">
+      <a class="brand" href={L("/")} aria-label="shai.biz">
+        <Logo size={20} />
       </a>
-      <p class="footer-tag">{t(locale, "footerTag")}</p>
-      <p class="footer-meta mono">
-        <span>{SITE.coords} · {SITE.location[locale]}</span>
-        <span aria-hidden="true">·</span>
-        <span data-paris-time>--:-- CET</span>
-      </p>
+      <span class="foot-copy">© 2026 Shaï Chomette-Dugat</span>
     </div>
-
-    <div class="footer-cols">
-      <div>
-        <p class="footer-head">{t(locale, "nav")}</p>
-        <a href={localizedPath(locale, "/work/")}>{t(locale, "work")}</a>
-        <a href={localizedPath(locale, "/plan/")}>{t(locale, "plan")}</a>
-        <a href={localizedPath(locale, "/blog/")}>{t(locale, "blog")}</a>
-        <a href={localizedPath(locale, "/about/")}>{t(locale, "about")}</a>
-      </div>
-      <div>
-        <p class="footer-head">{t(locale, "elsewhere")}</p>
-        {
-          SOCIALS.map((s) => (
-            <a href={s.href} rel={s.href.startsWith("http") ? "me noopener" : undefined}>
-              {s.label}
+    <ul class="foot-socials">
+      {
+        SOCIALS.map((s) => (
+          <li>
+            <a
+              href={s.href}
+              aria-label={s.label}
+              title={s.label}
+              target={s.href.startsWith("http") ? "_blank" : undefined}
+              rel={s.href.startsWith("http") ? "me noopener noreferrer" : undefined}
+            >
+              <Icon name={s.icon} size={17} />
             </a>
-          ))
-        }
-      </div>
-      <div>
-        <p class="footer-head">Shai Company</p>
-        <a href="https://shaicompany.com" rel="noopener">shaicompany.com</a>
-        <a href="https://app.notianote.fr" rel="noopener">NotiaNote</a>
-        <a href="https://ia.notianote.fr" rel="noopener">NotiaNote IA</a>
-        {locale === "fr" && <a href="/mail/">@shai.biz</a>}
-      </div>
-    </div>
+          </li>
+        ))
+      }
+    </ul>
   </div>
-
-  <div class="footer-bottom mono">
-    <p>© 2026 {SITE.author} ({SITE.handle})</p>
-    <p>SHAI COMPANY FRANCE SASU</p>
-  </div>
-
-  <canvas class="footer-band" data-dome aria-hidden="true"></canvas>
 </footer>

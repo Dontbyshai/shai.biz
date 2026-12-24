@@ -63,6 +63,23 @@ const ogImage = new URL(image ?? "/apple-touch-icon.png", Astro.site).href
         } catch (e) {}
       })()
     </script>
+      <script is:inline>
+      ;(function () {
+        try {
+          if (localStorage.getItem("shai_lang_pref")) return
+          var p = location.pathname || "/"
+          if (p.indexOf("/en/") === 0 || p === "/en" || p.indexOf("/mail") === 0) return
+          var tz = ""
+          try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "" } catch (e) {}
+          var langs = navigator.languages && navigator.languages.length ? Array.from(navigator.languages) : [navigator.language || ""]
+          var isFr = tz === "Europe/Paris" || langs.some(function (l) { return String(l).toLowerCase().indexOf("fr") === 0 })
+          if (!isFr) {
+            var target = "/en" + (p.charAt(0) === "/" ? p : "/" + p)
+            location.replace(target + location.search + location.hash)
+          }
+        } catch (e) {}
+      })()
+    </script>
   </head>
   <body>
     <canvas class="pixel-bg" data-pixel-bg aria-hidden="true"></canvas>

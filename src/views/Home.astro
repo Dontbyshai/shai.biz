@@ -49,7 +49,7 @@ const statusLabels =
       <canvas class="intro-canvas" data-hero-canvas aria-hidden="true"></canvas>
       <div class="intro-top mono">
         <span data-hero-alt>1 465 m · Puy de Dôme</span>
-        <span>{locale === "fr" ? "45.77° N · Auvergne (63)" : "45.77° N · Auvergne, FR"}</span>
+        <span>{locale === "fr" ? "Auvergne, France" : "Auvergne, France"}</span>
       </div>
       <div class="intro-card">
         <div class="tile-top">
@@ -85,31 +85,40 @@ const statusLabels =
     </a>
 
     <!-- 3. LIVE AUVERGNE CLOCK -->
-    <section class="tile clock" data-clock data-status={JSON.stringify(statusLabels)} data-reveal style="--stagger:2">
-      <p class="eyebrow">{locale === "fr" ? "Heure locale" : "Local time"}</p>
-      <p class="clock-time">
-        <span data-h>--</span><span class="clock-colon">:</span><span data-m>--</span>
-      </p>
+    <section class="tile clock clock-tile" data-clock data-status={JSON.stringify(statusLabels)} data-reveal style="--stagger:2">
+      <div class="tile-top">
+        <p class="eyebrow">{locale === "fr" ? "Heure locale" : "Local time"}</p>
+        <span class="clock-tz mono" data-off>CET</span>
+      </div>
+      <div class="clock-main">
+        <p class="clock-time">
+          <span data-h>--</span><span class="clock-colon">:</span><span data-m>--</span>
+        </p>
+        <p class="clock-date mono" data-clock-date>{locale === "fr" ? "Auvergne, France" : "Auvergne, France"}</p>
+      </div>
       <div class="clock-foot mono">
-        <span>Puy-de-Dôme (63) · <span data-off>UTC+1</span></span>
+        <span>Auvergne, France</span>
         <span data-status-text>{statusLabels.evening}</span>
       </div>
     </section>
 
     <!-- 4. PROFILE / PERSONAL REFERENCES -->
-    <a class="tile prof" href={L("/about/")} data-reveal style="--stagger:3">
+    <a class="tile prof bio-tile" href={L("/about/")} data-reveal style="--stagger:3">
       <div class="tile-top">
         <Logo size={24} showWordmark={false} />
-        <span class="mono eyebrow">18 ans · NSI</span>
+        <span class="mono eyebrow">{locale === "fr" ? "18 ans · Terminale NSI" : "18 · CS Senior"}</span>
       </div>
-      <div>
+      <div class="bio-body">
         <p class="prof-name">Shaï Chomette-Dugat</p>
         <p class="prof-role">
-          {locale === "fr" ? "Fondateur · SHAI COMPANY FRANCE SASU" : "Founder · SHAI COMPANY FRANCE SASU"}
+          {locale === "fr"
+            ? "Développeur full-stack, mobile & IA · Fondateur d’apps & sociétés tech"
+            : "Full-stack, mobile & AI developer · Founder of tech apps & companies"}
         </p>
+        <p class="bio-stack mono">TypeScript · Swift · React · Python</p>
       </div>
-      <p class="prof-ref">
-        {locale === "fr" ? "Arbitre officiel FFF · District 63 & Ligue AuRA" : "Official FFF Referee · District 63 & AuRA"}
+      <p class="bio-ref mono">
+        {locale === "fr" ? "Arbitre officiel FFF · District 63 & Ligue AuRA" : "Official FFF Referee · Auvergne"}
       </p>
     </a>
 
@@ -288,6 +297,20 @@ const statusLabels =
       </ul>
     </section>
   </div>
+  <script is:inline>
+    ;(function () {
+      var el = document.querySelector("[data-clock-date]")
+      if (!el) return
+      var isFr = document.documentElement.lang === "fr"
+      var s = new Intl.DateTimeFormat(isFr ? "fr-FR" : "en-GB", {
+        timeZone: "Europe/Paris",
+        weekday: "long",
+        day: "numeric",
+        month: "short",
+      }).format(new Date())
+      el.textContent = s.charAt(0).toUpperCase() + s.slice(1)
+    })()
+  </script>
 </Base>
 
 <script>

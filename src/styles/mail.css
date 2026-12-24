@@ -24,7 +24,7 @@
   color: var(--ink);
   background: var(--bg);
   border: 1px solid var(--line-strong);
-  border-radius: 4px;
+  border-radius: 10px;
   padding: .6875rem .8125rem;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -51,7 +51,7 @@
   display: flex;
   align-items: stretch;
   border: 1px solid var(--line-strong);
-  border-radius: 4px;
+  border-radius: 10px;
   background: var(--bg);
   overflow: hidden;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -81,7 +81,7 @@
   justify-content: center;
   gap: .5rem;
   padding: .6875rem 1.125rem;
-  border-radius: 4px;
+  border-radius: 10px;
   background: var(--ink);
   color: var(--bg);
   font-weight: 550;
@@ -108,11 +108,11 @@
 .m-btn.small {
   padding: .4375rem .75rem;
   font-size: .8125rem;
-  border-radius: 4px;
+  border-radius: 10px;
 }
 .m-msg {
   font-size: .84375rem;
-  border-radius: 4px;
+  border-radius: 10px;
   padding: .625rem .8125rem;
   margin-top: 1rem;
 }
@@ -171,7 +171,7 @@
 .m-steps i {
   flex: 1;
   height: .1875rem;
-  border-radius: 2px;
+  border-radius: 8px;
   background: var(--line);
 }
 .m-steps i.on {
