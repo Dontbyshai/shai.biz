@@ -18,57 +18,66 @@ const html = renderParagraphs(post.paragraphs[locale], locale)
 ---
 
 <Base locale={locale} path={`/blog/${post.slug}/`} title={post.title[locale]} description={post.description[locale]} image={post.image?.src}>
-  <article class="page article">
-    <p><a class="link" href={L("/blog/")}>{t(locale, "back")}</a></p>
-    <header class="page-head" style="margin-top:24px">
-      <p class="meta">
-        {post.date ? <time datetime={post.date}>{formatDay(post.date, locale)}</time> : null}
-        · {readingMinutes(post, locale)} {t(locale, "readTime")}
+  <article class="wrap page article">
+    <div class="article-wrap">
+      <p style="margin-bottom:20px">
+        <a class="link" href={L("/blog/")}>← {t(locale, "back")}</a>
       </p>
-      <h1>{post.title[locale]}</h1>
-      <p class="lede">{post.description[locale]}</p>
-    </header>
-    {
-      post.image && (
-        <figure>
-          <img src={post.image.src} alt={post.image.alt[locale]} width={post.image.width} height={post.image.height} />
-        </figure>
-      )
-    }
-    <div class="prose" set:html={html} />
-    {
-      post.links && post.links.length > 0 && (
-        <div class="article-links">
-          <p class="eyebrow">{t(locale, "links")}</p>
-          {post.links.map((link) => (
-            <a class="link" href={link.href} rel="noopener">
-              {link.label[locale]}
+
+      <header class="page-head">
+        <p class="eyebrow">
+          {post.date ? <time datetime={post.date}>{formatDay(post.date, locale)}</time> : null}
+          · {readingMinutes(post, locale)} {t(locale, "readTime")}
+        </p>
+        <h1>{post.title[locale]}</h1>
+        <p class="lede">{post.description[locale]}</p>
+      </header>
+
+      {
+        post.image && (
+          <figure>
+            <img src={post.image.src} alt={post.image.alt[locale]} width={post.image.width} height={post.image.height} />
+          </figure>
+        )
+      }
+
+      <div class="prose" set:html={html} />
+
+      {
+        post.links && post.links.length > 0 && (
+          <div class="article-links">
+            <span class="eyebrow">{t(locale, "links")}</span>
+            {post.links.map((link) => (
+              <a class="link" href={link.href} rel="noopener">
+                {link.label[locale]} ↗
+              </a>
+            ))}
+          </div>
+        )
+      }
+
+      <nav class="pager" aria-label={t(locale, "blog")}>
+        {
+          older ? (
+            <a href={L(`/blog/${older.slug}/`)}>
+              <span>← {t(locale, "older")}</span>
+              <strong>{older.title[locale]}</strong>
             </a>
-          ))}
-        </div>
-      )
-    }
-    <nav class="pager">
-      {
-        older ? (
-          <a href={L(`/blog/${older.slug}/`)}>
-            <span>{t(locale, "older")}</span>
-            <strong>{older.title[locale]}</strong>
-          </a>
-        ) : (
-          <span />
-        )
-      }
-      {
-        newer ? (
-          <a class="next" href={L(`/blog/${newer.slug}/`)}>
-            <span>{t(locale, "newer")}</span>
-            <strong>{newer.title[locale]}</strong>
-          </a>
-        ) : (
-          <span />
-        )
-      }
-    </nav>
+          ) : (
+            <span />
+          )
+        }
+        {
+          newer ? (
+            <a class="next" href={L(`/blog/${newer.slug}/`)}>
+              <span>{t(locale, "newer")} →</span>
+              <strong>{newer.title[locale]}</strong>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+      </nav>
+    </div>
   </article>
 </Base>

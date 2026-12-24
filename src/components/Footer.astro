@@ -1,4 +1,6 @@
 ---
+import Logo from "@/components/Logo.astro"
+import { SITE, SOCIALS } from "@/data/site"
 import type { Locale } from "@/data/types"
 import { t } from "@/i18n/ui"
 import { localizedPath } from "@/lib/paths"
@@ -11,34 +13,52 @@ const { locale } = Astro.props
 ---
 
 <footer class="footer">
-  <div class="footer-top">
-    <div>
-      <p class="footer-name">Shaï</p>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a href={localizedPath(locale, "/")} aria-label="shai.biz">
+        <Logo size={24} />
+      </a>
       <p class="footer-tag">{t(locale, "footerTag")}</p>
-      <address class="footer-addr">Auvergne, France</address>
-      <a class="footer-mail" href="mailto:hello@shai.biz">hello@shai.biz</a>
+      <p class="footer-meta mono">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>{SITE.coords} · {SITE.location[locale]}</span>
+        <span aria-hidden="true">·</span>
+        <span data-paris-time>--:-- CET</span>
+      </p>
     </div>
+
     <div class="footer-cols">
       <div>
-        <p>{t(locale, "nav")}</p>
-        <a href={localizedPath(locale, "/blog/")}>{t(locale, "blog")}</a>
+        <p class="footer-head">{t(locale, "nav")}</p>
         <a href={localizedPath(locale, "/work/")}>{t(locale, "work")}</a>
         <a href={localizedPath(locale, "/plan/")}>{t(locale, "plan")}</a>
+        <a href={localizedPath(locale, "/blog/")}>{t(locale, "blog")}</a>
         <a href={localizedPath(locale, "/about/")}>{t(locale, "about")}</a>
       </div>
       <div>
-        <p>{t(locale, "elsewhere")}</p>
-        <a href="https://github.com/Dontbyshai" rel="me noopener">GitHub</a>
-        <a href="https://twitter.com/Dontbyshai" rel="me noopener">X</a>
-        <a href="https://www.linkedin.com/in/shai-chomette-dugat-276a542a0/" rel="me noopener">LinkedIn</a>
-        <a href="https://www.instagram.com/dontbyshai/" rel="me noopener">Instagram</a>
+        <p class="footer-head">{t(locale, "elsewhere")}</p>
+        {
+          SOCIALS.map((s) => (
+            <a href={s.href} rel={s.href.startsWith("http") ? "me noopener" : undefined}>
+              {s.label}
+            </a>
+          ))
+        }
       </div>
       <div>
-        <p>© 2026 Shaï Chomette-Dugat</p>
-        <a href="https://shaicompany.com" rel="noopener">Shai Company</a>
+        <p class="footer-head">Shai Company</p>
+        <a href="https://shaicompany.com" rel="noopener">shaicompany.com</a>
+        <a href="https://app.notianote.fr" rel="noopener">NotiaNote</a>
+        <a href="https://ia.notianote.fr" rel="noopener">NotiaNote IA</a>
         {locale === "fr" && <a href="/mail/">@shai.biz</a>}
       </div>
     </div>
   </div>
+
+  <div class="wrap footer-bottom">
+    <p class="mono">© 2026 {SITE.author} ({SITE.handle})</p>
+    <p class="mono">SHAI COMPANY FRANCE SASU</p>
+  </div>
+
   <canvas class="footer-band" data-dome aria-hidden="true"></canvas>
 </footer>

@@ -1,10 +1,181 @@
 import type { Localized } from "./types"
 
-export const apps: { name: string; icon: string; slug: string; note: Localized; pixel?: boolean }[] = [
-  { name: "NotiaNote", icon: "/images/notianote-icon.webp", slug: "notianote-app-store", note: { fr: "App, IA", en: "App, AI" } },
-  { name: "Left to Live", icon: "/images/lefttolive-icon.webp", slug: "left-to-live-app-store", note: { fr: "App Store", en: "App Store" } },
-  { name: "Bitixe", icon: "/images/bitixe-icon.webp", slug: "bitixe", note: { fr: "Coming soon", en: "Coming soon" } },
-  { name: "Fuel Tracker", icon: "/images/fuel-tracker-icon.webp", slug: "fuel-tracker-app-store", note: { fr: "App Store", en: "App Store" } },
-  { name: "Love Map", icon: "/images/lovemap-icon.webp", slug: "love-map", note: { fr: "En construction", en: "In development" } },
-  { name: "ProbaGoal", icon: "/images/fuel-tracker-icon.webp", slug: "fin-decembre-2026", note: { fr: "Web", en: "Web" } },
+export type AppCategory = "shai-company" | "ndf" | "in-dev"
+
+export interface AppItem {
+  name: string
+  icon?: string
+  slug?: string
+  href?: string
+  entity: Localized
+  category: AppCategory
+  status: "live" | "soon" | "wip"
+  statusLabel: Localized
+  platform: Localized
+  summary: Localized
+  note: Localized
+  featured?: boolean
+}
+
+export const apps: AppItem[] = [
+  {
+    name: "NotiaNote App",
+    icon: "/images/notianote-icon.webp",
+    slug: "notianote-app-store",
+    href: "https://app.notianote.fr",
+    entity: { fr: "SHAI COMPANY FRANCE SASU", en: "SHAI COMPANY FRANCE SASU" },
+    category: "shai-company",
+    status: "live",
+    statusLabel: { fr: "En ligne", en: "Live" },
+    platform: { fr: "iPhone, Android, web", en: "iPhone, Android, web" },
+    summary: {
+      fr: "Notes, emploi du temps et devoirs réunis dans une seule application scolaire.",
+      en: "Grades, timetable and homework brought together in one school app.",
+    },
+    note: { fr: "App Store · Web", en: "App Store · Web" },
+    featured: true,
+  },
+  {
+    name: "NotiaNote IA",
+    icon: "/images/notianote-icon.webp",
+    slug: "notianote-ia",
+    href: "https://ia.notianote.fr",
+    entity: { fr: "SHAI COMPANY FRANCE SASU", en: "SHAI COMPANY FRANCE SASU" },
+    category: "shai-company",
+    status: "live",
+    statusLabel: { fr: "En ligne", en: "Live" },
+    platform: { fr: "Web", en: "Web" },
+    summary: {
+      fr: "Assistante scolaire qui guide par étapes avant de donner la réponse, fiches et QCM.",
+      en: "Study assistant that guides step by step before revealing the answer, with flashcards and quizzes.",
+    },
+    note: { fr: "ia.notianote.fr", en: "ia.notianote.fr" },
+    featured: true,
+  },
+  {
+    name: "Left to Live",
+    icon: "/images/lefttolive-icon.webp",
+    slug: "left-to-live-app-store",
+    href: "https://apps.apple.com/fr/app/left-to-live/id6793693539",
+    entity: { fr: "SHAI COMPANY FRANCE SASU", en: "SHAI COMPANY FRANCE SASU" },
+    category: "shai-company",
+    status: "live",
+    statusLabel: { fr: "En ligne", en: "Live" },
+    platform: { fr: "iPhone, Apple Watch", en: "iPhone, Apple Watch" },
+    summary: {
+      fr: "Affiche le temps qu’il reste en années, en jours et en battements de cœur.",
+      en: "Shows remaining time in years, days and heartbeats on iPhone and Apple Watch.",
+    },
+    note: { fr: "App Store", en: "App Store" },
+    featured: true,
+  },
+  {
+    name: "Bitixe",
+    icon: "/images/bitixe-icon.webp",
+    slug: "bitixe",
+    href: "https://bitixe.com",
+    entity: { fr: "Bitixe OÜ (en création)", en: "Bitixe OÜ (incorporating)" },
+    category: "shai-company",
+    status: "soon",
+    statusLabel: { fr: "Coming soon", en: "Coming soon" },
+    platform: { fr: "Web", en: "Web" },
+    summary: {
+      fr: "Plateforme de marchés crypto en cours de préparation, portée par Bitixe OÜ.",
+      en: "Crypto markets platform in preparation, to be operated by Bitixe OÜ.",
+    },
+    note: { fr: "bitixe.com", en: "bitixe.com" },
+    featured: true,
+  },
+  {
+    name: "Fuel Tracker",
+    icon: "/images/fuel-tracker-icon.webp",
+    slug: "fuel-tracker-app-store",
+    href: "https://fueltracker.fr",
+    entity: { fr: "NDF", en: "NDF" },
+    category: "ndf",
+    status: "live",
+    statusLabel: { fr: "En ligne", en: "Live" },
+    platform: { fr: "iPhone, iPad, web", en: "iPhone, iPad, web" },
+    summary: {
+      fr: "Suivi des prix des carburants et des stations à proximité sur mobile et navigateur.",
+      en: "Nearby fuel station and price tracking on mobile and the web.",
+    },
+    note: { fr: "App Store · Web", en: "App Store · Web" },
+    featured: true,
+  },
+  {
+    name: "ProbaGoal",
+    icon: "/images/probagoal-icon.png",
+    slug: "fin-decembre-2026",
+    href: "https://probagoal.com",
+    entity: { fr: "NDF", en: "NDF" },
+    category: "ndf",
+    status: "live",
+    statusLabel: { fr: "En ligne", en: "Live" },
+    platform: { fr: "Web", en: "Web" },
+    summary: {
+      fr: "Analyse statistique et probabilités autour des matchs de football.",
+      en: "Statistical analysis and probabilities around football matches.",
+    },
+    note: { fr: "probagoal.com", en: "probagoal.com" },
+    featured: true,
+  },
+  {
+    name: "NotiaNote Éducation",
+    icon: "/images/notianote-icon.webp",
+    href: "https://notianote.fr/edu/",
+    entity: { fr: "NDF", en: "NDF" },
+    category: "ndf",
+    status: "soon",
+    statusLabel: { fr: "En préparation", en: "In preparation" },
+    platform: { fr: "Web", en: "Web" },
+    summary: {
+      fr: "Déclinaison dédiée aux établissements et équipes pédagogiques.",
+      en: "Dedicated edition for schools and teaching teams.",
+    },
+    note: { fr: "En préparation", en: "In preparation" },
+  },
+  {
+    name: "Love Map",
+    icon: "/images/lovemap-icon.webp",
+    slug: "love-map",
+    entity: { fr: "NDF", en: "NDF" },
+    category: "in-dev",
+    status: "wip",
+    statusLabel: { fr: "En construction", en: "In development" },
+    platform: { fr: "Mobile", en: "Mobile" },
+    summary: {
+      fr: "Carte personnelle de lieux et souvenirs privés à garder ou partager.",
+      en: "Personal map of private places and memories to keep or share.",
+    },
+    note: { fr: "En construction", en: "In development" },
+  },
+  {
+    name: "1 jour 1 fait",
+    icon: "/images/1jour1fait-icon.png",
+    entity: { fr: "NDF", en: "NDF" },
+    category: "in-dev",
+    status: "wip",
+    statusLabel: { fr: "En construction", en: "In development" },
+    platform: { fr: "Mobile, web", en: "Mobile, web" },
+    summary: {
+      fr: "Un fait court et sourcé chaque jour, pensé pour être lu en trente secondes.",
+      en: "One short, sourced fact each day, built to be read in thirty seconds.",
+    },
+    note: { fr: "En construction", en: "In development" },
+  },
+  {
+    name: "AutoTracker",
+    href: "https://autotracker.fr",
+    entity: { fr: "NDF", en: "NDF" },
+    category: "in-dev",
+    status: "wip",
+    statusLabel: { fr: "En construction", en: "In development" },
+    platform: { fr: "Web", en: "Web" },
+    summary: {
+      fr: "Suivi d’entretien, dépenses et historique de véhicule sur autotracker.fr.",
+      en: "Vehicle maintenance, expenses and history tracking at autotracker.fr.",
+    },
+    note: { fr: "En construction", en: "In development" },
+  },
 ]

@@ -10,11 +10,15 @@ interface Props {
 const { locale } = Astro.props
 ---
 
-<Base locale={locale} path="/404/" title="404">
-  <section class="nf">
-    <p class="eyebrow">404</p>
-    <h1>{t(locale, "notFoundTitle")}</h1>
-    <p class="lede" style="margin-top:16px">{t(locale, "notFoundText")}</p>
-    <p style="margin-top:28px"><a class="btn" href={localizedPath(locale, "/")}>{t(locale, "notFoundHome")}</a></p>
-  </section>
+<Base locale={locale} path="/404" title="404" noindex>
+  <div class="wrap page">
+    <header class="page-head" style="border-bottom:0">
+      <p class="eyebrow">404</p>
+      <h1>{t(locale, "notFoundTitle")}</h1>
+      <p class="lede">{t(locale, "notFoundText")}</p>
+      <div style="margin-top:16px">
+        <a class="btn" href={localizedPath(locale, "/")}>{t(locale, "notFoundHome")}</a>
+      </div>
+    </header>
+  </div>
 </Base>

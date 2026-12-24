@@ -1,6 +1,6 @@
 ---
 import Base from "@/layouts/Base.astro"
-import { entities, personalProjects, tradeName } from "@/data/group"
+import { entities, personalProjects, roadmap, tradeName } from "@/data/group"
 import type { Locale } from "@/data/types"
 import { t } from "@/i18n/ui"
 import { localizedPath } from "@/lib/paths"
@@ -11,10 +11,20 @@ interface Props {
 const { locale } = Astro.props
 const L = (p: string) => localizedPath(locale, p)
 const first = entities[0]!
+const stateText = {
+  done: { fr: "Livré", en: "Shipped" },
+  current: { fr: "En cours", en: "Current" },
+  next: { fr: "2027", en: "2027" },
+}
+const stateClass = {
+  done: "status-pill--live",
+  current: "status-pill--soon",
+  next: "status-pill--wip",
+}
 ---
 
 <Base locale={locale} path="/plan/" title={t(locale, "planTitle")} description={t(locale, "planLede")}>
-  <div class="page">
+  <div class="wrap page">
     <header class="page-head">
       <p class="eyebrow">01 · {t(locale, "plan")}</p>
       <h1>{t(locale, "planTitle")}</h1>
@@ -22,67 +32,153 @@ const first = entities[0]!
       <p class="section-sub">{t(locale, "planHint")}</p>
     </header>
 
-    <div class="plan-tree" data-plan>
+    <div class="plan-grid" data-plan>
       <div>
-        <p class="plan-kind">{tradeName.kind[locale]}</p>
-        <p class="plan-root">{tradeName.name}</p>
-        {
-          entities.map((entity) => (
-            <div class="plan-branch">
-              <button class="plan-node" type="button" data-plan-node={entity.name} data-kind={entity.kind[locale]} data-facts={JSON.stringify(entity.facts[locale])}>
-                <span class="plan-kind">{entity.kind[locale]}</span>
-                <strong>{entity.name}</strong>
-              </button>
-              <div class="plan-apps">
-                {entity.projects.map((p) => (
-                  <button
-                    type="button"
-                    data-plan-node={p.name}
-                    data-kind={p.note[locale]}
-                    data-facts={JSON.stringify([p.note[locale], p.href ?? ""].filter(Boolean))}
-                  >
-                    {p.icon ? <img src={p.icon} alt="" width="28" height="28" /> : <span class="plan-ph">{p.name.slice(0, 2)}</span>}
+        <button
+          type="button"
+          class="plan-root-card"
+          data-plan-node={tradeName.name}
+          data-kind={tradeName.kind[locale]}
+          data-status="live"
+          data-facts={JSON.stringify(tradeName.facts[locale])}
+          data-href="https://shaicompany.com"
+        >
+          <span class="eyebrow">{tradeName.kind[locale]}</span>
+          <p class="plan-root-name">{tradeName.name}</p>
+        </button>
+
+        <div class="plan-branches">
+          {
+            entities.map((entity, idx) => (
+              <div class="plan-branch" data-reveal style={`--stagger:${idx}`}>
+                <button
+                  class:list={["plan-entity-btn", { "is-on": idx === 0 }]}
+                  type="button"
+                  data-plan-node={entity.name}
+                  data-kind={entity.kind[locale]}
+                  data-status={entity.status}
+                  data-facts={JSON.stringify(entity.facts[locale])}
+                >
+                  <div>
+                    <span class="eyebrow">{entity.kind[locale]}</span>
+                    <strong>{entity.name}</strong>
+                  </div>
+                  <span class={`status-pill status-pill--${entity.status}`}>
+                    {entity.status === "live"
+                      ? locale === "fr" ? "Actif" : "Active"
+                      : entity.status === "soon"
+                        ? locale === "fr" ? "En création" : "Incorporating"
+                        : locale === "fr" ? "Non défini" : "Undefined"}
+                  </span>
+                </button>
+
+                <div class="plan-apps">
+                  {entity.projects.map((p) => (
+                    <button
+                      type="button"
+                      class="plan-app-btn"
+                      data-plan-node={p.name}
+                      data-kind={`${entity.name} · ${p.note[locale]}`}
+                      data-status={p.status ?? "live"}
+                      data-facts={JSON.stringify([
+                        `${locale === "fr" ? "Rattachement" : "Entity"} : ${entity.name}`,
+                        p.note[locale],
+                      ])}
+                      data-href={p.href ?? ""}
+                      data-slug={p.slug ? L(`/blog/${p.slug}/`) : ""}
+                    >
+                      {p.icon ? (
+                        <img src={p.icon} alt="" width="26" height="26" />
+                      ) : (
+                        <span class="plan-ph" aria-hidden="true">{p.name.slice(0, 2).toUpperCase()}</span>
+                      )}
+                      <span>
+                        {p.name}
+                        {p.inDevelopment && (
+                          <span class="plan-app-sub">{locale === "fr" ? "En construction" : "In development"}</span>
+                        )}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+
+          <div class="plan-branch" data-reveal style="--stagger:3">
+            <p class="eyebrow">{locale === "fr" ? "Hors nom commercial · Projets personnels" : "Outside trade name · Personal projects"}</p>
+            <div class="plan-apps">
+              {
+                personalProjects.map((p) => (
+                  <a class="plan-app-btn" href={p.slug ? L(`/blog/${p.slug}/`) : (p.href ?? L("/work/"))}>
+                    {p.icon ? (
+                      <img src={p.icon} alt="" width="26" height="26" />
+                    ) : (
+                      <span class="plan-ph" aria-hidden="true">{p.name.slice(0, 2).toUpperCase()}</span>
+                    )}
                     <span>
                       {p.name}
-                      {p.inDevelopment ? ` · ${locale === "fr" ? "En construction" : "In development"}` : ""}
+                      <span class="plan-app-sub">{p.note[locale]}</span>
                     </span>
-                  </button>
-                ))}
-              </div>
+                  </a>
+                ))
+              }
             </div>
-          ))
-        }
-        <div class="plan-branch">
-          <p class="plan-kind">{locale === "fr" ? "Hors nom commercial" : "Outside the trade name"}</p>
-          <div class="plan-apps">
-            {
-              personalProjects.map((p) => (
-                <a href={p.slug ? L(`/blog/${p.slug}/`) : (p.href ?? L("/work/"))}>
-                  {p.icon ? <img src={p.icon} alt="" width="28" height="28" /> : <span class="plan-ph">{p.name.slice(0, 2)}</span>}
-                  <span>{p.name}</span>
-                </a>
-              ))
-            }
           </div>
         </div>
       </div>
-      <aside class="plan-panel" data-plan-panel>
+
+      <aside class="plan-panel" data-plan-panel aria-live="polite">
         <p class="eyebrow" data-panel-kind>{first.kind[locale]}</p>
         <h3 data-panel-title>{first.name}</h3>
         <ul data-panel-facts>
           {first.facts[locale].map((f: string) => <li>{f}</li>)}
         </ul>
+        <div class="plan-panel-links" data-panel-links hidden></div>
       </aside>
     </div>
+
+    <section class="roadmap">
+      <div class="section-head" data-reveal>
+        <div class="section-head-copy">
+          <p class="eyebrow">02 · Timeline</p>
+          <h2>{t(locale, "roadmapTitle")}</h2>
+          <p class="section-sub">{t(locale, "roadmapLede")}</p>
+        </div>
+      </div>
+
+      <ol class="roadmap-list">
+        {
+          roadmap.map((step, idx) => (
+            <li class:list={["roadmap-step", { "roadmap-step--current": step.state === "current" }]} data-reveal style={`--stagger:${idx}`}>
+              <div class="now-card-top">
+                <span class="eyebrow">{step.period[locale]}</span>
+                <span class={`status-pill ${stateClass[step.state]}`}>{stateText[step.state][locale]}</span>
+              </div>
+              <h3>{step.title[locale]}</h3>
+              <p>{step.detail[locale]}</p>
+              {step.slug && (
+                <a class="link" href={L(`/blog/${step.slug}/`)} style="margin-top:auto">
+                  {t(locale, "readPost")}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
   </div>
 </Base>
 
 <script>
   const root = document.querySelector<HTMLElement>("[data-plan]")
   if (root) {
-    const title = root.querySelector("[data-panel-title]")
-    const kind = root.querySelector("[data-panel-kind]")
-    const facts = root.querySelector("[data-panel-facts]")
+    const title = root.querySelector<HTMLElement>("[data-panel-title]")
+    const kind = root.querySelector<HTMLElement>("[data-panel-kind]")
+    const facts = root.querySelector<HTMLElement>("[data-panel-facts]")
+    const links = root.querySelector<HTMLElement>("[data-panel-links]")
+    const isEn = document.documentElement.lang === "en"
+
     root.querySelectorAll<HTMLElement>("[data-plan-node]").forEach((btn) => {
       btn.addEventListener("click", () => {
         root.querySelectorAll("[data-plan-node]").forEach((n) => n.classList.remove("is-on"))
@@ -90,7 +186,36 @@ const first = entities[0]!
         if (title) title.textContent = btn.dataset.planNode ?? ""
         if (kind) kind.textContent = btn.dataset.kind ?? ""
         const items = JSON.parse(btn.dataset.facts ?? "[]") as string[]
-        if (facts) facts.innerHTML = items.map((f) => `<li>${f}</li>`).join("")
+        if (facts) {
+          facts.replaceChildren(
+            ...items.map((f) => {
+              const li = document.createElement("li")
+              li.textContent = f
+              return li
+            }),
+          )
+        }
+        if (links) {
+          links.replaceChildren()
+          const href = btn.dataset.href
+          const slug = btn.dataset.slug
+          if (slug) {
+            const a = document.createElement("a")
+            a.className = "link"
+            a.href = slug
+            a.textContent = isEn ? "Read post" : "Lire l’article"
+            links.appendChild(a)
+          }
+          if (href) {
+            const a = document.createElement("a")
+            a.className = "link"
+            a.href = href
+            a.rel = "noopener"
+            a.textContent = isEn ? "Open site ↗" : "Ouvrir ↗"
+            links.appendChild(a)
+          }
+          links.hidden = links.children.length === 0
+        }
       })
     })
   }
