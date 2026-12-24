@@ -2686,3 +2686,78 @@ a.tile:hover .go {
 .py-code .kw { color: var(--accent-ink); font-weight: 600; }
 .py-code .str { color: var(--ink); }
 .py-code .cm { color: var(--muted); }
+
+/* ==========================================================================
+   V9 — CARTE TOPOGRAPHIQUE CHAÎNE DES PUYS (origin/main), TEINTES NEUTRES
+   ========================================================================== */
+:root,
+:root[data-theme="light"] {
+  --topo-fill: #3f3f46;
+  --topo-line: #8e8e98;
+  --topo-minor: 0.55;
+  --topo-bg: #f1f1f3;
+}
+:root[data-theme="dark"] {
+  --topo-fill: #d4d4d8 !important;
+  --topo-line: #6b6b73 !important;
+  --topo-minor: 0.6;
+  --topo-bg: #0a0a0b;
+}
+.topo-map-tile {
+  grid-area: topo;
+  padding: 0 !important;
+  overflow: hidden;
+  position: relative;
+  container-type: inline-size;
+  container-name: topo;
+  min-height: 340px;
+}
+.topo-map-tile .topo-map {
+  background: var(--topo-bg) !important;
+}
+.topo-label {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  max-width: min(280px, calc(100% - 28px));
+  padding: 12px 14px;
+  background: color-mix(in srgb, var(--tile) 88%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  z-index: 2;
+}
+.topo-label .mono {
+  color: var(--muted);
+  font-size: 11px;
+}
+.topo-name {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-top: 2px;
+  color: var(--ink);
+}
+.topo-text {
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+@container main (max-width: 739px) {
+  .topo-map-tile { min-height: 400px; }
+  .topo-text { display: none; }
+}
+
+/* V9 — carte entière visible : les sommets secondaires restent affichés dès que la tuile dépasse 300px */
+@container topo (max-width: 26.25rem) {
+  .topo-map-tile .pk-minor { display: block; }
+}
+@container topo (max-width: 300px) {
+  .topo-map-tile .pk-minor { display: none; }
+}
+
+.topo-map-tile { background: var(--topo-bg) !important; }
+.topo-map-tile .topo-map { background: var(--topo-bg) !important; }

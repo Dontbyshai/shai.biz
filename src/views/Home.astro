@@ -2,6 +2,7 @@
 import Contributions from "@/components/Contributions.astro"
 import Logo from "@/components/Logo.astro"
 import Phone from "@/components/Phone.astro"
+import Topo from "@/components/Topo.astro"
 import Base from "@/layouts/Base.astro"
 import { apps } from "@/data/apps"
 import { SITE, SOCIALS } from "@/data/site"
@@ -145,48 +146,15 @@ const statusLabels =
       <Contributions locale={locale} />
     </section>
 
-    <!-- 7. ORGANISATION PLAN SUMMARY -->
-    <a class="tile topo-tile" href={L("/plan/")} data-reveal style="--stagger:6">
-      <div class="tile-top">
-        <p class="eyebrow">{locale === "fr" ? "Organisation" : "Organisation"}</p>
-        <span class="mono eyebrow">{locale === "fr" ? "Voir le plan →" : "See the map →"}</span>
+    <!-- 7. CHAÎNE DES PUYS TOPO MAP (origin/main Topo, recolorée neutre, sans coordonnées GPS) -->
+    <section class="tile topo-map-tile" data-reveal style="--stagger:6" aria-label={t(locale, "mapCaption")}>
+      <Topo />
+      <div class="topo-label">
+        <p class="mono">{locale === "fr" ? "Auvergne · Puy-de-Dôme" : "Auvergne · Puy-de-Dôme, France"}</p>
+        <p class="topo-name">{t(locale, "mapCaption")}</p>
+        <p class="topo-text">{t(locale, "puysText")}</p>
       </div>
-      <div class="mini-org">
-        <div class="mo-root">
-          <span class="mo-name">Shaï</span>
-          <span class="mo-line"></span>
-          <span class="mo-co"><strong>SHAI COMPANY FRANCE SASU</strong></span>
-        </div>
-        <ul class="mo-list">
-          <li>
-            <span class="mo-ent">Shai Company <em class="mono">{locale === "fr" ? "nom commercial" : "trade name"}</em></span>
-            <span class="mo-apps">
-              <img src="/images/notianote-icon.webp" alt="" width="18" height="18" loading="lazy" />NotiaNote (App · IA)
-              <img src="/images/lefttolive-icon.webp" alt="" width="18" height="18" loading="lazy" />Left to Live
-            </span>
-          </li>
-          <li>
-            <span class="mo-ent">NDF</span>
-            <span class="mo-apps">
-              <img src="/images/fuel-tracker-icon.webp" alt="" width="18" height="18" loading="lazy" />Fuel Tracker
-              <img src="/images/probagoal-icon.png" alt="" width="18" height="18" loading="lazy" />ProbaGoal
-              <img src="/images/lovemap-icon.webp" alt="" width="18" height="18" loading="lazy" />Love Map
-              <img src="/images/autotracker-icon.webp" alt="" width="18" height="18" loading="lazy" />AutoTracker
-            </span>
-          </li>
-          <li>
-            <span class="mo-ent">Bitixe OÜ <em class="mono">{locale === "fr" ? "en création" : "incorporating"}</em></span>
-            <span class="mo-apps">
-              <img src="/images/bitixe-icon.webp" alt="" width="18" height="18" loading="lazy" />Bitixe
-            </span>
-          </li>
-        </ul>
-        <div class="mo-perso">
-          <span class="mo-ent">{locale === "fr" ? "Perso & Open source" : "Personal & Open source"}</span>
-          <span class="mo-perso-list mono">KubePlaza · Serpentix · Snowbound · ObsidianRAT · shai.biz</span>
-        </div>
-      </div>
-    </a>
+    </section>
 
     <!-- 8. APPS GRID WITH REAL ICONS -->
     <section class="tile apps-tile" data-reveal style="--stagger:7">
