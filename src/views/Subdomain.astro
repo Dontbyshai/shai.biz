@@ -1,0 +1,302 @@
+---
+import Base from "@/layouts/Base.astro"
+import type { Locale } from "@/data/types"
+import { t } from "@/i18n/ui"
+import "@/styles/mail.css"
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const fr = locale === "fr"
+---
+
+<Base locale={locale} path="/subdomain/" title={t(locale, "subdomainTitle")} description={t(locale, "subdomainLede")}>
+  <div class="page">
+    <header class="page-head">
+      <p class="eyebrow">shai.biz / {fr ? "sous-domaine" : "subdomain"}</p>
+      <h1>{t(locale, "subdomainTitle")}</h1>
+      <p class="lede">
+        {
+          fr
+            ? "La demande est envoyée directement par mail à Shaï, qui valide manuellement et renvoie les infos DNS ainsi que la confirmation."
+            : "Your request is sent directly by email to Shaï, who reviews it manually and replies with DNS details and confirmation."
+        }
+      </p>
+    </header>
+
+    <div class="sub-layout">
+      <form class="m-form" data-sub-form data-locale={locale} novalidate>
+        <div class="m-field">
+          <label class="m-label" for="sub-slug">{fr ? "Sous-domaine souhaité" : "Desired subdomain"}</label>
+          <div class="m-suffix">
+            <input
+              class="m-input"
+              id="sub-slug"
+              name="slug"
+              type="text"
+              inputmode="url"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              required
+              minlength="2"
+              maxlength="32"
+              placeholder={fr ? "mon-projet" : "my-project"}
+            />
+            <span>.shai.biz</span>
+          </div>
+          <p class="m-hint sub-preview-line">
+            <span>{fr ? "Aperçu :" : "Preview:"} <strong class="mono" data-sub-preview>mon-projet.shai.biz</strong></span>
+            <span class="avail" data-sub-avail></span>
+          </p>
+        </div>
+
+        <div class="sub-two-cols">
+          <div class="m-field">
+            <label class="m-label" for="sub-type">{fr ? "Type de redirection / cible" : "Target / record type"}</label>
+            <select class="m-select" id="sub-type" name="type" required>
+              <option value="CNAME">CNAME ({fr ? "ex. domaine externe" : "e.g. external host"})</option>
+              <option value="GitHub Pages">GitHub Pages</option>
+              <option value="Vercel">Vercel</option>
+              <option value="URL">{fr ? "Redirection URL (https://…)" : "URL redirect (https://…)"}</option>
+              <option value="A">A ({fr ? "adresse IPv4" : "IPv4 address"})</option>
+              <option value="Autre">{fr ? "Autre" : "Other"}</option>
+            </select>
+          </div>
+
+          <div class="m-field">
+            <label class="m-label" for="sub-target">{fr ? "Cible (URL, CNAME ou IP)" : "Target (URL, CNAME or IP)"}</label>
+            <input
+              class="m-input"
+              id="sub-target"
+              name="target"
+              type="text"
+              required
+              maxlength="200"
+              placeholder="username.github.io"
+            />
+          </div>
+        </div>
+
+        <div class="m-field">
+          <label class="m-label" for="sub-desc">{fr ? "Courte description du projet" : "Short project description"}</label>
+          <textarea
+            class="m-textarea"
+            id="sub-desc"
+            name="description"
+            required
+            minlength="10"
+            maxlength="500"
+            placeholder={fr ? "À quoi sert ce projet ? Qui est derrière ?" : "What is this project for? Who is behind it?"}
+          ></textarea>
+          <p class="m-hint">
+            {fr ? "10 à 500 caractères" : "10 to 500 characters"} · <span data-sub-count>0</span>/500
+          </p>
+        </div>
+
+        <div class="m-field">
+          <label class="m-label" for="sub-contact">{fr ? "Ton adresse e-mail de contact" : "Your contact email"}</label>
+          <input
+            class="m-input"
+            id="sub-contact"
+            name="contact"
+            type="email"
+            autocomplete="email"
+            required
+            placeholder="toi@exemple.com"
+          />
+        </div>
+
+        <div class="m-hp" aria-hidden="true">
+          <label for="sub-hp">Site</label>
+          <input id="sub-hp" name="site" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="m-actions">
+          <button class="m-btn" type="submit" data-sub-submit>
+            {fr ? "Envoyer la demande" : "Send request"}
+          </button>
+          <span class="m-hint" data-sub-pow></span>
+        </div>
+
+        <div class="m-msg" data-sub-msg role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="sub-done" data-sub-done hidden>
+        <p class="eyebrow">{fr ? "Demande envoyée" : "Request sent"}</p>
+        <h2 class="mono" data-sub-done-host></h2>
+        <p data-sub-done-text>
+          {
+            fr
+              ? "Ta demande a bien été transmise à Shaï. Tu recevras une réponse par mail avec la confirmation et les infos DNS."
+              : "Your request has been sent to Shaï. You will receive an email reply with confirmation and DNS details."
+          }
+        </p>
+      </div>
+
+      <aside class="sub-info">
+        <p class="eyebrow">{fr ? "Règles rapides" : "Quick rules"}</p>
+        <ul>
+          <li>{fr ? "Format autorisé : lettres minuscules, chiffres et tirets (2 à 32 caractères)." : "Allowed format: lowercase letters, digits and hyphens (2–32 chars)."}</li>
+          <li>{fr ? "Noms réservés (www, mail, api, admin, nsi, perso…) indisponibles." : "Reserved names (www, mail, api, admin, nsi, perso…) are unavailable."}</li>
+          <li>{fr ? "Validation manuelle par Shaï, réponse directe à ton adresse de contact." : "Manual review by Shaï, direct reply to your contact email."}</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { api, solveChallenge } from "@/lib/mail-api"
+
+  const form = document.querySelector<HTMLFormElement>("[data-sub-form]")!
+  const fr = form.dataset.locale !== "en"
+  const slugEl = form.querySelector<HTMLInputElement>("#sub-slug")!
+  const typeEl = form.querySelector<HTMLSelectElement>("#sub-type")!
+  const targetEl = form.querySelector<HTMLInputElement>("#sub-target")!
+  const descEl = form.querySelector<HTMLTextAreaElement>("#sub-desc")!
+  const preview = form.querySelector<HTMLElement>("[data-sub-preview]")!
+  const avail = form.querySelector<HTMLElement>("[data-sub-avail]")!
+  const count = form.querySelector<HTMLElement>("[data-sub-count]")!
+  const submit = form.querySelector<HTMLButtonElement>("[data-sub-submit]")!
+  const msg = form.querySelector<HTMLElement>("[data-sub-msg]")!
+  const powEl = form.querySelector<HTMLElement>("[data-sub-pow]")!
+
+  const RESERVED = new Set([
+    "www", "mail", "webmail", "smtp", "imap", "pop", "ftp", "api", "admin", "root",
+    "ns1", "ns2", "dns", "cdn", "static", "assets", "status", "auth", "login",
+    "nsi", "perso", "blog", "work", "plan", "about", "subdomain", "shai", "notianote", "bitixe",
+  ])
+
+  const placeholders: Record<string, string> = {
+    CNAME: "mon-site.example.com",
+    "GitHub Pages": "username.github.io",
+    Vercel: "cname.vercel-dns.com",
+    URL: "https://exemple.com/projet",
+    A: "203.0.113.10",
+    Autre: fr ? "Précise la cible souhaitée" : "Specify desired target",
+  }
+  typeEl.addEventListener("change", () => {
+    targetEl.placeholder = placeholders[typeEl.value] ?? ""
+  })
+
+  const validateSlug = (raw: string): string | null => {
+    if (raw.length < 2) return fr ? "2 caractères minimum." : "At least 2 characters."
+    if (raw.length > 32) return fr ? "32 caractères maximum." : "32 characters max."
+    if (!/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(raw))
+      return fr ? "Lettres minuscules, chiffres et tirets uniquement (pas au début/fin)." : "Lowercase letters, digits and hyphens only."
+    if (raw.includes("--")) return fr ? "Pas de double tiret." : "No double hyphens."
+    if (RESERVED.has(raw)) return fr ? "Sous-domaine réservé." : "Reserved subdomain."
+    return null
+  }
+
+  slugEl.addEventListener("input", () => {
+    const clean = slugEl.value.toLowerCase().replace(/[^a-z0-9-]/g, "")
+    if (clean !== slugEl.value) slugEl.value = clean
+    preview.textContent = `${clean || (fr ? "mon-projet" : "my-project")}.shai.biz`
+    if (!clean) {
+      avail.className = "avail"
+      avail.textContent = ""
+      return
+    }
+    const err = validateSlug(clean)
+    avail.className = err ? "avail no" : "avail ok"
+    avail.textContent = err ?? (fr ? "✓ Format valide" : "✓ Valid format")
+  })
+
+  descEl.addEventListener("input", () => {
+    count.textContent = String(descEl.value.length)
+  })
+
+  let solution: unknown = null
+  let powStart = Date.now()
+  let powReady = false
+  const startPow = () => {
+    solution = null
+    powReady = false
+    powStart = Date.now()
+    solveChallenge()
+      .then((s) => {
+        solution = s
+        powReady = true
+      })
+      .catch(() => {
+        powReady = false
+      })
+  }
+  startPow()
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault()
+    msg.className = "m-msg"
+    msg.textContent = ""
+    const slug = slugEl.value.trim().toLowerCase()
+    const slugErr = validateSlug(slug)
+    if (slugErr) {
+      msg.className = "m-msg err"
+      msg.textContent = slugErr
+      slugEl.focus()
+      return
+    }
+    if (!form.reportValidity()) return
+
+    const data = new FormData(form)
+    const payload = {
+      slug,
+      type: String(data.get("type") ?? ""),
+      target: String(data.get("target") ?? "").trim(),
+      description: String(data.get("description") ?? "").trim(),
+      contact: String(data.get("contact") ?? "").trim(),
+      site: String(data.get("site") ?? ""),
+    }
+
+    submit.disabled = true
+    submit.textContent = fr ? "Envoi…" : "Sending…"
+
+    let sentViaApi = false
+    if (powReady && solution) {
+      const wait = 3500 - (Date.now() - powStart)
+      if (wait > 0) await new Promise((r) => setTimeout(r, wait))
+      const r = await api<{ host?: string }>("/sous-domaine", { body: { ...payload, pow: solution } })
+      if (r.ok) {
+        sentViaApi = true
+        form.hidden = true
+        document.querySelector<HTMLElement>("[data-sub-done-host]")!.textContent = r.host ?? `${slug}.shai.biz`
+        document.querySelector<HTMLElement>("[data-sub-done]")!.hidden = false
+        return
+      }
+      if (r.error && !r.error.includes("joindre le serveur") && !r.error.includes("illisible")) {
+        submit.disabled = false
+        submit.textContent = fr ? "Envoyer la demande" : "Send request"
+        msg.className = "m-msg err"
+        msg.textContent = r.error
+        startPow()
+        return
+      }
+    }
+
+    // Fallback mailto vers hello@shai.biz si le serveur API n'est pas joignable
+    if (!sentViaApi) {
+      const subject = `[shai.biz] Demande de sous-domaine : ${slug}.shai.biz`
+      const body = [
+        `Sous-domaine souhaité : ${slug}.shai.biz`,
+        `Type : ${payload.type}`,
+        `Cible : ${payload.target}`,
+        `Contact : ${payload.contact}`,
+        ``,
+        `Description du projet :`,
+        payload.description,
+      ].join("\n")
+      const mailto = `mailto:hello@shai.biz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      window.location.href = mailto
+      submit.disabled = false
+      submit.textContent = fr ? "Envoyer la demande" : "Send request"
+      msg.className = "m-msg ok"
+      msg.innerHTML = fr
+        ? `Ton client mail vient de s’ouvrir vers <strong>hello@shai.biz</strong>. <a class="link" href="${mailto}">Cliquer ici si rien ne s’est ouvert</a>.`
+        : `Your mail client opened for <strong>hello@shai.biz</strong>. <a class="link" href="${mailto}">Click here if nothing opened</a>.`
+      powEl.textContent = ""
+    }
+  })
+</script>

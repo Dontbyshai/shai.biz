@@ -166,6 +166,7 @@ export const apps: AppItem[] = [
   },
   {
     name: "AutoTracker",
+    icon: "/images/autotracker-icon.webp",
     href: "https://autotracker.fr",
     entity: { fr: "NDF", en: "NDF" },
     category: "in-dev",

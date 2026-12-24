@@ -1,6 +1,6 @@
 ---
 import Base from "@/layouts/Base.astro"
-import { entities, personalProjects, roadmap, tradeName } from "@/data/group"
+import { branches, openSourceProjects, personalProjects, sasu, type GroupProject } from "@/data/group"
 import type { Locale } from "@/data/types"
 import { t } from "@/i18n/ui"
 import { localizedPath } from "@/lib/paths"
@@ -9,21 +9,8 @@ interface Props {
   locale: Locale
 }
 const { locale } = Astro.props
-const fr = locale === "fr"
 const L = (p: string) => localizedPath(locale, p)
-const stateText = {
-  done: { fr: "Livré", en: "Shipped" },
-  current: { fr: "En cours", en: "Current" },
-  next: { fr: "2027", en: "2027" },
-}
-
-type Link = { label: string; href: string; external?: boolean }
-interface Info {
-  name: string
-  kind: string
-  facts: string[]
-  links: Link[]
-}
+const fr = locale === "fr"
 
 const me = {
   name: "Shaï",
@@ -42,6 +29,14 @@ const me = {
       ],
 }
 
+type Info = {
+  name: string
+  kind: string
+  trail?: string
+  facts: string[]
+  links: { label: string; href: string; external?: boolean }[]
+}
+
 const info: Record<string, Info> = {
   me: {
     name: me.full,
@@ -49,54 +44,63 @@ const info: Record<string, Info> = {
     facts: me.facts,
     links: [{ label: fr ? "À propos" : "About", href: L("/about/") }],
   },
-  company: {
-    name: tradeName.name,
-    kind: tradeName.kind[locale],
-    facts: tradeName.facts[locale],
+  sasu: {
+    name: sasu.name,
+    kind: sasu.kind[locale],
+    trail: me.full,
+    facts: sasu.facts[locale],
     links: [{ label: "shaicompany.com", href: "https://shaicompany.com", external: true }],
   },
   perso: {
     name: fr ? "Projets personnels" : "Personal projects",
-    kind: fr ? "Hors nom commercial" : "Outside the trade name",
+    kind: fr ? "Hors société" : "Personal",
+    trail: me.full,
     facts: fr
-      ? ["Projets perso et open source menés en dehors de Shai Company", personalProjects.map((p) => p.name).join(", ")]
-      : ["Personal and open-source projects outside Shai Company", personalProjects.map((p) => p.name).join(", ")],
+      ? ["Projets personnels indépendants menés en dehors de SHAI COMPANY FRANCE SASU", personalProjects.map((p) => p.name).join(" · ")]
+      : ["Independent personal projects outside SHAI COMPANY FRANCE SASU", personalProjects.map((p) => p.name).join(" · ")],
     links: [],
+  },
+  oss: {
+    name: fr ? "Open source" : "Open source",
+    kind: fr ? "Dépôts publics · GitHub" : "Public repositories · GitHub",
+    trail: me.full,
+    facts: fr
+      ? ["Projets open source publiés sur GitHub (@Dontbyshai)", openSourceProjects.map((p) => p.name).join(" · ")]
+      : ["Open-source projects published on GitHub (@Dontbyshai)", openSourceProjects.map((p) => p.name).join(" · ")],
+    links: [{ label: "GitHub", href: "https://github.com/Dontbyshai", external: true }],
   },
 }
 
-for (const e of entities) {
-  info[e.id] = {
-    name: e.name,
-    kind: e.kind[locale],
-    facts: e.facts[locale],
-    links: [],
-  }
-  for (const p of e.projects) {
-    const id = `${e.id}:${p.name}`
-    const links: Link[] = []
-    if (p.slug) links.push({ label: fr ? "Lire l’article" : "Read post", href: L(`/blog/${p.slug}/`) })
-    if (p.href) links.push({ label: fr ? "Ouvrir le site" : "Open site", href: p.href, external: true })
-    info[id] = {
-      name: p.name,
-      kind: p.inDevelopment ? (fr ? "En construction" : "In development") : p.note[locale],
-      facts: [`${fr ? "Rattachement" : "Belongs to"} : ${e.name}`, p.note[locale]],
-      links,
-    }
-  }
-}
-for (const p of personalProjects) {
-  const id = `perso:${p.name}`
-  const links: Link[] = []
-  if (p.slug) links.push({ label: fr ? "Lire l’article" : "Read post", href: L(`/blog/${p.slug}/`) })
-  if (p.href) links.push({ label: fr ? "Ouvrir le site" : "Open site", href: p.href, external: true })
-  info[id] = {
+const addProjectInfo = (p: GroupProject, parentTrail: string) => {
+  const links: Info["links"] = []
+  if (p.slug) links.push({ label: fr ? "Lire l’article" : "Read the post", href: L(`/blog/${p.slug}/`) })
+  if (p.href) links.push({ label: p.href.replace(/^https?:\/\//, "").replace(/\/$/, ""), href: p.href, external: true })
+  const facts = [p.note[locale]]
+  if (p.inDevelopment) facts.push(fr ? "En cours de construction" : "Currently in development")
+  info[p.id] = {
     name: p.name,
-    kind: fr ? "Projet personnel" : "Personal project",
-    facts: [`${fr ? "Rattachement" : "Belongs to"} : ${fr ? "Projets personnels" : "Personal projects"}`, p.note[locale]],
+    kind: p.inDevelopment ? (fr ? "En construction" : "In development") : fr ? "Projet" : "Project",
+    trail: parentTrail,
+    facts,
     links,
   }
+  if (p.children) {
+    for (const c of p.children) addProjectInfo(c, `${parentTrail} · ${p.name}`)
+  }
 }
+
+for (const b of branches) {
+  info[b.id] = {
+    name: b.name,
+    kind: b.kind[locale],
+    trail: `${me.full} · ${sasu.name}`,
+    facts: b.facts[locale],
+    links: b.links ?? [],
+  }
+  for (const p of b.projects) addProjectInfo(p, `${sasu.name} · ${b.name}`)
+}
+for (const p of personalProjects) addProjectInfo(p, fr ? "Projets personnels" : "Personal projects")
+for (const p of openSourceProjects) addProjectInfo(p, "Open source")
 ---
 
 <Base locale={locale} path="/plan/" title={t(locale, "planTitle")} description={t(locale, "planLede")}>
@@ -104,12 +108,19 @@ for (const p of personalProjects) {
     <header class="page-head">
       <p class="eyebrow">shai.biz / plan</p>
       <h1>{t(locale, "planTitle")}</h1>
-      <p class="lede">{t(locale, "planLede")}</p>
-      <p class="eyebrow">{fr ? "Survolez ou sélectionnez un élément pour voir son rattachement." : "Hover or select an item to see where it sits."}</p>
+      <p class="lede">
+        {
+          fr
+            ? "Organisation complète autour de SHAI COMPANY FRANCE SASU, projets personnels et open source."
+            : "Full organisation around SHAI COMPANY FRANCE SASU, personal projects and open source."
+        }
+      </p>
+      <p class="eyebrow">{fr ? "Survolez ou sélectionnez un élément pour voir son rattachement." : "Hover or select any item to inspect its attachment."}</p>
     </header>
 
     <div class="org" data-org data-info={JSON.stringify(info)}>
       <svg class="org-lines" aria-hidden="true"></svg>
+
       <div class="org-body">
         <div class="o-item o-d0">
           <div class="o-slot">
@@ -118,42 +129,61 @@ for (const p of personalProjects) {
               <span class="o-name">{me.full}</span>
             </button>
           </div>
+
           <div class="o-kids">
+            <!-- 1. SHAI COMPANY FRANCE SASU -->
             <div class="o-item o-d1">
               <div class="o-slot">
-                <button class="o-node o-mid" type="button" data-node="company" data-parent="me">
-                  <span class="o-kind">{tradeName.kind[locale]}</span>
-                  <span class="o-name">{tradeName.name}</span>
+                <button class="o-node o-mid" type="button" data-node="sasu" data-parent="me">
+                  <span class="o-kind">{sasu.kind[locale]}</span>
+                  <span class="o-name">{sasu.name}</span>
                 </button>
               </div>
+
               <div class="o-kids">
                 {
-                  entities.map((e) => (
+                  branches.map((branch) => (
                     <div class="o-item o-d2">
                       <div class="o-slot">
-                        <button class="o-node o-mid" type="button" data-node={e.id} data-parent="company">
-                          <span class="o-name">{e.name}</span>
-                          <span class="o-kind">{e.kind[locale]}</span>
+                        <button class="o-node o-branch" type="button" data-node={branch.id} data-parent="sasu">
+                          <span class="o-name">{branch.name}</span>
+                          <span class="o-kind">{branch.kind[locale]}</span>
                         </button>
                       </div>
+
                       <div class="o-kids">
-                        {e.projects.map((p) => (
-                          <div class="o-item o-d3">
-                            <div class="o-slot">
-                              <button class="o-node o-app" type="button" data-node={`${e.id}:${p.name}`} data-parent={e.id}>
-                                {p.icon ? (
-                                  <img src={p.icon} alt="" width="28" height="28" loading="lazy" />
-                                ) : (
-                                  <span class="o-ph" aria-hidden="true">{p.name.slice(0, 2).toUpperCase()}</span>
-                                )}
-                                <span class="o-meta">
-                                  <span class="o-name">{p.name}</span>
-                                  {p.inDevelopment && <span class="o-tag">{fr ? "En construction" : "In development"}</span>}
-                                </span>
-                              </button>
+                        {branch.projects.map((p) =>
+                          p.children && p.children.length > 0 ? (
+                            <div class="o-item o-d3">
+                              <div class="o-slot">
+                                <button class="o-node o-app" type="button" data-node={p.id} data-parent={branch.id}>
+                                  <img src={p.icon} alt="" width="26" height="26" loading="lazy" />
+                                  <span class="o-meta">
+                                    <span class="o-name">{p.name}</span>
+                                  </span>
+                                </button>
+                              </div>
+                              <div class="o-kids">
+                                {p.children.map((sub) => (
+                                  <button class="o-node o-app" type="button" data-node={sub.id} data-parent={p.id}>
+                                    <img src={sub.icon} alt="" width="24" height="24" loading="lazy" />
+                                    <span class="o-meta">
+                                      <span class="o-name">{sub.name}</span>
+                                    </span>
+                                  </button>
+                                ))}
+                              </div>
                             </div>
-                          </div>
-                        ))}
+                          ) : (
+                            <button class="o-node o-app" type="button" data-node={p.id} data-parent={branch.id}>
+                              <img src={p.icon} alt="" width="26" height="26" loading="lazy" />
+                              <span class="o-meta">
+                                <span class="o-name">{p.name}</span>
+                                {p.inDevelopment && <span class="o-tag">{fr ? "En construction" : "In development"}</span>}
+                              </span>
+                            </button>
+                          ),
+                        )}
                       </div>
                     </div>
                   ))
@@ -161,31 +191,47 @@ for (const p of personalProjects) {
               </div>
             </div>
 
+            <!-- 2. Projets personnels -->
             <div class="o-item o-d1">
               <div class="o-slot">
                 <button class="o-node o-mid" type="button" data-node="perso" data-parent="me">
-                  <span class="o-kind">{fr ? "Hors nom commercial" : "Outside the trade name"}</span>
+                  <span class="o-kind">{fr ? "Hors société" : "Personal"}</span>
                   <span class="o-name">{fr ? "Projets personnels" : "Personal projects"}</span>
                 </button>
               </div>
               <div class="o-kids">
                 {
                   personalProjects.map((p) => (
-                    <div class="o-item o-d2">
-                      <div class="o-slot">
-                        <button class="o-node o-app" type="button" data-node={`perso:${p.name}`} data-parent="perso">
-                          {p.icon ? (
-                            <img src={p.icon} alt="" width="28" height="28" loading="lazy" />
-                          ) : (
-                            <span class="o-ph" aria-hidden="true">{p.name.slice(0, 2).toUpperCase()}</span>
-                          )}
-                          <span class="o-meta">
-                            <span class="o-name">{p.name}</span>
-                            <span class="o-tag">{p.note[locale]}</span>
-                          </span>
-                        </button>
-                      </div>
-                    </div>
+                    <button class="o-node o-app" type="button" data-node={p.id} data-parent="perso">
+                      <img src={p.icon} alt="" width="26" height="26" loading="lazy" />
+                      <span class="o-meta">
+                        <span class="o-name">{p.name}</span>
+                        <span class="o-tag">{p.note[locale]}</span>
+                      </span>
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+
+            <!-- 3. Projets open source -->
+            <div class="o-item o-d1">
+              <div class="o-slot">
+                <button class="o-node o-mid" type="button" data-node="oss" data-parent="me">
+                  <span class="o-kind">GitHub · @Dontbyshai</span>
+                  <span class="o-name">Open source</span>
+                </button>
+              </div>
+              <div class="o-kids">
+                {
+                  openSourceProjects.map((p) => (
+                    <button class="o-node o-app" type="button" data-node={p.id} data-parent="oss">
+                      <img src={p.icon} alt="" width="26" height="26" loading="lazy" />
+                      <span class="o-meta">
+                        <span class="o-name">{p.name}</span>
+                        <span class="o-tag">{p.note[locale]}</span>
+                      </span>
+                    </button>
                   ))
                 }
               </div>
@@ -206,182 +252,166 @@ for (const p of personalProjects) {
         </p>
       </aside>
     </div>
-
-    <section class="roadmap">
-      <div class="page-head" style="margin-bottom:0">
-        <p class="eyebrow">Timeline</p>
-        <h2 style="font-size:22px;font-weight:600">{t(locale, "roadmapTitle")}</h2>
-        <p class="lede">{t(locale, "roadmapLede")}</p>
-      </div>
-
-      <ol class="roadmap-list">
-        {
-          roadmap.map((step, idx) => (
-            <li class:list={["roadmap-step", { "roadmap-step--current": step.state === "current" }]} data-reveal style={`--stagger:${idx}`}>
-              <div class="tile-top">
-                <span class="eyebrow">{step.period[locale]}</span>
-                <span class={`status-text ${step.state === "current" ? "status-text--live" : ""}`}>{stateText[step.state][locale]}</span>
-              </div>
-              <h3>{step.title[locale]}</h3>
-              <p>{step.detail[locale]}</p>
-              {step.slug && (
-                <a class="link" href={L(`/blog/${step.slug}/`)} style="margin-top:auto">
-                  {t(locale, "readPost")}
-                </a>
-              )}
-            </li>
-          ))
-        }
-      </ol>
-    </section>
   </div>
 </Base>
 
 <script>
-  type Link = { label: string; href: string; external?: boolean }
-  type Info = { name: string; kind: string; facts: string[]; links: Link[] }
-
   const org = document.querySelector<HTMLElement>("[data-org]")
   if (org) {
-    const svg = org.querySelector<SVGSVGElement>(".org-lines")!
+    type Info = { name: string; kind: string; trail?: string; facts: string[]; links: { label: string; href: string; external?: boolean }[] }
     const info = JSON.parse(org.dataset.info ?? "{}") as Record<string, Info>
+    const svg = org.querySelector<SVGSVGElement>(".org-lines")!
     const nodes = new Map<string, HTMLElement>()
-    org.querySelectorAll<HTMLElement>("[data-node]").forEach((n) => nodes.set(n.dataset.node!, n))
+    const parentOf = new Map<string, string>()
+    const childrenOf = new Map<string, string[]>()
+
+    org.querySelectorAll<HTMLElement>("[data-node]").forEach((el) => {
+      const id = el.dataset.node!
+      const p = el.dataset.parent || ""
+      nodes.set(id, el)
+      if (p) {
+        parentOf.set(id, p)
+        const list = childrenOf.get(p) ?? []
+        list.push(id)
+        childrenOf.set(p, list)
+      }
+    })
+
+    const depthOf = (id: string) => {
+      let d = 0
+      let cur = parentOf.get(id)
+      while (cur) {
+        d++
+        cur = parentOf.get(cur)
+      }
+      return d
+    }
+
     const NS = "http://www.w3.org/2000/svg"
-    let paths: SVGPathElement[] = []
-    let selected = "me"
-    let firstDraw = true
-
-    const parentOf = (id: string) => nodes.get(id)?.dataset.parent || null
-    const chain = (id: string) => {
-      const out: string[] = []
-      for (let cur: string | null = id; cur; cur = parentOf(cur)) out.unshift(cur)
-      return out
-    }
-
-    const trail = org.querySelector<HTMLElement>("[data-panel-trail]")
-    const kind = org.querySelector<HTMLElement>("[data-panel-kind]")
-    const title = org.querySelector<HTMLElement>("[data-panel-title]")
-    const facts = org.querySelector<HTMLElement>("[data-panel-facts]")
-    const links = org.querySelector<HTMLElement>("[data-panel-links]")
-
-    const renderPanel = (id: string) => {
-      const d = info[id]
-      if (!d) return
-      const ch = chain(id)
-      if (trail) {
-        trail.hidden = ch.length < 2
-        trail.replaceChildren()
-        ch.forEach((n, i) => {
-          if (i > 0) {
-            const sep = document.createElement("span")
-            sep.textContent = " / "
-            trail.appendChild(sep)
-          }
-          trail.appendChild(document.createTextNode(n === "me" ? "Shaï" : (info[n]?.name ?? n)))
-        })
-      }
-      if (kind) kind.textContent = d.kind
-      if (title) title.textContent = d.name
-      if (facts) {
-        facts.replaceChildren(
-          ...d.facts.map((f) => {
-            const li = document.createElement("li")
-            li.textContent = f
-            return li
-          }),
-        )
-      }
-      if (links) {
-        links.replaceChildren(
-          ...d.links.map((l) => {
-            const a = document.createElement("a")
-            a.className = "link"
-            a.href = l.href
-            if (l.external) {
-              a.target = "_blank"
-              a.rel = "noopener"
-            }
-            a.textContent = l.external ? `${l.label} ↗` : l.label
-            return a
-          }),
-        )
-        links.hidden = d.links.length === 0
-      }
-    }
-
-    const select = (id: string) => {
-      selected = id
-      const on = new Set(chain(id))
-      org.classList.toggle("has-selection", id !== "me")
-      for (const [nid, el] of nodes) {
-        el.classList.toggle("is-on", on.has(nid))
-        el.classList.toggle("is-selected", nid === id)
-        el.setAttribute("aria-pressed", String(nid === id))
-      }
-      for (const p of paths) {
-        const lit = on.has(p.dataset.from!) && on.has(p.dataset.to!)
-        p.classList.toggle("on", lit)
-        if (lit) svg.appendChild(p)
-      }
-      renderPanel(id)
-    }
+    let edges = new Map<string, SVGPathElement>()
+    let drawn = false
 
     const layout = () => {
-      const box = org.getBoundingClientRect()
-      const wide = window.innerWidth >= 1020
-      svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`)
+      const base = org.getBoundingClientRect()
+      const vertical = window.matchMedia("(max-width: 1100px)").matches
+      svg.setAttribute("viewBox", `0 0 ${base.width} ${base.height}`)
       svg.replaceChildren()
-      paths = []
-      for (const [id, child] of nodes) {
-        const pid = parentOf(id)
-        if (!pid) continue
-        const parent = nodes.get(pid)
-        if (!parent) continue
-        const a = parent.getBoundingClientRect()
-        const b = child.getBoundingClientRect()
+      edges = new Map()
+
+      for (const [id, pid] of parentOf) {
+        const a = nodes.get(pid)!.getBoundingClientRect()
+        const b = nodes.get(id)!.getBoundingClientRect()
         let d: string
-        if (wide) {
-          const x1 = a.right - box.left + 12
-          const y1 = a.top + a.height / 2 - box.top
-          const x2 = b.left - box.left - 12
-          const y2 = b.top + b.height / 2 - box.top
-          const cx = x1 + (x2 - x1) * 0.5
-          d = `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`
-        } else {
-          const x1 = a.left - box.left + 10
-          const y1 = a.bottom - box.top + 6
-          const x2 = b.left - box.left - 10
-          const y2 = b.top + b.height / 2 - box.top
-          const r = Math.min(10, Math.max(0, y2 - y1), Math.max(0, x2 - x1))
+        if (vertical) {
+          const x1 = a.left - base.left + 8
+          const y1 = a.bottom - base.top + 4
+          const x2 = b.left - base.left - 8
+          const y2 = b.top + b.height / 2 - base.top
+          const r = Math.min(10, Math.abs(x2 - x1) / 2, Math.abs(y2 - y1))
           d = `M ${x1} ${y1} V ${y2 - r} Q ${x1} ${y2} ${x1 + r} ${y2} H ${x2}`
+        } else {
+          const x1 = a.right - base.left + 10
+          const y1 = a.top + a.height / 2 - base.top
+          const x2 = b.left - base.left - 10
+          const y2 = b.top + b.height / 2 - base.top
+          const mx = (x1 + x2) / 2
+          d = `M ${x1} ${y1} C ${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`
         }
-        const p = document.createElementNS(NS, "path")
-        p.setAttribute("d", d)
-        p.setAttribute("pathLength", "1")
-        p.dataset.from = pid
-        p.dataset.to = id
-        p.style.setProperty("--depth", String(chain(id).length - 2))
-        if (!firstDraw) p.classList.add("drawn")
-        svg.appendChild(p)
-        paths.push(p)
+        const path = document.createElementNS(NS, "path")
+        path.setAttribute("d", d)
+        path.setAttribute("pathLength", "1")
+        path.style.setProperty("--depth", String(Math.max(0, depthOf(id) - 1)))
+        if (drawn) path.classList.add("drawn")
+        svg.appendChild(path)
+        edges.set(id, path)
       }
-      firstDraw = false
-      select(selected)
+      paint(selected)
     }
 
-    org.addEventListener("click", (e) => {
-      const n = (e.target as HTMLElement).closest<HTMLElement>("[data-node]")
-      if (n) select(n.dataset.node!)
+    const panelTrail = org.querySelector<HTMLElement>("[data-panel-trail]")!
+    const panelKind = org.querySelector<HTMLElement>("[data-panel-kind]")!
+    const panelTitle = org.querySelector<HTMLElement>("[data-panel-title]")!
+    const panelFacts = org.querySelector<HTMLElement>("[data-panel-facts]")!
+    const panelLinks = org.querySelector<HTMLElement>("[data-panel-links]")!
+
+    let selected = "me"
+
+    const lineage = (id: string) => {
+      const set = new Set<string>([id])
+      let cur = parentOf.get(id)
+      while (cur) {
+        set.add(cur)
+        cur = parentOf.get(cur)
+      }
+      const addKids = (k: string) => {
+        for (const c of childrenOf.get(k) ?? []) {
+          set.add(c)
+          addKids(c)
+        }
+      }
+      addKids(id)
+      return set
+    }
+
+    const paint = (id: string) => {
+      const active = lineage(id)
+      org.classList.toggle("has-selection", id !== "me")
+      nodes.forEach((el, k) => {
+        el.classList.toggle("is-on", active.has(k))
+        el.classList.toggle("is-selected", k === id)
+      })
+      edges.forEach((p, k) => {
+        const pid = parentOf.get(k)
+        p.classList.toggle("on", id !== "me" && active.has(k) && !!pid && active.has(pid))
+      })
+      const item = info[id]
+      if (!item) return
+      if (item.trail) {
+        panelTrail.hidden = false
+        panelTrail.textContent = item.trail
+      } else {
+        panelTrail.hidden = true
+      }
+      panelKind.textContent = item.kind
+      panelTitle.textContent = item.name
+      panelFacts.innerHTML = item.facts.map((f) => `<li>${f}</li>`).join("")
+      if (item.links.length) {
+        panelLinks.hidden = false
+        panelLinks.innerHTML = item.links
+          .map((l) => `<a class="link" href="${l.href}"${l.external ? ' rel="noopener" target="_blank"' : ""}>${l.label}${l.external ? " ↗" : ""}</a>`)
+          .join("")
+      } else {
+        panelLinks.hidden = true
+      }
+    }
+
+    nodes.forEach((el, id) => {
+      el.addEventListener("click", () => {
+        selected = id
+        paint(id)
+      })
+      el.addEventListener("mouseenter", () => {
+        if (!window.matchMedia("(hover: hover)").matches) return
+        paint(id)
+      })
+      el.addEventListener("focus", () => paint(id))
     })
-    org.addEventListener("pointerover", (e) => {
-      if (matchMedia("(hover: none)").matches) return
-      const n = (e.target as HTMLElement).closest<HTMLElement>("[data-node]")
-      if (n && n.dataset.node !== selected) select(n.dataset.node!)
-    })
-    new ResizeObserver(() => layout()).observe(org)
-    document.fonts?.ready.then(layout)
-    layout()
-    requestAnimationFrame(() => org.classList.add("in"))
+    org.addEventListener("mouseleave", () => paint(selected))
+
+    const run = () => {
+      layout()
+      org.classList.add("in")
+      setTimeout(() => {
+        drawn = true
+      }, 900)
+    }
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(run)
+    } else {
+      run()
+    }
+    const ro = new ResizeObserver(() => layout())
+    ro.observe(org)
   }
 </script>

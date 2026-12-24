@@ -6,7 +6,7 @@ import QRCode from "qrcode"
 import { config } from "./config"
 import { b64u, fromB64u, hmac, open, randomToken, safeEqual, seal, sha256, throwawayPassword } from "./crypto"
 import { db, type RequestRow, type UserRow } from "./db"
-import { esc, mailAccepted, mailAdminNewRequest, mailAdminNotice, mailRefused } from "./mailer"
+import { esc, mailAccepted, mailAdminNewRequest, mailAdminNotice, mailAdminSubdomainRequest, mailRefused } from "./mailer"
 import { checkEmail, checkLocalPart, normalizeLocal } from "./names"
 import * as poste from "./poste"
 import { newChallenge, verifySolution, type Solution } from "./pow"
@@ -167,6 +167,35 @@ app.get("/disponible", async (c) => {
     return fail(c, 503, "Le serveur mail ne répond pas, réessaie plus tard.")
   }
   return c.json({ ok: true, address: address(local) })
+})
+
+
+app.post("/sous-domaine", async (c) => {
+  const b = await body<{ slug?: string; type?: string; target?: string; description?: string; contact?: string; site?: string; pow?: Solution }>(c)
+  if (str(b.site, 100)) return c.json({ ok: true })
+  const ih = ipHash(c)
+  if (!allow(`sub:${ih}`, 5, 86400_000)) return fail(c, 429, "Tu as déjà envoyé plusieurs demandes aujourd'hui. Réessaie demain.")
+  const powErr = verifySolution(b.pow)
+  if (powErr) return fail(c, 400, powErr)
+
+  const slug = str(b.slug, 40).toLowerCase()
+  if (!/^[a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])?$/.test(slug) || slug.includes("--"))
+    return fail(c, 400, "Nom de sous-domaine invalide.")
+  const type = str(b.type, 40)
+  const target = str(b.target, 200)
+  const description = str(b.description, 500)
+  const contact = str(b.contact, 254).toLowerCase()
+  if (!type || !target) return fail(c, 400, "Indique le type et la cible.")
+  if (description.length < 10) return fail(c, 400, "Décris ton projet en au moins 10 caractères.")
+  if (!checkEmail(contact)) return fail(c, 400, "Ton adresse e-mail n'a pas l'air valide.")
+
+  const host = `${slug}.${config.mailDomain}`
+  try {
+    await mailAdminSubdomainRequest({ host, type, target, description, contact })
+  } catch {
+    return fail(c, 503, "Impossible d'envoyer la demande pour le moment. Réessaie plus tard.")
+  }
+  return c.json({ ok: true, host })
 })
 
 app.post("/demande", async (c) => {

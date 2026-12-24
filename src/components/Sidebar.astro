@@ -18,6 +18,7 @@ const items = [
   { href: localizedPath(locale, "/blog/"), label: t(locale, "blog") },
   { href: localizedPath(locale, "/about/"), label: t(locale, "about") },
   ...(locale === "fr" ? [{ href: "/mail/", label: t(locale, "mail") }] : []),
+  { href: localizedPath(locale, "/subdomain/"), label: t(locale, "subdomain") },
 ]
 ---
 

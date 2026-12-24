@@ -3,26 +3,13 @@ import Base from "@/layouts/Base.astro"
 import { aboutParagraphs } from "@/data/about"
 import type { Locale } from "@/data/types"
 import { t } from "@/i18n/ui"
-import { localizedPath } from "@/lib/paths"
-import { getPost } from "@/lib/posts"
 import { renderParagraphs } from "@/lib/text"
 
 interface Props {
   locale: Locale
 }
 const { locale } = Astro.props
-const L = (p: string) => localizedPath(locale, p)
 const html = renderParagraphs(aboutParagraphs[locale], locale)
-const milestoneSlugs = [
-  "notianote-app-store",
-  "left-to-live-app-store",
-  "fuel-tracker-app-store",
-  "bitixe",
-  "nsi-refont",
-  "kubeplaza",
-  "fin-decembre-2026",
-]
-const milestones = milestoneSlugs.map(getPost)
 ---
 
 <Base locale={locale} path="/about/" title={t(locale, "aboutTitle")}>
@@ -39,60 +26,24 @@ const milestones = milestoneSlugs.map(getPost)
       </p>
     </header>
 
-    <div class="about-cols">
-      <div class="about-prose-tile">
-        <div class="prose" set:html={html} />
-      </div>
+    <div class="about-flat">
+      <div class="prose" set:html={html} />
 
-      <aside class="about-aside">
-        <div class="facts-card" data-reveal>
-          <p class="eyebrow">{t(locale, "facts")}</p>
-          <dl class="facts">
-            <div><dt>{t(locale, "factBase")}</dt><dd>{t(locale, "factBaseV")}</dd></div>
-            <div><dt>{t(locale, "factSchool")}</dt><dd>{t(locale, "factSchoolV")}</dd></div>
-            <div><dt>{t(locale, "factCompany")}</dt><dd>{t(locale, "factCompanyV")}</dd></div>
-            <div><dt>{t(locale, "factTrade")}</dt><dd>Shai Company</dd></div>
-            <div><dt>{t(locale, "factReferee")}</dt><dd>{t(locale, "factRefereeV")}</dd></div>
-            <div><dt>{t(locale, "factGoal")}</dt><dd>{t(locale, "factGoalV")}</dd></div>
-            <div><dt>Handle</dt><dd class="mono">@dontbyshai</dd></div>
-          </dl>
-          <div>
-            <a class="btn btn--sm" href="mailto:hello@shai.biz">{t(locale, "contact")}</a>
-          </div>
-        </div>
-
-        <div class="offscreen-card" data-reveal style="--stagger:1">
-          <div class="offscreen-head">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 3v18M3 12h18" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-            <span>{t(locale, "offScreenTitle")}</span>
-          </div>
-          <p>{t(locale, "offScreenText")}</p>
-        </div>
+      <aside class="about-facts-flat">
+        <p class="eyebrow">{t(locale, "facts")}</p>
+        <dl class="facts">
+          <div><dt>{t(locale, "factBase")}</dt><dd>{t(locale, "factBaseV")}</dd></div>
+          <div><dt>{t(locale, "factSchool")}</dt><dd>{t(locale, "factSchoolV")}</dd></div>
+          <div><dt>{t(locale, "factCompany")}</dt><dd>{t(locale, "factCompanyV")}</dd></div>
+          <div><dt>{t(locale, "factTrade")}</dt><dd>Shai Company</dd></div>
+          <div><dt>{t(locale, "factReferee")}</dt><dd>{t(locale, "factRefereeV")}</dd></div>
+          <div><dt>{t(locale, "factGoal")}</dt><dd>{t(locale, "factGoalV")}</dd></div>
+          <div><dt>Handle</dt><dd class="mono">@dontbyshai</dd></div>
+        </dl>
+        <p class="about-contact">
+          <a class="link" href="mailto:hello@shai.biz">hello@shai.biz ↗</a>
+        </p>
       </aside>
     </div>
-
-    <section class="blog-year-group" style="margin-top:var(--gap)" data-reveal>
-      <p class="blog-year-heading">2026 · {t(locale, "milestones")}</p>
-      <ul class="mile-list">
-        {
-          milestones.map((p) => (
-            <li>
-              <a href={L(`/blog/${p.slug}/`)}>
-                <time datetime={p.date ?? ""}>{p.date}</time>
-                <div>
-                  <h3>{p.title[locale]}</h3>
-                  <p>{p.description[locale]}</p>
-                </div>
-                <span class="meta">→</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
   </div>
 </Base>

@@ -27,7 +27,13 @@ const short = (iso: string) =>
     .format(new Date(`${iso}T12:00:00Z`))
     .replace(".", "")
 
-const langPalette = ["#1d4ed8", "#3b82f6", "#334155", "#64748b", "#94a3b8", "#cbd5e1"]
+const topLangs = (() => {
+  const raw = profile.languages.slice(0, 4)
+  const sum = raw.reduce((s, l) => s + l.share, 0)
+  const rest = Math.max(0, Math.round((100 - sum) * 10) / 10)
+  return rest >= 1 ? [...raw, { name: locale === "fr" ? "Autres" : "Other", share: rest }] : raw
+})()
+const langPalette = ["#1d4ed8", "#0ea5e9", "#10b981", "#f59e0b", "#64748b"]
 const statusLabels =
   locale === "fr"
     ? { night: "Nuit en Auvergne", morning: "Matinée", afternoon: "Après-midi", evening: "Soirée" }
@@ -133,7 +139,7 @@ const statusLabels =
       <Contributions locale={locale} />
     </section>
 
-    <!-- 7. SHAI COMPANY PLAN SUMMARY -->
+    <!-- 7. ORGANISATION PLAN SUMMARY -->
     <a class="tile topo-tile" href={L("/plan/")} data-reveal style="--stagger:6">
       <div class="tile-top">
         <p class="eyebrow">{locale === "fr" ? "Organisation" : "Organisation"}</p>
@@ -143,20 +149,14 @@ const statusLabels =
         <div class="mo-root">
           <span class="mo-name">Shaï</span>
           <span class="mo-line"></span>
-          <span class="mo-co"><strong>Shai Company</strong><span class="mono">{locale === "fr" ? "nom commercial" : "trade name"}</span></span>
+          <span class="mo-co"><strong>SHAI COMPANY FRANCE SASU</strong></span>
         </div>
         <ul class="mo-list">
           <li>
-            <span class="mo-ent">SHAI COMPANY FRANCE SASU</span>
+            <span class="mo-ent">Shai Company <em class="mono">{locale === "fr" ? "nom commercial" : "trade name"}</em></span>
             <span class="mo-apps">
-              <img src="/images/notianote-icon.webp" alt="" width="18" height="18" loading="lazy" />NotiaNote
+              <img src="/images/notianote-icon.webp" alt="" width="18" height="18" loading="lazy" />NotiaNote (App · IA)
               <img src="/images/lefttolive-icon.webp" alt="" width="18" height="18" loading="lazy" />Left to Live
-            </span>
-          </li>
-          <li>
-            <span class="mo-ent">Bitixe OÜ <em class="mono">{locale === "fr" ? "en création" : "incorporating"}</em></span>
-            <span class="mo-apps">
-              <img src="/images/bitixe-icon.webp" alt="" width="18" height="18" loading="lazy" />Bitixe
             </span>
           </li>
           <li>
@@ -165,12 +165,19 @@ const statusLabels =
               <img src="/images/fuel-tracker-icon.webp" alt="" width="18" height="18" loading="lazy" />Fuel Tracker
               <img src="/images/probagoal-icon.png" alt="" width="18" height="18" loading="lazy" />ProbaGoal
               <img src="/images/lovemap-icon.webp" alt="" width="18" height="18" loading="lazy" />Love Map
+              <img src="/images/autotracker-icon.webp" alt="" width="18" height="18" loading="lazy" />AutoTracker
+            </span>
+          </li>
+          <li>
+            <span class="mo-ent">Bitixe OÜ <em class="mono">{locale === "fr" ? "en création" : "incorporating"}</em></span>
+            <span class="mo-apps">
+              <img src="/images/bitixe-icon.webp" alt="" width="18" height="18" loading="lazy" />Bitixe
             </span>
           </li>
         </ul>
         <div class="mo-perso">
-          <span class="mo-ent">{locale === "fr" ? "Projets personnels" : "Personal projects"}</span>
-          <span class="mo-perso-list mono">KubePlaza · NSI refont · SolarScan · ShaiCraft · Serpentix · shai.biz</span>
+          <span class="mo-ent">{locale === "fr" ? "Perso & Open source" : "Personal & Open source"}</span>
+          <span class="mo-perso-list mono">KubePlaza · Serpentix · Snowbound · ObsidianRAT · shai.biz</span>
         </div>
       </div>
     </a>
@@ -193,20 +200,22 @@ const statusLabels =
       </div>
     </section>
 
-    <!-- 9. LEFT TO LIVE ECG -->
+    <!-- 9. LEFT TO LIVE -->
     <a class="tile ltl" href={L("/blog/left-to-live-app-store/")} data-reveal style="--stagger:8">
       <div class="ltl-head">
-        <img src="/images/lefttolive-icon.webp" alt="" width="36" height="36" loading="lazy" />
+        <img src="/images/lefttolive-icon.webp" alt="" width="34" height="34" loading="lazy" />
         <div>
           <p class="ltl-name">Left to Live</p>
-          <p class="mono eyebrow">iPhone · Watch</p>
+          <p class="mono eyebrow">iPhone · Apple Watch</p>
         </div>
       </div>
-      <svg class="ecg" viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true">
-        <path class="ecg-base" d="M0 30h46l6-4 5 4h12l5-24 7 40 6-16h20l7-6 6 6h35l5-22 7 38 6-16h27"></path>
-        <path class="ecg-live" d="M0 30h46l6-4 5 4h12l5-24 7 40 6-16h20l7-6 6 6h35l5-22 7 38 6-16h27"></path>
-      </svg>
-      <p class="eyebrow">{locale === "fr" ? "Le temps en battements" : "Time in heartbeats"}</p>
+      <div class="ltl-grid" aria-hidden="true">
+        {Array.from({ length: 40 }, (_, i) => <i class={i < 9 ? "past" : i === 9 ? "now" : ""} />)}
+      </div>
+      <div class="ltl-foot">
+        <span class="mono ltl-metric">~80 {locale === "fr" ? "ans" : "yrs"}</span>
+        <span class="eyebrow">{locale === "fr" ? "Temps & battements" : "Time & heartbeats"}</span>
+      </div>
       <span class="go">↗</span>
     </a>
 
@@ -222,21 +231,24 @@ const statusLabels =
 
     <!-- 12. LANGUAGES LIVE -->
     <section class="tile lang-tile" data-reveal style="--stagger:11">
-      <p class="eyebrow">{t(locale, "languages")}</p>
-      <div class="lang-bar" data-gh-langs>
-        {
-          profile.languages.slice(0, 5).map((l, i) => (
-            <span style={`flex:${l.share};background:${langPalette[i % langPalette.length]}`} />
-          ))
-        }
+      <div class="tile-top">
+        <p class="eyebrow">{t(locale, "languages")}</p>
+        <span class="mono eyebrow">GitHub</span>
       </div>
-      <ul>
+      <ul class="lang-rows" data-gh-lang-rows>
         {
-          profile.languages.slice(0, 4).map((l, i) => (
+          topLangs.map((l, i) => (
             <li>
-              <span class="sw" style={`background:${langPalette[i % langPalette.length]}`} />
-              <span>{l.name}</span>
-              <span class="mono pct">{l.share}%</span>
+              <div class="lang-row-top">
+                <span class="lang-name">
+                  <i class="sw" style={`background:${langPalette[i % langPalette.length]}`} />
+                  {l.name}
+                </span>
+                <span class="mono pct">{l.share.toLocaleString(locale === "fr" ? "fr-FR" : "en-GB")} %</span>
+              </div>
+              <div class="lang-track" aria-hidden="true">
+                <span style={`width:${Math.max(4, Math.min(100, l.share))}%;background:${langPalette[i % langPalette.length]}`} />
+              </div>
             </li>
           ))
         }

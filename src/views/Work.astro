@@ -1,11 +1,8 @@
 ---
-import Contributions from "@/components/Contributions.astro"
 import Base from "@/layouts/Base.astro"
 import { apps } from "@/data/apps"
-import { repos as curatedRepos, statusLabel } from "@/data/work"
+import { openSourceProjects, personalProjects } from "@/data/group"
 import type { Locale } from "@/data/types"
-import { getContributions } from "@/lib/contributions"
-import { getGithubProfile } from "@/lib/github"
 import { t } from "@/i18n/ui"
 import { localizedPath } from "@/lib/paths"
 
@@ -14,196 +11,91 @@ interface Props {
 }
 const { locale } = Astro.props
 const L = (p: string) => localizedPath(locale, p)
-const profile = await getGithubProfile()
-const contrib = await getContributions()
-const publicRepos = profile.repos.filter((r) => !r.fork)
-const tag = locale === "fr" ? "fr-FR" : "en-GB"
+const fr = locale === "fr"
 
-const shaiCount = apps.filter((a) => a.category === "shai-company").length
-const ndfCount = apps.filter((a) => a.category === "ndf" || a.category === "in-dev").length
-const wipCount = apps.filter((a) => a.status === "wip").length
-const ossCount = curatedRepos.length
-const totalCount = apps.length + curatedRepos.length
+type ProjectRow = {
+  name: string
+  icon: string
+  summary: string
+  meta: string
+  status?: string
+  slug?: string
+  href?: string
+}
+
+const allProjects: ProjectRow[] = [
+  ...apps.map((a) => ({
+    name: a.name,
+    icon: a.icon ?? "/favicon.svg",
+    summary: a.summary[locale],
+    meta: a.platform[locale],
+    status: a.statusLabel[locale],
+    slug: a.slug,
+    href: a.href,
+  })),
+  ...personalProjects.map((p) => ({
+    name: p.name,
+    icon: p.icon,
+    summary: p.note[locale],
+    meta: fr ? "Projet personnel" : "Personal project",
+    status: fr ? "En ligne" : "Live",
+    slug: p.slug,
+    href: p.href,
+  })),
+  ...openSourceProjects.map((p) => ({
+    name: p.name,
+    icon: p.icon,
+    summary: p.note[locale],
+    meta: "Open source · GitHub",
+    status: "GitHub",
+    slug: p.slug,
+    href: p.href,
+  })),
+]
 ---
 
 <Base locale={locale} path="/work/" title={t(locale, "workTitle")} description={t(locale, "workLede")}>
   <div class="page">
     <header class="page-head">
-      <p class="eyebrow">shai.biz / {t(locale, "work").toLowerCase()}</p>
+      <p class="eyebrow">shai.biz / {fr ? "projets" : "projects"}</p>
       <h1>{t(locale, "workTitle")}</h1>
-      <p class="lede">{t(locale, "workLede")}</p>
+      <p class="lede">
+        {
+          fr
+            ? "Toutes les applications, projets personnels et dépôts open source."
+            : "All applications, personal projects and open-source repositories."
+        }
+      </p>
     </header>
 
-    <div class="filter-bar" data-project-filters>
-      <div class="filter-tabs" role="tablist" aria-label={t(locale, "work")}>
-        <button type="button" class="filter-tab is-active" data-filter="all" role="tab" aria-selected="true">
-          <span>{t(locale, "filterAll")}</span>
-          <span class="filter-count">{totalCount}</span>
-        </button>
-        <button type="button" class="filter-tab" data-filter="shai-company" role="tab" aria-selected="false">
-          <span>{t(locale, "filterShai")}</span>
-          <span class="filter-count">{shaiCount}</span>
-        </button>
-        <button type="button" class="filter-tab" data-filter="ndf" role="tab" aria-selected="false">
-          <span>{t(locale, "filterNdf")}</span>
-          <span class="filter-count">{ndfCount}</span>
-        </button>
-        <button type="button" class="filter-tab" data-filter="open-source" role="tab" aria-selected="false">
-          <span>{t(locale, "filterOss")}</span>
-          <span class="filter-count">{ossCount}</span>
-        </button>
-        <button type="button" class="filter-tab" data-filter="in-dev" role="tab" aria-selected="false">
-          <span>{t(locale, "filterWip")}</span>
-          <span class="filter-count">{wipCount}</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="app-grid" data-project-grid>
+    <div class="projects-grid">
       {
-        apps.map((app, idx) => {
-          const cats = [app.category]
-          if (app.category === "in-dev") cats.push("ndf")
-          return (
-            <article class="app-card" data-cats={cats.join(" ")} data-reveal style={`--stagger:${idx % 6}`}>
-              <div class="app-card-head">
-                {app.icon ? (
-                  <img class="app-icon" src={app.icon} alt="" width="42" height="42" loading="lazy" />
-                ) : (
-                  <span class="app-icon-ph" aria-hidden="true">{app.name.slice(0, 2).toUpperCase()}</span>
-                )}
-                <div class="app-head-meta">
-                  <div class="app-title-row">
-                    <h3>{app.name}</h3>
-                    <span class={`status-text status-text--${app.status}`}>{app.statusLabel[locale]}</span>
-                  </div>
-                  <p class="app-entity">{app.entity[locale]}</p>
-                </div>
+        allProjects.map((p) => (
+          <article class="project-row">
+            <div class="project-row-head">
+              <img class="project-logo" src={p.icon} alt="" width="40" height="40" loading="lazy" />
+              <div class="project-row-title">
+                <h2>{p.name}</h2>
+                <p class="eyebrow">{p.meta}</p>
               </div>
-
-              <p class="app-summary">{app.summary[locale]}</p>
-
-              <div class="app-card-foot">
-                <span class="app-platform">{app.platform[locale]}</span>
-                <div class="app-links">
-                  {app.slug && <a class="link" href={L(`/blog/${app.slug}/`)}>{t(locale, "readPost")}</a>}
-                  {app.href && (
-                    <a class="link" href={app.href} rel="noopener">
-                      {t(locale, "openSite")} ↗
-                    </a>
-                  )}
-                </div>
-              </div>
-            </article>
-          )
-        })
-      }
-
-      {
-        curatedRepos.map((repo, idx) => (
-          <article class="app-card" data-cats="open-source" data-reveal style={`--stagger:${idx % 6}`}>
-            <div class="app-card-head">
-              {repo.image ? (
-                <img class="app-icon" src={repo.image} alt="" width="42" height="42" loading="lazy" />
-              ) : (
-                <span class="app-icon-ph" aria-hidden="true">{repo.name.slice(0, 2).toUpperCase()}</span>
-              )}
-              <div class="app-head-meta">
-                <div class="app-title-row">
-                  <h3>{repo.name}</h3>
-                  <span class="status-text status-text--live">{statusLabel[repo.status][locale]}</span>
-                </div>
-                <p class="app-entity">{repo.repo}</p>
-              </div>
+              {p.status && <span class="mono project-status">{p.status}</span>}
             </div>
-
-            <p class="app-summary">{repo.summary[locale]}</p>
-
-            <div class="app-card-foot">
-              <span class="app-platform">{repo.stack.join(" · ")}</span>
-              <div class="app-links">
-                {repo.blogSlug && <a class="link" href={L(`/blog/${repo.blogSlug}/`)}>{t(locale, "readPost")}</a>}
-                <a class="link" href={`https://github.com/${repo.repo}`} rel="noopener">
-                  GitHub ↗
+            <p class="project-desc">{p.summary}</p>
+            <div class="project-links">
+              {p.slug && (
+                <a class="link" href={L(`/blog/${p.slug}/`)}>
+                  {t(locale, "readPost")}
                 </a>
-              </div>
+              )}
+              {p.href && (
+                <a class="link" href={p.href} rel="noopener" target="_blank">
+                  {fr ? "Ouvrir ↗" : "Open ↗"}
+                </a>
+              )}
             </div>
           </article>
         ))
       }
     </div>
-
-    <div class="gh-panel" data-reveal>
-      <div class="tile-top">
-        <div>
-          <p class="eyebrow">GitHub live · @Dontbyshai</p>
-          <h2 style="font-size:20px;font-weight:600;margin-top:4px">
-            {locale === "fr" ? "Dépôts publics & contributions" : "Public repos & contributions"}
-          </h2>
-        </div>
-        <a class="btn btn--ghost btn--sm" href="https://github.com/Dontbyshai" rel="noopener">GitHub ↗</a>
-      </div>
-
-      <dl class="gh-stats">
-        <div>
-          <dt>{t(locale, "reposPublic")}</dt>
-          <dd data-gh-repos>{profile.publicRepos}</dd>
-        </div>
-        <div>
-          <dt>{t(locale, "contributions12m")}</dt>
-          <dd>{contrib.total.toLocaleString(tag)}</dd>
-        </div>
-        <div>
-          <dt>{t(locale, "followers")}</dt>
-          <dd data-gh-followers>{profile.followers}</dd>
-        </div>
-        <div>
-          <dt>Handle</dt>
-          <dd>@Dontbyshai</dd>
-        </div>
-      </dl>
-
-      <Contributions locale={locale} />
-
-      <ul class="repo-list" data-gh-repo-list>
-        {
-          publicRepos.map((r) => (
-            <li>
-              <a href={r.htmlUrl} rel="noopener">
-                <time datetime={r.updatedAt.slice(0, 10)}>{r.updatedAt.slice(0, 10)}</time>
-                <div>
-                  <h3>{r.name}</h3>
-                  {r.description && <p>{r.description}</p>}
-                </div>
-                <span class="meta">{r.language ?? "—"}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="gh-source" data-gh-source></p>
-    </div>
   </div>
 </Base>
-
-<script>
-  import { hydrateGithub } from "@/scripts/github-live"
-  hydrateGithub(document.documentElement.lang === "en" ? "en" : "fr")
-
-  const tabs = document.querySelectorAll<HTMLButtonElement>("[data-filter]")
-  const cards = document.querySelectorAll<HTMLElement>("[data-project-grid] [data-cats]")
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const f = tab.dataset.filter ?? "all"
-      tabs.forEach((t) => {
-        const active = t === tab
-        t.classList.toggle("is-active", active)
-        t.setAttribute("aria-selected", String(active))
-      })
-      cards.forEach((card) => {
-        const cats = (card.dataset.cats ?? "").split(" ")
-        card.hidden = f !== "all" && !cats.includes(f)
-      })
-    })
-  })
-</script>

@@ -248,20 +248,20 @@ function applyProfile(profile: GithubProfile, locale: string) {
   document.querySelectorAll<HTMLElement>("[data-gh-toplang]").forEach((el) => {
     el.textContent = profile.languages[0]?.name ?? "—"
   })
-  const bar = document.querySelector<HTMLElement>("[data-gh-langs]")
-  const legend = document.querySelector<HTMLElement>("[data-gh-lang-legend]")
-  if (bar && profile.languages.length) {
-    const colors = ["#1d4ed8", "#1e40af", "#111318", "#3f4654", "#6b7280", "#94a3b8"]
-    bar.innerHTML = profile.languages
-      .slice(0, 6)
-      .map((l, i) => `<span style="flex:${l.share};background:${colors[i % colors.length]}"></span>`)
+  const langRows = document.querySelector<HTMLElement>("[data-gh-lang-rows]")
+  if (langRows && profile.languages.length) {
+    const colors = ["#1d4ed8", "#0ea5e9", "#10b981", "#f59e0b", "#64748b"]
+    const top = profile.languages.slice(0, 4)
+    const sum = top.reduce((s, l) => s + l.share, 0)
+    const rest = Math.max(0, Math.round((100 - sum) * 10) / 10)
+    const items = rest >= 1 ? [...top, { name: locale === "fr" ? "Autres" : "Other", share: rest }] : top
+    const tag = locale === "fr" ? "fr-FR" : "en-GB"
+    langRows.innerHTML = items
+      .map(
+        (l, i) =>
+          `<li><div class="lang-row-top"><span class="lang-name"><i class="sw" style="background:${colors[i % colors.length]}"></i>${l.name}</span><span class="mono pct">${l.share.toLocaleString(tag)} %</span></div><div class="lang-track" aria-hidden="true"><span style="width:${Math.max(4, Math.min(100, l.share))}%;background:${colors[i % colors.length]}"></span></div></li>`,
+      )
       .join("")
-    if (legend) {
-      legend.innerHTML = profile.languages
-        .slice(0, 5)
-        .map((l) => `<span>${l.name} ${l.share.toLocaleString(locale === "fr" ? "fr-FR" : "en-GB")} %</span>`)
-        .join("")
-    }
   }
 }
 

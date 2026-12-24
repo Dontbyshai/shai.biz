@@ -12,97 +12,42 @@ const { locale } = Astro.props
 const L = (p: string) => localizedPath(locale, p)
 const groups = postsByYear()
 const count = postsNewestFirst().length
+const dayMonth = (iso: string) =>
+  new Intl.DateTimeFormat(locale === "fr" ? "fr-FR" : "en-GB", { day: "2-digit", month: "short" })
+    .format(new Date(`${iso}T12:00:00Z`))
+    .replace(".", "")
 ---
 
 <Base locale={locale} path="/blog/" title={t(locale, "blogTitle")} description={t(locale, "blogLede")}>
   <div class="page">
     <header class="page-head">
       <p class="eyebrow">shai.biz / blog</p>
-      <h1>{t(locale, "blogTitle")}</h1>
+      <h1>{t(locale, "blogTitle")}<span class="page-count mono">{count}</span></h1>
       <p class="lede">{t(locale, "blogLede")}</p>
     </header>
 
-    <div class="filter-bar">
-      <div class="filter-tabs" role="tablist" aria-label={t(locale, "blog")}>
-        <button type="button" class="filter-tab is-active" data-year-filter="all" role="tab" aria-selected="true">
-          <span>{t(locale, "allYears")}</span>
-          <span class="filter-count">{count}</span>
-        </button>
-        {
-          groups.map((g) => (
-            <button type="button" class="filter-tab" data-year-filter={g.year} role="tab" aria-selected="false">
-              <span>{g.year}</span>
-              <span class="filter-count">{g.posts.length}</span>
-            </button>
-          ))
-        }
-      </div>
-
-      <input
-        type="search"
-        class="search-input"
-        data-blog-search
-        placeholder={t(locale, "searchPlaceholder")}
-        aria-label={t(locale, "searchPlaceholder")}
-      />
+    <div class="blog-flow">
+      {
+        groups.map((group) => (
+          <section class="blog-year-flat">
+            <h2 class="blog-year-title mono">{group.year}</h2>
+            <ul class="post-list">
+              {group.posts.map((post) => (
+                <li>
+                  <a href={L(`/blog/${post.slug}/`)}>
+                    <time datetime={post.date ?? ""}>{post.date ? dayMonth(post.date) : ""}</time>
+                    <div>
+                      <h3>{post.title[locale]}</h3>
+                      <p>{post.description[locale]}</p>
+                    </div>
+                    <span class="meta">{readingMinutes(post, locale)} min</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
     </div>
-
-    {
-      groups.map((group) => (
-        <section class="blog-year-group" data-year-group={group.year}>
-          <h2 class="blog-year-heading">{group.year} · {group.posts.length} {t(locale, "articles")}</h2>
-          <ul class="post-list">
-            {group.posts.map((post) => (
-              <li data-post-item data-search={`${post.title[locale]} ${post.description[locale]} ${post.date ?? ""}`.toLowerCase()}>
-                <a href={L(`/blog/${post.slug}/`)}>
-                  <time datetime={post.date ?? ""}>{post.date}</time>
-                  <div>
-                    <h3>{post.title[locale]}</h3>
-                    <p>{post.description[locale]}</p>
-                  </div>
-                  <span class="meta">{readingMinutes(post, locale)} min</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
-    }
   </div>
 </Base>
-
-<script>
-  const yearTabs = document.querySelectorAll<HTMLButtonElement>("[data-year-filter]")
-  const searchInput = document.querySelector<HTMLInputElement>("[data-blog-search]")
-  const groups = document.querySelectorAll<HTMLElement>("[data-year-group]")
-  let activeYear = "all"
-
-  const applyFilter = () => {
-    const q = (searchInput?.value ?? "").trim().toLowerCase()
-    groups.forEach((group) => {
-      const yearMatch = activeYear === "all" || group.dataset.yearGroup === activeYear
-      let visibleInGroup = 0
-      group.querySelectorAll<HTMLElement>("[data-post-item]").forEach((li) => {
-        const textMatch = !q || (li.dataset.search ?? "").includes(q)
-        const show = yearMatch && textMatch
-        li.hidden = !show
-        if (show) visibleInGroup++
-      })
-      group.hidden = visibleInGroup === 0
-    })
-  }
-
-  yearTabs.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeYear = btn.dataset.yearFilter ?? "all"
-      yearTabs.forEach((b) => {
-        const on = b === btn
-        b.classList.toggle("is-active", on)
-        b.setAttribute("aria-selected", String(on))
-      })
-      applyFilter()
-    })
-  })
-
-  searchInput?.addEventListener("input", applyFilter)
-</script>
