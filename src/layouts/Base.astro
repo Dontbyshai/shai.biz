@@ -29,7 +29,7 @@ const alternates = (["fr", "en"] as const).map((l) => ({
   locale: l,
   href: new URL(localizedPath(l, path), Astro.site).href,
 }))
-const ogImage = new URL(image ?? "/brand/shai-s.png", Astro.site).href
+const ogImage = new URL(image ?? "/apple-touch-icon.png", Astro.site).href
 ---
 
 <!doctype html>
@@ -51,7 +51,7 @@ const ogImage = new URL(image ?? "/brand/shai-s.png", Astro.site).href
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@Dontbyshai" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#fafaf8" />
   </head>
   <body>
     <a class="skip" href="#main">{t(locale, "skip")}</a>

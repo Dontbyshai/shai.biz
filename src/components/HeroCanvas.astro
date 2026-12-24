@@ -10,7 +10,7 @@
   const canvas = document.querySelector<HTMLCanvasElement>("[data-hero-canvas]")
   const hero = document.querySelector<HTMLElement>("[data-hero]")
   if (canvas && hero) {
-    const mounted = mountHero(canvas, "/brand/shai-s.png", "/brand/shai-s-body.png")
+    const mounted = mountHero(canvas)
     if (!mounted) hero.classList.add("is-static")
   }
 </script>

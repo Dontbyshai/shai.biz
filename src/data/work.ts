@@ -22,13 +22,13 @@ export const statusLabel: Record<Repo["status"], Localized> = {
 }
 
 export const languageColor: Record<string, string> = {
-  TypeScript: "#8330ff",
-  JavaScript: "#6a1fe0",
-  Python: "#100c53",
-  Java: "#e34fdb",
-  CSS: "#4b4783",
-  HTML: "#6c68a0",
-  Astro: "#8330ff",
+  TypeScript: "#1d4ed8",
+  JavaScript: "#1e40af",
+  Python: "#111318",
+  Java: "#3f4654",
+  CSS: "#6b7280",
+  HTML: "#94a3b8",
+  Astro: "#1d4ed8",
 }
 
 export const repos: Repo[] = [

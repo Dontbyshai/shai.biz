@@ -7,25 +7,28 @@ float bayer2(vec2 a){ a=floor(a); return fract(dot(a, vec2(0.5, a.y*0.75))); }
 float bayer4(vec2 a){ return bayer2(0.5*a)*0.25 + bayer2(a); }
 float bayer8(vec2 a){ return bayer4(0.5*a)*0.25 + bayer2(a); }
 vec3 nearest(vec3 c){
-  vec3 P[6];
-  P[0]=vec3(1.0); P[1]=vec3(0.965,0.953,1.0); P[2]=vec3(0.827,0.769,1.0);
-  P[3]=vec3(0.514,0.188,1.0); P[4]=vec3(0.063,0.047,0.325); P[5]=vec3(0.890,0.310,0.860);
+  vec3 P[5];
+  P[0]=vec3(0.980,0.980,0.973);
+  P[1]=vec3(0.945,0.941,0.922);
+  P[2]=vec3(0.745,0.776,0.835);
+  P[3]=vec3(0.114,0.306,0.847);
+  P[4]=vec3(0.067,0.075,0.094);
   vec3 best=P[0]; float bd=1e9;
-  for(int i=0;i<6;i++){ vec3 d=c-P[i]; float dd=dot(d,d); if(dd<bd){bd=dd; best=P[i];} }
+  for(int i=0;i<5;i++){ vec3 d=c-P[i]; float dd=dot(d,d); if(dd<bd){bd=dd; best=P[i];} }
   return best;
 }
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes;
   vec2 p = uv * 2.0 - 1.0;
   p.x *= uRes.x / uRes.y;
-  vec2 c = vec2(0.72, -0.18);
+  vec2 c = vec2(0.78, -0.22);
   float d = length(p - c);
-  float dome = smoothstep(0.92, 0.18, d);
-  float rings = 0.5 + 0.5 * sin(d * 28.0 - uTime * 0.35);
-  vec3 col = mix(vec3(1.0), vec3(0.51, 0.19, 1.0), dome * (0.35 + 0.45 * rings));
-  col = mix(col, vec3(0.89, 0.31, 0.86), dome * 0.18);
+  float dome = smoothstep(0.95, 0.16, d);
+  float rings = 0.5 + 0.5 * sin(d * 26.0 - uTime * 0.28);
+  vec3 col = mix(vec3(0.980,0.980,0.973), vec3(0.114,0.306,0.847), dome * (0.22 + 0.38 * rings));
+  col = mix(col, vec3(0.067,0.075,0.094), dome * 0.12);
   float b = bayer8(gl_FragCoord.xy) - 0.5;
-  gl_FragColor = vec4(nearest(col + b * 0.18), 1.0);
+  gl_FragColor = vec4(nearest(col + b * 0.16), 1.0);
 }
 `
 

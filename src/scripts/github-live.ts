@@ -58,7 +58,11 @@ async function fetchJson<T>(url: string): Promise<T> {
 async function githubJson<T>(path: string): Promise<T> {
   const local = location.hostname === "localhost" || location.hostname === "127.0.0.1"
   if (local) return fetchJson<T>(`/gh/api/${path}`)
-  return fetchJson<T>(`https://api.github.com/${path}`)
+  try {
+    return await fetchJson<T>(`https://api.github.com/${path}`)
+  } catch {
+    throw new Error("github")
+  }
 }
 
 async function loadProfile(): Promise<GithubProfile> {
@@ -247,7 +251,7 @@ function applyProfile(profile: GithubProfile, locale: string) {
   const bar = document.querySelector<HTMLElement>("[data-gh-langs]")
   const legend = document.querySelector<HTMLElement>("[data-gh-lang-legend]")
   if (bar && profile.languages.length) {
-    const colors = ["#8330ff", "#6a1fe0", "#100c53", "#e34fdb", "#4b4783", "#6c68a0"]
+    const colors = ["#1d4ed8", "#1e40af", "#111318", "#3f4654", "#6b7280", "#94a3b8"]
     bar.innerHTML = profile.languages
       .slice(0, 6)
       .map((l, i) => `<span style="flex:${l.share};background:${colors[i % colors.length]}"></span>`)
@@ -275,9 +279,7 @@ export async function hydrateGithub(locale: string) {
     applyProfile(next.profile, locale)
   } catch {
     document.querySelectorAll<HTMLElement>("[data-gh-source]").forEach((el) => {
-      if (!el.textContent) {
-        el.textContent = locale === "fr" ? "GitHub indisponible pour le moment, copie locale affichée." : "GitHub unavailable, showing the local copy."
-      }
+      el.textContent = locale === "fr" ? "GitHub indisponible pour le moment, copie locale affichée." : "GitHub unavailable, showing the local copy."
     })
   }
   try {
