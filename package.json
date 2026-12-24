@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "bun scripts/check-content.ts && astro check && astro build",
+    "build": "bun scripts/update-github.ts && bun scripts/check-content.ts && astro check && astro build",
     "preview": "astro preview",
     "deploy:cloudflare": "bun run build && wrangler deploy",
     "astro": "astro",

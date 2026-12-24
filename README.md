@@ -9,3 +9,5 @@ Site perso de Shaï : accueil, blog, projets open source et à propos.
 
 Le contenu est dans `src/data/` (articles, projets, à propos). Les images sont dans `public/images/`.
 Aucun secret dans le dépôt : les fichiers `.env` sont ignorés.
+
+Les chiffres GitHub (`@Dontbyshai`) sont lus au build pour le HTML initial, puis rafraîchis dans le navigateur à l’ouverture de la page. Si l’API est limitée, le site garde la dernière copie locale.

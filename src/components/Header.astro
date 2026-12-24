@@ -1,0 +1,47 @@
+---
+import type { Locale } from "@/data/types"
+import { t } from "@/i18n/ui"
+import { localizedPath } from "@/lib/paths"
+
+interface Props {
+  locale: Locale
+  path: string
+  frOnly?: boolean
+}
+const { locale, path, frOnly = false } = Astro.props
+const items = [
+  { href: localizedPath(locale, "/blog/"), label: t(locale, "blog") },
+  { href: localizedPath(locale, "/work/"), label: t(locale, "work") },
+  { href: localizedPath(locale, "/plan/"), label: t(locale, "plan") },
+  { href: localizedPath(locale, "/about/"), label: t(locale, "about") },
+  ...(locale === "fr" ? [{ href: "/mail/", label: t(locale, "mail") }] : []),
+]
+const here = localizedPath(locale, path)
+---
+
+<a class="brand" href={localizedPath(locale, "/")} data-chrome>
+  <img src="/brand/shai-s.png" alt="" width="28" height="20" />
+  <span>shai.biz</span>
+</a>
+<div class="topbar" data-chrome>
+  <nav class="desk-nav" aria-label={t(locale, "nav")}>
+    {
+      items.map((item) => (
+        <a href={item.href} aria-current={here === item.href || (item.href !== localizedPath(locale, "/") && here.startsWith(item.href)) ? "page" : undefined}>
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+  <details class="mob-nav">
+    <summary>{t(locale, "nav")}</summary>
+    <div>
+      {items.map((item) => <a href={item.href}>{item.label}</a>)}
+    </div>
+  </details>
+  <div class="lang-switch">
+    <a class:list={{ "is-active": locale === "fr" }} href={frOnly ? "/" : localizedPath("fr", path)} hreflang="fr" lang="fr">FR</a>
+    <span class="lang-sep">·</span>
+    <a class:list={{ "is-active": locale === "en" }} href={frOnly ? "/en/" : localizedPath("en", path)} hreflang="en" lang="en">EN</a>
+  </div>
+</div>

@@ -5,8 +5,8 @@ export const SITE = {
   author: "Shaï Chomette-Dugat",
   email: "hello@shai.biz",
   description: {
-    fr: "Développeur, cybersécurité, crypto, entrepreneur.",
-    en: "Developer, cybersecurity, crypto, entrepreneur.",
+    fr: "Site perso de Shaï : projets, journal et notes.",
+    en: "Shaï's personal site: projects, notes and a build log.",
   } satisfies Record<Locale, string>,
 }
 

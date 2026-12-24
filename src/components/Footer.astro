@@ -1,88 +1,44 @@
 ---
-import Icon from "@/components/Icon.astro"
 import type { Locale } from "@/data/types"
+import { t } from "@/i18n/ui"
+import { localizedPath } from "@/lib/paths"
 
 interface Props {
   locale: Locale
   path: string
 }
-const links = [
-  { href: "https://github.com/Dontbyshai", label: "GitHub", icon: "github" },
-  { href: "https://twitter.com/Dontbyshai", label: "X", icon: "x" },
-  { href: "https://www.linkedin.com/in/shai-chomette-dugat-276a542a0/", label: "LinkedIn", icon: "linkedin" },
-  { href: "https://www.instagram.com/dontbyshai/", label: "Instagram", icon: "instagram" },
-  { href: "mailto:hello@shai.biz", label: "E-mail", icon: "mail" },
-] as const
+const { locale } = Astro.props
 ---
 
-<footer class="foot">
-  <p>
-    <span class="mark">shai.biz</span>
-    <span class="copy">© 2026 Shaï Chomette-Dugat</span>
-  </p>
-  <ul>
-    {
-      links.map((l) => (
-        <li>
-          <a href={l.href} aria-label={l.label} title={l.label} rel={l.href.startsWith("http") ? "me noopener" : undefined}>
-            <Icon name={l.icon} size={16} />
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <p class="footer-name">Shaï</p>
+      <p class="footer-tag">{t(locale, "footerTag")}</p>
+      <address class="footer-addr">Auvergne, France</address>
+      <a class="footer-mail" href="mailto:hello@shai.biz">hello@shai.biz</a>
+    </div>
+    <div class="footer-cols">
+      <div>
+        <p>{t(locale, "nav")}</p>
+        <a href={localizedPath(locale, "/blog/")}>{t(locale, "blog")}</a>
+        <a href={localizedPath(locale, "/work/")}>{t(locale, "work")}</a>
+        <a href={localizedPath(locale, "/plan/")}>{t(locale, "plan")}</a>
+        <a href={localizedPath(locale, "/about/")}>{t(locale, "about")}</a>
+      </div>
+      <div>
+        <p>{t(locale, "elsewhere")}</p>
+        <a href="https://github.com/Dontbyshai" rel="me noopener">GitHub</a>
+        <a href="https://twitter.com/Dontbyshai" rel="me noopener">X</a>
+        <a href="https://www.linkedin.com/in/shai-chomette-dugat-276a542a0/" rel="me noopener">LinkedIn</a>
+        <a href="https://www.instagram.com/dontbyshai/" rel="me noopener">Instagram</a>
+      </div>
+      <div>
+        <p>© 2026 Shaï Chomette-Dugat</p>
+        <a href="https://shaicompany.com" rel="noopener">Shai Company</a>
+        {locale === "fr" && <a href="/mail/">@shai.biz</a>}
+      </div>
+    </div>
+  </div>
+  <canvas class="footer-band" data-dome aria-hidden="true"></canvas>
 </footer>
-
-<style>
-  .foot {
-    margin-top: 3.5rem;
-    padding-top: 1.125rem;
-    border-top: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    color: var(--muted);
-    font-size: .8125rem;
-  }
-  p {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-  }
-  .mark {
-    font-family: var(--font-serif);
-    font-size: .9375rem;
-    font-style: italic;
-    color: var(--ink);
-    padding: 1px .5rem .125rem;
-    background: var(--tile-2);
-    border: 1px solid var(--line);
-    border-radius: .375rem;
-  }
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    gap: .25rem;
-  }
-  a {
-    width: 2rem;
-    height: 2rem;
-    display: grid;
-    place-items: center;
-    border-radius: .5rem;
-    color: var(--muted);
-    transition:
-      color 0.2s,
-      background 0.2s,
-      transform 0.3s var(--ease);
-  }
-  a:hover {
-    color: var(--accent-ink);
-    background: var(--tile-2);
-    transform: translateY(-.125rem);
-  }
-</style>

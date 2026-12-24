@@ -1,9 +1,6 @@
 ---
-import Icon from "@/components/Icon.astro"
 import Base from "@/layouts/Base.astro"
 import type { Locale, Post } from "@/data/types"
-import Phone from "@/components/Phone.astro"
-import { postIcon } from "@/data/icons"
 import { t } from "@/i18n/ui"
 import { formatDay } from "@/lib/dates"
 import { localizedPath } from "@/lib/paths"
@@ -17,84 +14,46 @@ interface Props {
 const { locale, post } = Astro.props
 const L = (p: string) => localizedPath(locale, p)
 const { older, newer } = neighbors(post.slug)
-const img = post.image
-const kind = !img ? null : img.wide ? "wide" : img.height > img.width * 1.3 ? "phone" : "icon"
 const html = renderParagraphs(post.paragraphs[locale], locale)
-const fallback = postIcon[post.slug]
-const icon = kind === "icon" && img ? { src: img.src, alt: img.alt[locale], pixel: false, dark: false } : fallback ? { src: fallback.src, alt: "", pixel: !!fallback.pixel, dark: !!fallback.dark } : null
 ---
 
-<Base
-  locale={locale}
-  path={`/blog/${post.slug}/`}
-  title={post.title[locale]}
-  description={post.description[locale]}
-  image={img?.src}
->
-  <article class="article">
-    <a class="back mono rise" style="--i:0" href={L("/blog/")}><Icon name="arrow-left" size={14} /> {t(locale, "back")}</a>
-
-    <header class="head rise" style="--i:1">
-      <div class="meta mono">
-        {post.date ? <time datetime={post.date}>{formatDay(post.date, locale)}</time> : <span class="soon">{t(locale, "upcoming")}</span>}
-        <span class="sep">/</span>
-        <span>{readingMinutes(post, locale)} {t(locale, "readTime")}</span>
-      </div>
-      <div class:list={["title-row", { "has-icon": icon }]}>
-        {icon && <img class:list={["app-icon", { pixel: icon.pixel, dark: icon.dark }]} src={icon.src} alt={icon.alt} width="88" height="88" />}
-        <h1 class="display">{post.title[locale]}</h1>
-      </div>
+<Base locale={locale} path={`/blog/${post.slug}/`} title={post.title[locale]} description={post.description[locale]} image={post.image?.src}>
+  <article class="page article">
+    <p><a class="link" href={L("/blog/")}>{t(locale, "back")}</a></p>
+    <header class="page-head" style="margin-top:24px">
+      <p class="meta">
+        {post.date ? <time datetime={post.date}>{formatDay(post.date, locale)}</time> : null}
+        · {readingMinutes(post, locale)} {t(locale, "readTime")}
+      </p>
+      <h1>{post.title[locale]}</h1>
       <p class="lede">{post.description[locale]}</p>
     </header>
-
     {
-      kind === "wide" && img && (
-        <figure class="hero rise" style="--i:2">
-          <div class="frame">
-            <img src={img.src} alt={img.alt[locale]} width={img.width} height={img.height} />
-          </div>
-          <figcaption class="mono">{img.caption[locale]}</figcaption>
+      post.image && (
+        <figure>
+          <img src={post.image.src} alt={post.image.alt[locale]} width={post.image.width} height={post.image.height} />
         </figure>
       )
     }
-
-    <div class="layout rise" style="--i:3">
-      <div class="prose" set:html={html} />
-      <aside class="aside">
-        {
-          kind === "phone" && img && (
-            <figure class="phone-fig">
-              <Phone class="phone" src={img.src} alt={img.alt[locale]} width={img.width} height={img.height} />
-              <figcaption class="mono">{img.caption[locale]}</figcaption>
-            </figure>
-          )
-        }
-        {
-          post.links && post.links.length > 0 && (
-            <div class="links">
-              <p class="eyebrow">{t(locale, "links")}</p>
-              <ul>
-                {post.links.map((link) => (
-                  <li>
-                    <a href={link.href} rel="noopener">
-                      <span>{link.label[locale]}</span>
-                      <Icon name="arrow" size={14} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )
-        }
-      </aside>
-    </div>
-
-    <nav class="pager" aria-label="Articles">
+    <div class="prose" set:html={html} />
+    {
+      post.links && post.links.length > 0 && (
+        <div class="article-links">
+          <p class="eyebrow">{t(locale, "links")}</p>
+          {post.links.map((link) => (
+            <a class="link" href={link.href} rel="noopener">
+              {link.label[locale]}
+            </a>
+          ))}
+        </div>
+      )
+    }
+    <nav class="pager">
       {
         older ? (
-          <a class="tile pg prev" href={L(`/blog/${older.slug}/`)}>
-            <span class="mono">← {t(locale, "older")}</span>
-            <span class="pg-title">{older.title[locale]}</span>
+          <a href={L(`/blog/${older.slug}/`)}>
+            <span>{t(locale, "older")}</span>
+            <strong>{older.title[locale]}</strong>
           </a>
         ) : (
           <span />
@@ -102,9 +61,9 @@ const icon = kind === "icon" && img ? { src: img.src, alt: img.alt[locale], pixe
       }
       {
         newer ? (
-          <a class="tile pg next" href={L(`/blog/${newer.slug}/`)}>
-            <span class="mono">{t(locale, "newer")} →</span>
-            <span class="pg-title">{newer.title[locale]}</span>
+          <a class="next" href={L(`/blog/${newer.slug}/`)}>
+            <span>{t(locale, "newer")}</span>
+            <strong>{newer.title[locale]}</strong>
           </a>
         ) : (
           <span />
@@ -113,221 +72,3 @@ const icon = kind === "icon" && img ? { src: img.src, alt: img.alt[locale], pixe
     </nav>
   </article>
 </Base>
-
-<style>
-  .article {
-    max-width: 73.75rem;
-  }
-  .back {
-    display: inline-flex;
-    align-items: center;
-    gap: .375rem;
-    color: var(--muted);
-    padding: .375rem .625rem .375rem .5rem;
-    margin-left: -.5rem;
-    border-radius: .5rem;
-    transition:
-      color 0.2s,
-      background 0.2s;
-  }
-  .back:hover {
-    color: var(--accent-ink);
-    background: var(--tile);
-  }
-  .head {
-    margin: 1.625rem 0 1.875rem;
-  }
-  .meta {
-    display: flex;
-    gap: .625rem;
-    color: var(--muted);
-  }
-  .meta time,
-  .meta .soon {
-    color: var(--accent-ink);
-  }
-  .sep {
-    opacity: 0.5;
-  }
-  .title-row {
-    margin-top: .875rem;
-  }
-  .title-row.has-icon {
-    display: flex;
-    align-items: center;
-    gap: 1.375rem;
-  }
-  .app-icon {
-    width: 5.5rem;
-    height: 5.5rem;
-    border-radius: 1.375rem;
-    border: 1px solid var(--line);
-    background: #fff;
-    flex: none;
-    box-shadow: var(--shadow);
-    object-fit: cover;
-  }
-  .app-icon.pixel {
-    image-rendering: pixelated;
-    object-fit: contain;
-    padding: .75rem;
-  }
-  .app-icon.dark {
-    background: #0b0b0d;
-  }
-  h1 {
-    font-size: clamp(2.375rem, 5.4vw, 4.75rem);
-    max-width: 18ch;
-    text-wrap: balance;
-  }
-  .lede {
-    margin-top: 1.125rem;
-    max-width: 60ch;
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: 1.375rem;
-    line-height: 1.45;
-    color: var(--muted);
-    text-wrap: pretty;
-  }
-  .hero {
-    margin: 0 0 3rem;
-  }
-  .frame {
-    border-radius: var(--radius);
-    overflow: hidden;
-    border: 1px solid var(--line);
-    background: var(--tile);
-    box-shadow: var(--shadow);
-  }
-  .frame img {
-    width: 100%;
-    height: auto;
-  }
-  figcaption {
-    margin-top: .625rem;
-    color: var(--muted);
-    font-size: .71875rem;
-  }
-  .layout {
-    display: grid;
-    grid-template-columns: minmax(0, 43.75rem) minmax(13.75rem, 17.5rem);
-    gap: clamp(2.5rem, 6vw, 7.5rem);
-    justify-content: space-between;
-    align-items: start;
-  }
-  .prose {
-    text-wrap: pretty;
-  }
-  .aside {
-    position: sticky;
-    top: 1.875rem;
-    display: grid;
-    gap: 1.625rem;
-  }
-  .links ul {
-    list-style: none;
-    margin: .625rem 0 0;
-    padding: 0;
-    display: grid;
-    gap: .375rem;
-  }
-  .links a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .625rem;
-    padding: .5625rem .75rem;
-    border: 1px solid var(--line);
-    border-radius: .5625rem;
-    background: var(--tile);
-    font-size: .84375rem;
-    transition:
-      border-color 0.2s,
-      color 0.2s,
-      transform 0.3s var(--ease);
-  }
-  .links a span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .links a:hover {
-    border-color: var(--accent);
-    color: var(--accent-ink);
-    transform: translateX(.125rem);
-  }
-  .phone-fig {
-    margin: 0 0 1.75rem;
-    max-width: 17.5rem;
-  }
-  .phone-fig figcaption {
-    margin-top: .875rem;
-    font-size: .71875rem;
-    color: var(--muted);
-  }
-  .phone-fig :global(.phone) {
-    transform: rotate(1.5deg);
-    transition: transform 0.6s var(--ease);
-  }
-  .phone-fig:hover :global(.phone) {
-    transform: rotate(0deg);
-  }
-  .pager {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: .75rem;
-    margin-top: 4rem;
-  }
-  .pg {
-    padding: 1rem 1.125rem;
-    display: grid;
-    gap: .375rem;
-  }
-  .pg .mono {
-    color: var(--muted);
-  }
-  .pg-title {
-    font-family: var(--font-serif);
-    font-size: 1.1875rem;
-    line-height: 1.25;
-  }
-  .pg:hover .pg-title {
-    color: var(--accent-ink);
-  }
-  .next {
-    text-align: right;
-  }
-  @media (max-width: 1000px) {
-    .layout {
-      grid-template-columns: 1fr;
-    }
-    .aside {
-      position: static;
-    }
-    .phone-fig {
-      max-width: 15rem;
-    }
-  }
-  @media (max-width: 560px) {
-    .title-row.has-icon {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-    .app-icon {
-      width: 4rem;
-      height: 4rem;
-      border-radius: 1rem;
-    }
-    .lede {
-      font-size: 1.1875rem;
-    }
-    .prose {
-      font-size: 1.15625rem;
-    }
-    .pager {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

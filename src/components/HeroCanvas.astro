@@ -1,0 +1,16 @@
+---
+---
+<section class="hero" data-hero>
+  <canvas class="hero-canvas" data-hero-canvas></canvas>
+  <div class="hero-fallback" aria-hidden="true"></div>
+  <slot />
+</section>
+<script>
+  import { mountHero } from "@/scripts/hero"
+  const canvas = document.querySelector<HTMLCanvasElement>("[data-hero-canvas]")
+  const hero = document.querySelector<HTMLElement>("[data-hero]")
+  if (canvas && hero) {
+    const mounted = mountHero(canvas, "/brand/shai-s.png", "/brand/shai-s-body.png")
+    if (!mounted) hero.classList.add("is-static")
+  }
+</script>

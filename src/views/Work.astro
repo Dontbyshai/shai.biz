@@ -1,293 +1,70 @@
 ---
-import Icon from "@/components/Icon.astro"
+import Contributions from "@/components/Contributions.astro"
 import Base from "@/layouts/Base.astro"
 import type { Locale } from "@/data/types"
-import { languageColor, otherRepos, repos, statusLabel } from "@/data/work"
+import { getGithubProfile } from "@/lib/github"
 import { t } from "@/i18n/ui"
-import { localizedPath } from "@/lib/paths"
 
 interface Props {
   locale: Locale
 }
 const { locale } = Astro.props
-const L = (p: string) => localizedPath(locale, p)
-const year = (iso: string) => iso.slice(0, 4)
+const profile = await getGithubProfile()
+const publicRepos = profile.repos.filter((r) => !r.fork)
 ---
 
 <Base locale={locale} path="/work/" title={t(locale, "workTitle")} description={t(locale, "workLede")}>
-  <header class="page-head rise" style="--i:0">
-    <p class="eyebrow">shai.biz / work</p>
-    <h1 class="display">{t(locale, "workTitle")}<span class="count">{repos.length}</span></h1>
-    <p class="lede">{t(locale, "workLede")}</p>
-  </header>
+  <div class="page">
+    <header class="page-head">
+      <p class="eyebrow">02 · {t(locale, "work")}</p>
+      <h1>{t(locale, "workTitle")}</h1>
+      <p class="lede">{t(locale, "workLede")}</p>
+    </header>
 
-  <div class="grid">
-    {
-      repos.map((r, idx) => (
-        <article class:list={["tile card is-link rise", `s-${r.status}`, { feat: idx < 2 }]} style={`--i:${idx + 1}`}>
-          <div class="card-top">
-            {r.image ? (
-              <img class="ico" src={r.image} alt="" width="44" height="44" loading="lazy" />
-            ) : (
-              <span class="ico mono mono-ico" style={`--c:${languageColor[r.language] ?? "var(--muted)"}`}>
-                {r.name.replace(/[^A-Za-z]/g, "").slice(0, 2)}
-              </span>
-            )}
-            <span class="chip">
-              <span class:list={["dot", { live: r.status === "active" }]} />
-              {statusLabel[r.status][locale]}
-            </span>
-          </div>
-          <h2 class="name">
-            <a class="stretch" href={`https://github.com/${r.repo}`} rel="noopener">
-              {r.name}
-            </a>
-          </h2>
-          <p class="repo mono">{r.repo}</p>
-          <p class="sum">{r.summary[locale]}</p>
-          <ul class="stack">
-            {r.stack.map((s) => (
-              <li class="chip">{s}</li>
-            ))}
-          </ul>
-          <div class="foot">
-            <span class="mono lang">
-              <span class="sw" style={`background:${languageColor[r.language] ?? "var(--muted)"}`} />
-              {r.language}
-            </span>
-            {r.license && <span class="mono lic">{r.license}</span>}
-            <span class="mono yr">{year(r.created)}</span>
-            {r.blogSlug && (
-              <a class="mono story" href={L(`/blog/${r.blogSlug}/`)}>
-                {t(locale, "readStory")} <Icon name="arrow" size={12} />
-              </a>
-            )}
-          </div>
-          <span class="go">
-            <Icon name="github" size={15} />
-          </span>
-        </article>
-      ))
-    }
-    <section class="tile others rise" style="--i:12">
-      <h2 class="eyebrow">{t(locale, "otherRepos")}</h2>
-      <ul>
+    <dl class="gh-stats">
+      <div>
+        <dt>{t(locale, "reposPublic")}</dt>
+        <dd data-gh-repos>{profile.publicRepos}</dd>
+      </div>
+      <div>
+        <dt>{t(locale, "followers")}</dt>
+        <dd data-gh-followers>{profile.followers}</dd>
+      </div>
+      <div>
+        <dt>Handle</dt>
+        <dd>@Dontbyshai</dd>
+      </div>
+      <div>
+        <dt>Source</dt>
+        <dd><a class="link" href="https://github.com/Dontbyshai" rel="noopener">GitHub</a></dd>
+      </div>
+    </dl>
+    <p class="gh-source" data-gh-source></p>
+
+    <ul class="repo-list" data-gh-repo-list>
       {
-        otherRepos.map((o) => (
+        publicRepos.map((r) => (
           <li>
-            <a href={o.href} rel="noopener">
-              <span class="mono">{o.name}</span>
-              <span class="o-text">{o.text[locale]}</span>
-              <Icon name="arrow" size={14} />
+            <a href={r.htmlUrl} rel="noopener">
+              <time datetime={r.updatedAt.slice(0, 10)}>{r.updatedAt.slice(0, 10)}</time>
+              <div>
+                <h3>{r.name}</h3>
+                <p>{r.description ?? ""}</p>
+              </div>
+              <span class="meta">{r.language ?? "—"}</span>
             </a>
           </li>
         ))
       }
-      </ul>
-      <a class="all-gh mono" href="https://github.com/Dontbyshai?tab=repositories" rel="noopener">
-        <Icon name="github" size={15} /> github.com/Dontbyshai <Icon name="arrow" size={12} />
-      </a>
-    </section>
+    </ul>
+
+    <div style="margin-top:56px">
+      <Contributions locale={locale} />
+    </div>
   </div>
 </Base>
 
-<style>
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    gap: var(--gap);
-  }
-  .card {
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    min-height: 18.75rem;
-  }
-  .card.feat {
-    grid-column: span 1;
-  }
-  .grid > .feat:first-child {
-    grid-column: span 2;
-  }
-  .grid > .feat:first-child .sum {
-    max-width: 52ch;
-    font-size: .96875rem;
-  }
-  .grid > .feat:first-child .name {
-    font-size: 2.125rem;
-  }
-  .card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .ico {
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: .6875rem;
-    border: 1px solid var(--line);
-    background: #fff;
-    object-fit: contain;
-    padding: .1875rem;
-  }
-  .mono-ico {
-    display: grid;
-    place-items: center;
-    background: color-mix(in srgb, var(--c) 14%, var(--tile));
-    color: color-mix(in srgb, var(--c) 70%, var(--ink));
-    font-size: .875rem;
-    font-weight: 600;
-    border-color: color-mix(in srgb, var(--c) 30%, var(--line));
-  }
-  .s-wip .chip .dot {
-    background: var(--accent);
-  }
-  .s-research .chip .dot {
-    background: #5b7fd6;
-  }
-  .s-done .chip .dot {
-    background: var(--muted);
-  }
-  .name {
-    margin-top: 1.375rem;
-    font-family: var(--font-serif);
-    font-weight: 400;
-    font-size: 1.625rem;
-    line-height: 1.1;
-    letter-spacing: -0.015em;
-  }
-  .stretch::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-  }
-  .card:hover .name {
-    color: var(--accent-ink);
-  }
-  .repo {
-    margin-top: .25rem;
-    color: var(--muted);
-    font-size: .71875rem;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .sum {
-    margin-top: .75rem;
-    color: var(--ink-2);
-    font-size: .875rem;
-  }
-  .stack {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: .375rem;
-  }
-  .stack .chip {
-    background: var(--tile-2);
-  }
-  .foot {
-    margin-top: auto;
-    padding-top: 1.125rem;
-    padding-right: 2.75rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .375rem .875rem;
-    color: var(--muted);
-  }
-  .lang {
-    display: inline-flex;
-    align-items: center;
-    gap: .375rem;
-  }
-  .sw {
-    width: .5rem;
-    height: .5rem;
-    border-radius: 6.1875rem;
-  }
-  .story {
-    position: relative;
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    gap: .25rem;
-    color: var(--ink-2);
-    border-bottom: 1px solid var(--line-strong);
-    transition:
-      color 0.2s,
-      border-color 0.2s;
-  }
-  .story:hover {
-    color: var(--accent-ink);
-    border-color: var(--accent);
-  }
-  .card:hover .go {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--bg);
-  }
-  .others {
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    background: var(--tile-2);
-    border-style: dashed;
-  }
-  .others ul {
-    list-style: none;
-    padding: 0;
-    margin: 1rem 0 0;
-  }
-  .others li a {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: .125rem .75rem;
-    align-items: center;
-    padding: .75rem 0;
-    border-bottom: 1px dashed var(--line-strong);
-    color: var(--ink-2);
-    transition: color 0.2s;
-  }
-  .others li a .o-text {
-    grid-column: 1;
-  }
-  .all-gh {
-    margin-top: auto;
-    padding-top: 1.125rem;
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    color: var(--ink-2);
-  }
-  .all-gh:hover {
-    color: var(--accent-ink);
-  }
-  .others a:hover {
-    color: var(--accent-ink);
-  }
-  .o-text {
-    color: var(--muted);
-    font-size: .875rem;
-  }
-  @media (max-width: 620px) {
-    .grid > .feat:first-child {
-      grid-column: auto;
-    }
-    .grid > .feat:first-child .name {
-      font-size: 1.75rem;
-    }
-    .card {
-      min-height: 0;
-    }
-    .others a {
-      grid-template-columns: 1fr auto;
-    }
-    .o-text {
-      grid-column: 1;
-    }
-  }
-</style>
+<script>
+  import { hydrateGithub } from "@/scripts/github-live"
+  hydrateGithub(document.documentElement.lang === "en" ? "en" : "fr")
+</script>

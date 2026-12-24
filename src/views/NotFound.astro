@@ -1,5 +1,4 @@
 ---
-import Scene from "@/components/Scene.astro"
 import Base from "@/layouts/Base.astro"
 import type { Locale } from "@/data/types"
 import { t } from "@/i18n/ui"
@@ -13,41 +12,9 @@ const { locale } = Astro.props
 
 <Base locale={locale} path="/404/" title="404">
   <section class="nf">
-    <div class="tile art" aria-hidden="true"><Scene /></div>
-    <p class="mono code">404</p>
-    <h1 class="display">{t(locale, "notFoundTitle")}</h1>
-    <p class="txt">{t(locale, "notFoundText")}</p>
-    <a class="home" href={localizedPath(locale, "/")}>{t(locale, "notFoundHome")}</a>
+    <p class="eyebrow">404</p>
+    <h1>{t(locale, "notFoundTitle")}</h1>
+    <p class="lede" style="margin-top:16px">{t(locale, "notFoundText")}</p>
+    <p style="margin-top:28px"><a class="btn" href={localizedPath(locale, "/")}>{t(locale, "notFoundHome")}</a></p>
   </section>
 </Base>
-
-<style>
-  .art {
-    height: 13.75rem;
-    margin-bottom: 1.875rem;
-  }
-  .code {
-    color: var(--accent-ink);
-  }
-  h1 {
-    font-size: clamp(2.625rem, 7vw, 4.375rem);
-    margin-top: .5rem;
-  }
-  .txt {
-    margin-top: .75rem;
-    color: var(--ink-2);
-  }
-  .home {
-    display: inline-block;
-    margin-top: 1.375rem;
-    padding: .625rem 1rem;
-    border-radius: .625rem;
-    background: var(--ink);
-    color: var(--bg);
-    transition: background 0.2s;
-  }
-  .home:hover {
-    background: var(--accent);
-    color: #fff;
-  }
-</style>

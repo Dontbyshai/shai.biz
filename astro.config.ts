@@ -10,6 +10,39 @@ function addMailApiProxy(server: any) {
   server.middlewares.stack.unshift({
     route: "",
     handle: (req: any, res: any, next: () => void) => {
+      if (req.url?.startsWith("/gh/api/")) {
+        const path = req.url.slice("/gh/api/".length)
+        fetch(`https://api.github.com/${path}`, {
+          headers: { "User-Agent": "shai.biz", Accept: "application/vnd.github+json" },
+        })
+          .then(async (r) => {
+            res.statusCode = r.status
+            res.setHeader("Content-Type", "application/json; charset=utf-8")
+            res.setHeader("Cache-Control", "public, max-age=120")
+            res.end(await r.text())
+          })
+          .catch(() => {
+            res.statusCode = 502
+            res.end(JSON.stringify({ error: "github unavailable" }))
+          })
+        return
+      }
+      if (req.url?.startsWith("/gh/contributions")) {
+        fetch(`https://github.com/users/Dontbyshai/contributions`, {
+          headers: { "User-Agent": "shai.biz", Accept: "text/html" },
+        })
+          .then(async (r) => {
+            res.statusCode = r.status
+            res.setHeader("Content-Type", "text/html; charset=utf-8")
+            res.setHeader("Cache-Control", "public, max-age=300")
+            res.end(await r.text())
+          })
+          .catch(() => {
+            res.statusCode = 502
+            res.end("contributions unavailable")
+          })
+        return
+      }
       if (!req.url?.startsWith("/api/")) return next()
       const up = httpRequest(
         { host: target.hostname, port: target.port, path: req.url, method: req.method, headers: req.headers },
