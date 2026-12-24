@@ -24,14 +24,14 @@ export function mountPixelBackdrop(canvas: HTMLCanvasElement) {
     const dark = document.documentElement.dataset.theme === "dark"
     if (dark) {
       return {
-        bg: [9, 11, 16] as const,       // #090b10
-        dot: [26, 33, 48] as const,     // #1a2130
+        bg: [0, 0, 0] as const,         // #000000 Bitixe pure black
+        dot: [28, 28, 32] as const,     // #1c1c20 neutral dark gray
         accent: [59, 130, 246] as const, // #3b82f6
       }
     }
     return {
-      bg: [248, 250, 252] as const,     // #f8fafc (pure cool ice-white, zero beige)
-      dot: [216, 224, 236] as const,    // #d8e0ec
+      bg: [247, 247, 248] as const,     // #f7f7f8 neutral light
+      dot: [222, 222, 228] as const,    // #dedee4 neutral gray
       accent: [29, 78, 216] as const,   // #1d4ed8
     }
   }

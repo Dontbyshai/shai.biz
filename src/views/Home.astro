@@ -102,23 +102,20 @@ const statusLabels =
       </div>
     </section>
 
-    <!-- 4. PROFILE / PERSONAL REFERENCES -->
-    <a class="tile prof bio-tile" href={L("/about/")} data-reveal style="--stagger:3">
-      <div class="tile-top">
-        <Logo size={24} showWordmark={false} />
-        <span class="mono eyebrow">{locale === "fr" ? "18 ans · Terminale NSI" : "18 · CS Senior"}</span>
+    <!-- 4. PROFILE / PYTHON BIO CARD -->
+    <a class="tile prof py-card" href={L("/about/")} data-reveal style="--stagger:3">
+      <div class="py-top">
+        <Logo size={22} showWordmark={false} />
+        <span class="mono eyebrow">shai.py</span>
       </div>
-      <div class="bio-body">
-        <p class="prof-name">Shaï Chomette-Dugat</p>
-        <p class="prof-role">
-          {locale === "fr"
-            ? "Développeur full-stack, mobile & IA · Fondateur d’apps & sociétés tech"
-            : "Full-stack, mobile & AI developer · Founder of tech apps & companies"}
-        </p>
-        <p class="bio-stack mono">TypeScript · Swift · React · Python</p>
-      </div>
+      <pre class="py-code"><code><span class="kw">shai</span> = &#123;
+  <span class="str">"age"</span>: 18,
+  <span class="str">"lycee"</span>: <span class="str">"NSI"</span>,
+  <span class="str">"dev"</span>: <span class="str">"Full-stack"</span>,
+  <span class="str">"ref"</span>: <span class="str">"Arbitre FFF"</span>,
+&#125;</code></pre>
       <p class="bio-ref mono">
-        {locale === "fr" ? "Arbitre officiel FFF · District 63 & Ligue AuRA" : "Official FFF Referee · Auvergne"}
+        {locale === "fr" ? "Auvergne, France · @dontbyshai" : "Auvergne, France · @dontbyshai"}
       </p>
     </a>
 

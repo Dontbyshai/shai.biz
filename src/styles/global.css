@@ -2576,3 +2576,113 @@ a.tile:hover .go {
   border-top: none !important;
   padding-top: 0 !important;
 }
+
+
+/* ==========================================================================
+   V8 — BITIXE PURE BLACK DARK MODE (#000000 + NEUTRAL GRAYS) & NEUTRAL LIGHT
+   ========================================================================== */
+:root,
+:root[data-theme="light"] {
+  --bg: #f7f7f8;
+  --tile: #ffffff;
+  --tile-2: #f1f1f3;
+  --wash: #f1f1f3;
+  --line: rgba(15, 15, 20, 0.085);
+  --line-strong: rgba(15, 15, 20, 0.16);
+  --ink: #0f0f12;
+  --ink-2: #3f3f46;
+  --muted: #71717a;
+}
+
+:root[data-theme="dark"] {
+  --bg: #000000 !important;
+  --tile: #0e0e0f !important;
+  --tile-2: #171719 !important;
+  --wash: #171719 !important;
+  --line: rgba(255, 255, 255, 0.085) !important;
+  --line-strong: rgba(255, 255, 255, 0.16) !important;
+  --ink: #f5f5f5 !important;
+  --ink-2: #d4d4d8 !important;
+  --muted: #8e8e93 !important;
+  --accent: #3b82f6 !important;
+  --accent-ink: #60a5fa !important;
+  --c-l0: #141416 !important;
+  --c-l1: #172554 !important;
+  --c-l2: #1d4ed8 !important;
+  --c-l3: #3b82f6 !important;
+  --c-l4: #93c5fd !important;
+  --tile-shadow: 0 1px 2px rgba(0, 0, 0, 0.55) !important;
+  --tile-shadow-hover: 0 6px 24px rgba(0, 0, 0, 0.75) !important;
+}
+
+:root[data-theme="dark"] .hero-card {
+  background: rgba(12, 12, 14, 0.86) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+:root[data-theme="dark"] .tile {
+  background: #0e0e0f !important;
+  border-color: rgba(255, 255, 255, 0.085) !important;
+}
+:root[data-theme="dark"] .tile:hover {
+  background: #141416 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+:root[data-theme="dark"] .m-card,
+:root[data-theme="dark"] .org-panel,
+:root[data-theme="dark"] .about-facts-flat,
+:root[data-theme="dark"] .project-row {
+  background: #0e0e0f !important;
+  border-color: rgba(255, 255, 255, 0.085) !important;
+}
+:root[data-theme="dark"] .m-input,
+:root[data-theme="dark"] .m-textarea,
+:root[data-theme="dark"] select.m-input {
+  background: #141416 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f5f5f5 !important;
+}
+:root[data-theme="dark"] .m-suffix > span {
+  background: #1c1c1f !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #a1a1aa !important;
+}
+:root[data-theme="dark"] .m-btn {
+  background: #f5f5f5 !important;
+  color: #000000 !important;
+}
+:root[data-theme="dark"] .m-btn.ghost {
+  background: #171719 !important;
+  color: #f5f5f5 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Compact Python code block inside Profile tile */
+.py-card {
+  grid-area: prof;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 16px 18px !important;
+}
+.py-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.py-code {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--tile-2);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  overflow-x: auto;
+  white-space: pre;
+}
+.py-code .kw { color: var(--accent-ink); font-weight: 600; }
+.py-code .str { color: var(--ink); }
+.py-code .cm { color: var(--muted); }

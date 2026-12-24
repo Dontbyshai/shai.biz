@@ -1,4 +1,6 @@
 ---
+import Icon from "@/components/Icon.astro"
+import Logo from "@/components/Logo.astro"
 import Base from "@/layouts/Base.astro"
 import { aboutParagraphs } from "@/data/about"
 import type { Locale } from "@/data/types"
@@ -10,39 +12,203 @@ interface Props {
 }
 const { locale } = Astro.props
 const html = renderParagraphs(aboutParagraphs[locale], locale)
+const socials = [
+  { href: "https://github.com/Dontbyshai", label: "GitHub", icon: "github" },
+  { href: "https://x.com/dontbyshai", label: "X", icon: "x" },
+  { href: "https://www.linkedin.com/in/shai-chomette-dugat-276a542a0/", label: "LinkedIn", icon: "linkedin" },
+  { href: "https://www.instagram.com/dontbyshai/", label: "Instagram", icon: "instagram" },
+] as const
 ---
 
 <Base locale={locale} path="/about/" title={t(locale, "aboutTitle")}>
   <div class="page">
-    <header class="page-head">
+    <header class="page-head rise" style="--i:0">
       <p class="eyebrow">shai.biz / {locale === "fr" ? "a-propos" : "about"}</p>
-      <h1>{t(locale, "aboutTitle")}</h1>
-      <p class="lede">
-        {
-          locale === "fr"
-            ? "Shaï Chomette-Dugat (@dontbyshai) — 18 ans, lycéen en Terminale NSI, développeur full-stack & mobile, fondateur d’applications tech et arbitre officiel FFF en Auvergne."
-            : "Shaï Chomette-Dugat (@dontbyshai) — 18, CS high-school senior, full-stack & mobile developer, founder of tech apps and official FFF referee in Auvergne, France."
-        }
-      </p>
+      <h1 class="display">{t(locale, "aboutTitle")}</h1>
     </header>
 
-    <div class="about-flat">
-      <div class="prose" set:html={html} />
+    <div class="about-banner tile rise" style="--i:1" aria-hidden="true">
+      <canvas class="about-hero-canvas" data-hero-canvas></canvas>
+      <div class="about-banner-cap mono">
+        <span>1 465 m · Puy de Dôme</span>
+        <span>Auvergne, France</span>
+      </div>
+    </div>
 
-      <aside class="about-facts-flat">
-        <p class="eyebrow">{t(locale, "facts")}</p>
-        <dl class="facts">
-          <div><dt>{t(locale, "factBase")}</dt><dd>{t(locale, "factBaseV")}</dd></div>
-          <div><dt>{t(locale, "factSchool")}</dt><dd>{t(locale, "factSchoolV")}</dd></div>
-          <div><dt>{t(locale, "factCompany")}</dt><dd>{t(locale, "factCompanyV")}</dd></div>
-          <div><dt>{t(locale, "factReferee")}</dt><dd>{t(locale, "factRefereeV")}</dd></div>
-          <div><dt>{t(locale, "factGoal")}</dt><dd>{t(locale, "factGoalV")}</dd></div>
-          <div><dt>Handle</dt><dd class="mono">@dontbyshai</dd></div>
-        </dl>
-        <p class="about-contact">
-          <a class="link" href="mailto:hello@shai.biz">hello@shai.biz ↗</a>
-        </p>
+    <div class="about-cols">
+      <div class="prose rise" style="--i:2" set:html={html} />
+
+      <aside class="about-side rise" style="--i:3">
+        <div class="tile about-card">
+          <div class="who">
+            <div class="avatar" aria-hidden="true"><Logo size={26} showWordmark={false} /></div>
+            <div>
+              <p class="nm">Shaï Chomette-Dugat</p>
+              <p class="mono hd">@dontbyshai</p>
+            </div>
+          </div>
+          <p class="eyebrow">{t(locale, "facts")}</p>
+          <dl class="about-dl">
+            <dt>{t(locale, "factBase")}</dt>
+            <dd>{t(locale, "factBaseV")}</dd>
+            <dt>{t(locale, "factSchool")}</dt>
+            <dd>{t(locale, "factSchoolV")}</dd>
+            <dt>{t(locale, "factCompany")}</dt>
+            <dd>{t(locale, "factCompanyV")}</dd>
+            <dt>{t(locale, "factReferee")}</dt>
+            <dd>{t(locale, "factRefereeV")}</dd>
+            <dt>{t(locale, "factGoal")}</dt>
+            <dd>{t(locale, "factGoalV")}</dd>
+          </dl>
+          <ul class="soc">
+            {
+              socials.map((s) => (
+                <li>
+                  <a href={s.href} rel="me noopener noreferrer" target="_blank" aria-label={s.label} title={s.label}>
+                    <Icon name={s.icon} size={16} />
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <a class="mail-btn" href="mailto:hello@shai.biz">
+            <Icon name="mail" size={16} />
+            <span>hello@shai.biz</span>
+          </a>
+        </div>
       </aside>
     </div>
   </div>
 </Base>
+
+<script>
+  import { mountHero } from "@/scripts/hero"
+  const c = document.querySelector<HTMLCanvasElement>("[data-hero-canvas]")
+  if (c) mountHero(c)
+</script>
+
+<style>
+  .about-banner {
+    position: relative;
+    height: 12.5rem;
+    overflow: hidden;
+    padding: 0 !important;
+    margin-bottom: 2.5rem;
+  }
+  .about-hero-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+  }
+  .about-banner-cap {
+    position: absolute;
+    inset: 0.9rem 1.25rem auto 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .about-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .about-card {
+    padding: 1.5rem !important;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+  .who {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .avatar {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 12px;
+    background: var(--tile-2);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+  }
+  .nm {
+    font-weight: 650;
+    font-size: 0.98rem;
+  }
+  .hd {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .about-dl {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+  }
+  .about-dl dt {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+  }
+  .about-dl dt:first-child {
+    margin-top: 0;
+  }
+  .about-dl dd {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .soc {
+    list-style: none;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    display: flex;
+    gap: 0.45rem;
+  }
+  .soc a {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--tile-2);
+    display: grid;
+    place-items: center;
+    color: var(--ink-2);
+    transition: color 150ms, border-color 150ms, transform 180ms var(--ease);
+  }
+  .soc a:hover {
+    color: var(--accent-ink);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .mail-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: opacity 150ms;
+  }
+  .mail-btn:hover {
+    opacity: 0.9;
+  }
+  @media (max-width: 860px) {
+    .about-cols {
+      grid-template-columns: 1fr;
+    }
+    .about-banner {
+      height: 9.5rem;
+    }
+  }
+</style>

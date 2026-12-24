@@ -19,8 +19,8 @@ export function mountDome(canvas: HTMLCanvasElement) {
   const colors = () => {
     const dark = document.documentElement.dataset.theme === "dark"
     return dark
-      ? { bg: [9, 11, 16], ridge: [30, 39, 58], accent: [96, 165, 250] }
-      : { bg: [248, 250, 252], ridge: [203, 213, 225], accent: [29, 78, 216] }
+      ? { bg: [0, 0, 0], ridge: [36, 36, 40], accent: [96, 165, 250] }
+      : { bg: [247, 247, 248], ridge: [212, 212, 218], accent: [29, 78, 216] }
   }
 
   const draw = (now: number) => {

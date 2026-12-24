@@ -59,7 +59,7 @@ const ogImage = new URL(image ?? "/apple-touch-icon.png", Astro.site).href
           var theme = saved === "dark" || saved === "light" ? saved : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
           document.documentElement.dataset.theme = theme
           var meta = document.querySelector('meta[name="theme-color"]')
-          if (meta) meta.setAttribute("content", theme === "dark" ? "#090b10" : "#f8fafc")
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#f7f7f8")
         } catch (e) {}
       })()
     </script>

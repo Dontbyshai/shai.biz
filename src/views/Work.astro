@@ -1,4 +1,5 @@
 ---
+import Icon from "@/components/Icon.astro"
 import Base from "@/layouts/Base.astro"
 import { apps } from "@/data/apps"
 import { openSourceProjects, personalProjects } from "@/data/group"
@@ -13,83 +14,97 @@ const { locale } = Astro.props
 const L = (p: string) => localizedPath(locale, p)
 const fr = locale === "fr"
 
-type ProjectRow = {
-  name: string
-  icon: string
-  summary: string
-  meta: string
-  status?: string
-  slug?: string
-  href?: string
+const statusText = (s: "live" | "soon" | "wip" | "gh") => {
+  if (s === "live") return fr ? "En ligne" : "Live"
+  if (s === "soon") return "Coming soon"
+  if (s === "gh") return "Open source"
+  return fr ? "En construction" : "In progress"
 }
 
-const allProjects: ProjectRow[] = [
+const allProjects = [
   ...apps.map((a) => ({
     name: a.name,
     icon: a.icon ?? "/favicon.svg",
-    summary: a.summary[locale],
     meta: a.platform[locale],
-    status: a.statusLabel[locale],
+    summary: a.summary[locale],
+    status: a.status as "live" | "soon" | "wip" | "gh",
     slug: a.slug,
     href: a.href,
+    tags: a.platform[locale].split(",").map((x: string) => x.trim()).filter(Boolean),
   })),
   ...personalProjects.map((p) => ({
     name: p.name,
     icon: p.icon,
-    summary: p.note[locale],
     meta: fr ? "Projet personnel" : "Personal project",
-    status: fr ? "En ligne" : "Live",
+    summary: p.note[locale],
+    status: "live" as const,
     slug: p.slug,
     href: p.href,
+    tags: [fr ? "Perso" : "Personal"],
   })),
   ...openSourceProjects.map((p) => ({
     name: p.name,
     icon: p.icon,
+    meta: "GitHub · @Dontbyshai",
     summary: p.note[locale],
-    meta: "Open source · GitHub",
-    status: "GitHub",
+    status: "gh" as const,
     slug: p.slug,
     href: p.href,
+    tags: ["Open source", "GitHub"],
   })),
 ]
 ---
 
 <Base locale={locale} path="/work/" title={t(locale, "workTitle")} description={t(locale, "workLede")}>
   <div class="page">
-    <header class="page-head">
+    <header class="page-head rise" style="--i:0">
       <p class="eyebrow">shai.biz / {fr ? "projets" : "projects"}</p>
-      <h1>{t(locale, "workTitle")}</h1>
+      <h1 class="display">{t(locale, "workTitle")}<span class="count mono">{allProjects.length}</span></h1>
       <p class="lede">
         {
           fr
-            ? "Toutes les applications, projets personnels et dépôts open source."
-            : "All applications, personal projects and open-source repositories."
+            ? "Applications publiées, projets personnels et dépôts open source."
+            : "Shipped applications, personal projects and open-source repositories."
         }
       </p>
     </header>
 
-    <div class="projects-grid">
+    <div class="work-grid">
       {
-        allProjects.map((p) => (
-          <article class="project-row">
-            <div class="project-row-head">
-              <img class="project-logo" src={p.icon} alt="" width="40" height="40" loading="lazy" />
-              <div class="project-row-title">
-                <h2>{p.name}</h2>
-                <p class="eyebrow">{p.meta}</p>
-              </div>
-              {p.status && <span class="mono project-status">{p.status}</span>}
+        allProjects.map((p, idx) => (
+          <article class:list={["tile w-card rise", { feat: idx === 0 }]} style={`--i:${Math.min(idx + 1, 12)}`}>
+            <div class="w-top">
+              <img class="w-ico" src={p.icon} alt={p.name} width="46" height="46" loading="lazy" />
+              <span class="w-status mono">
+                <span class:list={["w-dot", { live: p.status === "live" }]} />
+                {statusText(p.status)}
+              </span>
             </div>
-            <p class="project-desc">{p.summary}</p>
-            <div class="project-links">
+            <h2 class="w-name">
+              {p.href ? (
+                <a href={p.href} target="_blank" rel="noopener noreferrer">{p.name}</a>
+              ) : p.slug ? (
+                <a href={L(`/blog/${p.slug}/`)}>{p.name}</a>
+              ) : (
+                p.name
+              )}
+            </h2>
+            <p class="w-meta mono">{p.meta}</p>
+            <p class="w-sum">{p.summary}</p>
+            <ul class="w-tags">
+              {p.tags.map((tag) => (
+                <li class="mono">{tag}</li>
+              ))}
+            </ul>
+            <div class="w-foot">
               {p.slug && (
-                <a class="link" href={L(`/blog/${p.slug}/`)}>
-                  {t(locale, "readPost")}
+                <a class="mono w-link" href={L(`/blog/${p.slug}/`)}>
+                  {fr ? "Lire l’article" : "Read story"} <Icon name="arrow" size={12} />
                 </a>
               )}
               {p.href && (
-                <a class="link" href={p.href} rel="noopener" target="_blank">
-                  {fr ? "Ouvrir ↗" : "Open ↗"}
+                <a class="mono w-link" href={p.href} target="_blank" rel="noopener noreferrer">
+                  {fr ? "Ouvrir" : "Open"} ↗
                 </a>
               )}
             </div>
@@ -99,3 +114,124 @@ const allProjects: ProjectRow[] = [
     </div>
   </div>
 </Base>
+
+<style>
+  .count {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-left: 0.65rem;
+    vertical-align: super;
+    font-weight: 500;
+  }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19.5rem), 1fr));
+    gap: 1rem;
+  }
+  .w-card {
+    padding: 1.35rem !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 15.5rem;
+    transition: transform 200ms var(--ease), box-shadow 200ms var(--ease);
+  }
+  .w-card:hover {
+    transform: translateY(-2px);
+  }
+  @media (min-width: 900px) {
+    .w-card.feat {
+      grid-column: span 2;
+    }
+    .w-card.feat .w-name {
+      font-size: 1.85rem;
+    }
+    .w-card.feat .w-sum {
+      font-size: 1rem;
+      max-width: 56ch;
+    }
+  }
+  .w-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .w-ico {
+    width: 46px;
+    height: 46px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    object-fit: cover;
+    background: var(--tile-2);
+  }
+  .w-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .w-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+  }
+  .w-dot.live {
+    background: #22c55e;
+  }
+  .w-name {
+    font-size: 1.25rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 0;
+  }
+  .w-name a:hover {
+    color: var(--accent-ink);
+  }
+  .w-meta {
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin: 0.25rem 0 0.75rem;
+  }
+  .w-sum {
+    font-size: 0.9rem;
+    color: var(--ink-2);
+    line-height: 1.5;
+    margin: 0 0 1rem;
+  }
+  .w-tags {
+    list-style: none;
+    margin: auto 0 0.9rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .w-tags li {
+    font-size: 0.7rem;
+    color: var(--muted);
+    background: var(--tile-2);
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+  }
+  .w-foot {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .w-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.78rem;
+    color: var(--accent-ink);
+    font-weight: 500;
+  }
+  .w-link:hover {
+    text-decoration: underline;
+  }
+</style>
