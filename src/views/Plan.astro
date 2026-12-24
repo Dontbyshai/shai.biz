@@ -9,12 +9,93 @@ interface Props {
   locale: Locale
 }
 const { locale } = Astro.props
+const fr = locale === "fr"
 const L = (p: string) => localizedPath(locale, p)
-const first = entities[0]!
 const stateText = {
   done: { fr: "Livré", en: "Shipped" },
   current: { fr: "En cours", en: "Current" },
   next: { fr: "2027", en: "2027" },
+}
+
+type Link = { label: string; href: string; external?: boolean }
+interface Info {
+  name: string
+  kind: string
+  facts: string[]
+  links: Link[]
+}
+
+const me = {
+  name: "Shaï",
+  full: "Shaï Chomette-Dugat",
+  kind: fr ? "Moi" : "Me",
+  facts: fr
+    ? [
+        "18 ans, lycéen en terminale (spécialité NSI) et développeur indépendant en Auvergne (Puy-de-Dôme, 63)",
+        "Fondateur et président de SHAI COMPANY FRANCE SASU",
+        "Arbitre officiel de football FFF (District 63 et Ligue Auvergne-Rhône-Alpes)",
+      ]
+    : [
+        "18, high-school senior (computer science track) and independent developer in Auvergne, France (Puy-de-Dôme, 63)",
+        "Founder and president of SHAI COMPANY FRANCE SASU",
+        "Official FFF football referee (District 63 and Auvergne-Rhône-Alpes League)",
+      ],
+}
+
+const info: Record<string, Info> = {
+  me: {
+    name: me.full,
+    kind: me.kind,
+    facts: me.facts,
+    links: [{ label: fr ? "À propos" : "About", href: L("/about/") }],
+  },
+  company: {
+    name: tradeName.name,
+    kind: tradeName.kind[locale],
+    facts: tradeName.facts[locale],
+    links: [{ label: "shaicompany.com", href: "https://shaicompany.com", external: true }],
+  },
+  perso: {
+    name: fr ? "Projets personnels" : "Personal projects",
+    kind: fr ? "Hors nom commercial" : "Outside the trade name",
+    facts: fr
+      ? ["Projets perso et open source menés en dehors de Shai Company", personalProjects.map((p) => p.name).join(", ")]
+      : ["Personal and open-source projects outside Shai Company", personalProjects.map((p) => p.name).join(", ")],
+    links: [],
+  },
+}
+
+for (const e of entities) {
+  info[e.id] = {
+    name: e.name,
+    kind: e.kind[locale],
+    facts: e.facts[locale],
+    links: [],
+  }
+  for (const p of e.projects) {
+    const id = `${e.id}:${p.name}`
+    const links: Link[] = []
+    if (p.slug) links.push({ label: fr ? "Lire l’article" : "Read post", href: L(`/blog/${p.slug}/`) })
+    if (p.href) links.push({ label: fr ? "Ouvrir le site" : "Open site", href: p.href, external: true })
+    info[id] = {
+      name: p.name,
+      kind: p.inDevelopment ? (fr ? "En construction" : "In development") : p.note[locale],
+      facts: [`${fr ? "Rattachement" : "Belongs to"} : ${e.name}`, p.note[locale]],
+      links,
+    }
+  }
+}
+for (const p of personalProjects) {
+  const id = `perso:${p.name}`
+  const links: Link[] = []
+  if (p.slug) links.push({ label: fr ? "Lire l’article" : "Read post", href: L(`/blog/${p.slug}/`) })
+  if (p.href) links.push({ label: fr ? "Ouvrir le site" : "Open site", href: p.href, external: true })
+  info[id] = {
+    name: p.name,
+    kind: fr ? "Projet personnel" : "Personal project",
+    facts: [`${fr ? "Rattachement" : "Belongs to"} : ${fr ? "Projets personnels" : "Personal projects"}`, p.note[locale]],
+    links,
+  }
 }
 ---
 
@@ -24,109 +105,105 @@ const stateText = {
       <p class="eyebrow">shai.biz / plan</p>
       <h1>{t(locale, "planTitle")}</h1>
       <p class="lede">{t(locale, "planLede")}</p>
-      <p class="eyebrow">{t(locale, "planHint")}</p>
+      <p class="eyebrow">{fr ? "Survolez ou sélectionnez un élément pour voir son rattachement." : "Hover or select an item to see where it sits."}</p>
     </header>
 
-    <div class="plan-grid" data-plan>
-      <div>
-        <button
-          type="button"
-          class="plan-root-card"
-          data-plan-node={tradeName.name}
-          data-kind={tradeName.kind[locale]}
-          data-facts={JSON.stringify(tradeName.facts[locale])}
-          data-href="https://shaicompany.com"
-        >
-          <span class="eyebrow">{tradeName.kind[locale]}</span>
-          <p class="plan-root-name">{tradeName.name}</p>
-        </button>
-
-        <div class="plan-branches">
-          {
-            entities.map((entity, idx) => (
-              <div class="plan-branch" data-reveal style={`--stagger:${idx}`}>
-                <button
-                  class:list={["plan-entity-btn", { "is-on": idx === 0 }]}
-                  type="button"
-                  data-plan-node={entity.name}
-                  data-kind={entity.kind[locale]}
-                  data-facts={JSON.stringify(entity.facts[locale])}
-                >
-                  <div>
-                    <span class="eyebrow">{entity.kind[locale]}</span>
-                    <strong>{entity.name}</strong>
-                  </div>
-                  <span class={`status-text status-text--${entity.status}`}>
-                    {entity.status === "live"
-                      ? locale === "fr" ? "Actif" : "Active"
-                      : entity.status === "soon"
-                        ? locale === "fr" ? "En création" : "Incorporating"
-                        : locale === "fr" ? "Non défini" : "Undefined"}
-                  </span>
+    <div class="org" data-org data-info={JSON.stringify(info)}>
+      <svg class="org-lines" aria-hidden="true"></svg>
+      <div class="org-body">
+        <div class="o-item o-d0">
+          <div class="o-slot">
+            <button class="o-node o-root" type="button" data-node="me" data-parent="">
+              <span class="o-kind">{me.kind}</span>
+              <span class="o-name">{me.full}</span>
+            </button>
+          </div>
+          <div class="o-kids">
+            <div class="o-item o-d1">
+              <div class="o-slot">
+                <button class="o-node o-mid" type="button" data-node="company" data-parent="me">
+                  <span class="o-kind">{tradeName.kind[locale]}</span>
+                  <span class="o-name">{tradeName.name}</span>
                 </button>
-
-                <div class="plan-apps">
-                  {entity.projects.map((p) => (
-                    <button
-                      type="button"
-                      class="plan-app-btn"
-                      data-plan-node={p.name}
-                      data-kind={`${entity.name} · ${p.note[locale]}`}
-                      data-facts={JSON.stringify([
-                        `${locale === "fr" ? "Rattachement" : "Entity"} : ${entity.name}`,
-                        p.note[locale],
-                      ])}
-                      data-href={p.href ?? ""}
-                      data-slug={p.slug ? L(`/blog/${p.slug}/`) : ""}
-                    >
-                      {p.icon ? (
-                        <img src={p.icon} alt="" width="24" height="24" />
-                      ) : (
-                        <span class="plan-ph" aria-hidden="true">{p.name.slice(0, 2).toUpperCase()}</span>
-                      )}
-                      <span>
-                        {p.name}
-                        {p.inDevelopment && (
-                          <span class="plan-app-sub">{locale === "fr" ? "En construction" : "In development"}</span>
-                        )}
-                      </span>
-                    </button>
-                  ))}
-                </div>
               </div>
-            ))
-          }
+              <div class="o-kids">
+                {
+                  entities.map((e) => (
+                    <div class="o-item o-d2">
+                      <div class="o-slot">
+                        <button class="o-node o-mid" type="button" data-node={e.id} data-parent="company">
+                          <span class="o-name">{e.name}</span>
+                          <span class="o-kind">{e.kind[locale]}</span>
+                        </button>
+                      </div>
+                      <div class="o-kids">
+                        {e.projects.map((p) => (
+                          <div class="o-item o-d3">
+                            <div class="o-slot">
+                              <button class="o-node o-app" type="button" data-node={`${e.id}:${p.name}`} data-parent={e.id}>
+                                {p.icon ? (
+                                  <img src={p.icon} alt="" width="28" height="28" loading="lazy" />
+                                ) : (
+                                  <span class="o-ph" aria-hidden="true">{p.name.slice(0, 2).toUpperCase()}</span>
+                                )}
+                                <span class="o-meta">
+                                  <span class="o-name">{p.name}</span>
+                                  {p.inDevelopment && <span class="o-tag">{fr ? "En construction" : "In development"}</span>}
+                                </span>
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
 
-          <div class="plan-branch" data-reveal style="--stagger:3">
-            <p class="eyebrow">{locale === "fr" ? "Hors nom commercial · Projets personnels" : "Outside trade name · Personal projects"}</p>
-            <div class="plan-apps">
-              {
-                personalProjects.map((p) => (
-                  <a class="plan-app-btn" href={p.slug ? L(`/blog/${p.slug}/`) : (p.href ?? L("/work/"))}>
-                    {p.icon ? (
-                      <img src={p.icon} alt="" width="24" height="24" />
-                    ) : (
-                      <span class="plan-ph" aria-hidden="true">{p.name.slice(0, 2).toUpperCase()}</span>
-                    )}
-                    <span>
-                      {p.name}
-                      <span class="plan-app-sub">{p.note[locale]}</span>
-                    </span>
-                  </a>
-                ))
-              }
+            <div class="o-item o-d1">
+              <div class="o-slot">
+                <button class="o-node o-mid" type="button" data-node="perso" data-parent="me">
+                  <span class="o-kind">{fr ? "Hors nom commercial" : "Outside the trade name"}</span>
+                  <span class="o-name">{fr ? "Projets personnels" : "Personal projects"}</span>
+                </button>
+              </div>
+              <div class="o-kids">
+                {
+                  personalProjects.map((p) => (
+                    <div class="o-item o-d2">
+                      <div class="o-slot">
+                        <button class="o-node o-app" type="button" data-node={`perso:${p.name}`} data-parent="perso">
+                          {p.icon ? (
+                            <img src={p.icon} alt="" width="28" height="28" loading="lazy" />
+                          ) : (
+                            <span class="o-ph" aria-hidden="true">{p.name.slice(0, 2).toUpperCase()}</span>
+                          )}
+                          <span class="o-meta">
+                            <span class="o-name">{p.name}</span>
+                            <span class="o-tag">{p.note[locale]}</span>
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  ))
+                }
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <aside class="plan-panel" data-plan-panel aria-live="polite">
-        <p class="eyebrow" data-panel-kind>{first.kind[locale]}</p>
-        <h3 data-panel-title>{first.name}</h3>
+      <aside class="org-panel" data-org-panel aria-live="polite">
+        <p class="org-trail" data-panel-trail hidden></p>
+        <p class="org-kind" data-panel-kind>{me.kind}</p>
+        <h3 data-panel-title>{me.full}</h3>
         <ul data-panel-facts>
-          {first.facts[locale].map((f: string) => <li>{f}</li>)}
+          {me.facts.map((f) => <li>{f}</li>)}
         </ul>
-        <div class="plan-panel-links" data-panel-links hidden></div>
+        <p class="org-links" data-panel-links>
+          <a class="link" href={L("/about/")}>{fr ? "À propos" : "About"}</a>
+        </p>
       </aside>
     </div>
 
@@ -161,52 +238,150 @@ const stateText = {
 </Base>
 
 <script>
-  const root = document.querySelector<HTMLElement>("[data-plan]")
-  if (root) {
-    const title = root.querySelector<HTMLElement>("[data-panel-title]")
-    const kind = root.querySelector<HTMLElement>("[data-panel-kind]")
-    const facts = root.querySelector<HTMLElement>("[data-panel-facts]")
-    const links = root.querySelector<HTMLElement>("[data-panel-links]")
-    const isEn = document.documentElement.lang === "en"
+  type Link = { label: string; href: string; external?: boolean }
+  type Info = { name: string; kind: string; facts: string[]; links: Link[] }
 
-    root.querySelectorAll<HTMLElement>("[data-plan-node]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        root.querySelectorAll("[data-plan-node]").forEach((n) => n.classList.remove("is-on"))
-        btn.classList.add("is-on")
-        if (title) title.textContent = btn.dataset.planNode ?? ""
-        if (kind) kind.textContent = btn.dataset.kind ?? ""
-        const items = JSON.parse(btn.dataset.facts ?? "[]") as string[]
-        if (facts) {
-          facts.replaceChildren(
-            ...items.map((f) => {
-              const li = document.createElement("li")
-              li.textContent = f
-              return li
-            }),
-          )
-        }
-        if (links) {
-          links.replaceChildren()
-          const href = btn.dataset.href
-          const slug = btn.dataset.slug
-          if (slug) {
+  const org = document.querySelector<HTMLElement>("[data-org]")
+  if (org) {
+    const svg = org.querySelector<SVGSVGElement>(".org-lines")!
+    const info = JSON.parse(org.dataset.info ?? "{}") as Record<string, Info>
+    const nodes = new Map<string, HTMLElement>()
+    org.querySelectorAll<HTMLElement>("[data-node]").forEach((n) => nodes.set(n.dataset.node!, n))
+    const NS = "http://www.w3.org/2000/svg"
+    let paths: SVGPathElement[] = []
+    let selected = "me"
+    let firstDraw = true
+
+    const parentOf = (id: string) => nodes.get(id)?.dataset.parent || null
+    const chain = (id: string) => {
+      const out: string[] = []
+      for (let cur: string | null = id; cur; cur = parentOf(cur)) out.unshift(cur)
+      return out
+    }
+
+    const trail = org.querySelector<HTMLElement>("[data-panel-trail]")
+    const kind = org.querySelector<HTMLElement>("[data-panel-kind]")
+    const title = org.querySelector<HTMLElement>("[data-panel-title]")
+    const facts = org.querySelector<HTMLElement>("[data-panel-facts]")
+    const links = org.querySelector<HTMLElement>("[data-panel-links]")
+
+    const renderPanel = (id: string) => {
+      const d = info[id]
+      if (!d) return
+      const ch = chain(id)
+      if (trail) {
+        trail.hidden = ch.length < 2
+        trail.replaceChildren()
+        ch.forEach((n, i) => {
+          if (i > 0) {
+            const sep = document.createElement("span")
+            sep.textContent = " / "
+            trail.appendChild(sep)
+          }
+          trail.appendChild(document.createTextNode(n === "me" ? "Shaï" : (info[n]?.name ?? n)))
+        })
+      }
+      if (kind) kind.textContent = d.kind
+      if (title) title.textContent = d.name
+      if (facts) {
+        facts.replaceChildren(
+          ...d.facts.map((f) => {
+            const li = document.createElement("li")
+            li.textContent = f
+            return li
+          }),
+        )
+      }
+      if (links) {
+        links.replaceChildren(
+          ...d.links.map((l) => {
             const a = document.createElement("a")
             a.className = "link"
-            a.href = slug
-            a.textContent = isEn ? "Read post" : "Lire l’article"
-            links.appendChild(a)
-          }
-          if (href) {
-            const a = document.createElement("a")
-            a.className = "link"
-            a.href = href
-            a.rel = "noopener"
-            a.textContent = isEn ? "Open site ↗" : "Ouvrir ↗"
-            links.appendChild(a)
-          }
-          links.hidden = links.children.length === 0
+            a.href = l.href
+            if (l.external) {
+              a.target = "_blank"
+              a.rel = "noopener"
+            }
+            a.textContent = l.external ? `${l.label} ↗` : l.label
+            return a
+          }),
+        )
+        links.hidden = d.links.length === 0
+      }
+    }
+
+    const select = (id: string) => {
+      selected = id
+      const on = new Set(chain(id))
+      org.classList.toggle("has-selection", id !== "me")
+      for (const [nid, el] of nodes) {
+        el.classList.toggle("is-on", on.has(nid))
+        el.classList.toggle("is-selected", nid === id)
+        el.setAttribute("aria-pressed", String(nid === id))
+      }
+      for (const p of paths) {
+        const lit = on.has(p.dataset.from!) && on.has(p.dataset.to!)
+        p.classList.toggle("on", lit)
+        if (lit) svg.appendChild(p)
+      }
+      renderPanel(id)
+    }
+
+    const layout = () => {
+      const box = org.getBoundingClientRect()
+      const wide = window.innerWidth >= 1020
+      svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`)
+      svg.replaceChildren()
+      paths = []
+      for (const [id, child] of nodes) {
+        const pid = parentOf(id)
+        if (!pid) continue
+        const parent = nodes.get(pid)
+        if (!parent) continue
+        const a = parent.getBoundingClientRect()
+        const b = child.getBoundingClientRect()
+        let d: string
+        if (wide) {
+          const x1 = a.right - box.left + 12
+          const y1 = a.top + a.height / 2 - box.top
+          const x2 = b.left - box.left - 12
+          const y2 = b.top + b.height / 2 - box.top
+          const cx = x1 + (x2 - x1) * 0.5
+          d = `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`
+        } else {
+          const x1 = a.left - box.left + 10
+          const y1 = a.bottom - box.top + 6
+          const x2 = b.left - box.left - 10
+          const y2 = b.top + b.height / 2 - box.top
+          const r = Math.min(10, Math.max(0, y2 - y1), Math.max(0, x2 - x1))
+          d = `M ${x1} ${y1} V ${y2 - r} Q ${x1} ${y2} ${x1 + r} ${y2} H ${x2}`
         }
-      })
+        const p = document.createElementNS(NS, "path")
+        p.setAttribute("d", d)
+        p.setAttribute("pathLength", "1")
+        p.dataset.from = pid
+        p.dataset.to = id
+        p.style.setProperty("--depth", String(chain(id).length - 2))
+        if (!firstDraw) p.classList.add("drawn")
+        svg.appendChild(p)
+        paths.push(p)
+      }
+      firstDraw = false
+      select(selected)
+    }
+
+    org.addEventListener("click", (e) => {
+      const n = (e.target as HTMLElement).closest<HTMLElement>("[data-node]")
+      if (n) select(n.dataset.node!)
     })
+    org.addEventListener("pointerover", (e) => {
+      if (matchMedia("(hover: none)").matches) return
+      const n = (e.target as HTMLElement).closest<HTMLElement>("[data-node]")
+      if (n && n.dataset.node !== selected) select(n.dataset.node!)
+    })
+    new ResizeObserver(() => layout()).observe(org)
+    document.fonts?.ready.then(layout)
+    layout()
+    requestAnimationFrame(() => org.classList.add("in"))
   }
 </script>

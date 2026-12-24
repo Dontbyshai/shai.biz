@@ -28,12 +28,6 @@ const short = (iso: string) =>
     .replace(".", "")
 
 const langPalette = ["#1d4ed8", "#3b82f6", "#334155", "#64748b", "#94a3b8", "#cbd5e1"]
-const flakes = Array.from({ length: 28 }, (_, i) => ({
-  x: (i * 37) % 100,
-  d: 7 + ((i * 13) % 8),
-  delay: -((i * 7) % 11),
-  s: 2 + (i % 3),
-}))
 const statusLabels =
   locale === "fr"
     ? { night: "Nuit en Auvergne", morning: "Matinée", afternoon: "Après-midi", evening: "Soirée" }
@@ -139,25 +133,44 @@ const statusLabels =
       <Contributions locale={locale} />
     </section>
 
-    <!-- 7. TOPOGRAPHY + SHAI COMPANY PLAN SUMMARY -->
+    <!-- 7. SHAI COMPANY PLAN SUMMARY -->
     <a class="tile topo-tile" href={L("/plan/")} data-reveal style="--stagger:6">
       <div class="tile-top">
-        <p class="eyebrow">Shai Company · {locale === "fr" ? "Nom commercial" : "Trade name"}</p>
-        <span class="mono eyebrow">{locale === "fr" ? "Plan →" : "Map →"}</span>
+        <p class="eyebrow">{locale === "fr" ? "Organisation" : "Organisation"}</p>
+        <span class="mono eyebrow">{locale === "fr" ? "Voir le plan →" : "See the map →"}</span>
       </div>
-      <canvas class="topo-canvas" data-dome aria-hidden="true"></canvas>
-      <div class="topo-entities">
-        <div class="topo-row">
-          <strong>SHAI COMPANY FRANCE SASU</strong>
-          <span class="mono eyebrow">NotiaNote · Left to Live</span>
+      <div class="mini-org">
+        <div class="mo-root">
+          <span class="mo-name">Shaï</span>
+          <span class="mo-line"></span>
+          <span class="mo-co"><strong>Shai Company</strong><span class="mono">{locale === "fr" ? "nom commercial" : "trade name"}</span></span>
         </div>
-        <div class="topo-row">
-          <strong>Bitixe OÜ</strong>
-          <span class="mono eyebrow">{locale === "fr" ? "En création · Bitixe" : "Incorporating · Bitixe"}</span>
-        </div>
-        <div class="topo-row">
-          <strong>NDF</strong>
-          <span class="mono eyebrow">Fuel Tracker · ProbaGoal · Love Map</span>
+        <ul class="mo-list">
+          <li>
+            <span class="mo-ent">SHAI COMPANY FRANCE SASU</span>
+            <span class="mo-apps">
+              <img src="/images/notianote-icon.webp" alt="" width="18" height="18" loading="lazy" />NotiaNote
+              <img src="/images/lefttolive-icon.webp" alt="" width="18" height="18" loading="lazy" />Left to Live
+            </span>
+          </li>
+          <li>
+            <span class="mo-ent">Bitixe OÜ <em class="mono">{locale === "fr" ? "en création" : "incorporating"}</em></span>
+            <span class="mo-apps">
+              <img src="/images/bitixe-icon.webp" alt="" width="18" height="18" loading="lazy" />Bitixe
+            </span>
+          </li>
+          <li>
+            <span class="mo-ent">NDF</span>
+            <span class="mo-apps">
+              <img src="/images/fuel-tracker-icon.webp" alt="" width="18" height="18" loading="lazy" />Fuel Tracker
+              <img src="/images/probagoal-icon.png" alt="" width="18" height="18" loading="lazy" />ProbaGoal
+              <img src="/images/lovemap-icon.webp" alt="" width="18" height="18" loading="lazy" />Love Map
+            </span>
+          </li>
+        </ul>
+        <div class="mo-perso">
+          <span class="mo-ent">{locale === "fr" ? "Projets personnels" : "Personal projects"}</span>
+          <span class="mo-perso-list mono">KubePlaza · NSI refont · SolarScan · ShaiCraft · Serpentix · shai.biz</span>
         </div>
       </div>
     </a>
@@ -203,25 +216,6 @@ const statusLabels =
       <div>
         <p class="gh-big" data-gh-repos data-count={profile.publicRepos}>{profile.publicRepos}</p>
         <p class="mono eyebrow">{t(locale, "reposPublic")} · {contrib.total} contrib.</p>
-      </div>
-      <span class="go">↗</span>
-    </a>
-
-    <!-- 11. SNOWBOUND ANIMATED SNOW -->
-    <a class="tile snow-tile" href="https://snowbound.fr" rel="noopener" data-reveal style="--stagger:10">
-      <div class="flakes" aria-hidden="true">
-        {flakes.map((f) => <i style={`left:${f.x}%;--d:${f.d}s;--delay:${f.delay}s;--s:${f.s}px`} />)}
-      </div>
-      <span class="eyebrow">snowbound.fr</span>
-      <div>
-        <h2 style="font-size:20px;font-weight:600;letter-spacing:-0.02em">Snowbound</h2>
-        <p class="nn-text">
-          {
-            locale === "fr"
-              ? "Boutique en ligne lancée en novembre 2026, toujours ouverte."
-              : "Online shop launched in November 2026, still open."
-          }
-        </p>
       </div>
       <span class="go">↗</span>
     </a>

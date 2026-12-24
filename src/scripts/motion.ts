@@ -30,7 +30,7 @@ export function initSiteMotion() {
   const applyTheme = (theme: "light" | "dark", persist = true) => {
     document.documentElement.dataset.theme = theme
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-    if (meta) meta.content = theme === "dark" ? "#0e1015" : "#fafaf7"
+    if (meta) meta.content = theme === "dark" ? "#090b10" : "#f8fafc"
     if (persist) {
       try {
         localStorage.setItem("shai-theme", theme)
@@ -43,6 +43,14 @@ export function initSiteMotion() {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark"
       applyTheme(next, true)
     })
+  })
+  const mq = matchMedia("(prefers-color-scheme: dark)")
+  mq.addEventListener("change", (e) => {
+    let saved: string | null = null
+    try {
+      saved = localStorage.getItem("shai-theme")
+    } catch {}
+    if (saved !== "dark" && saved !== "light") applyTheme(e.matches ? "dark" : "light", false)
   })
 
   // 4. Live Paris clock (Europe/Paris)
