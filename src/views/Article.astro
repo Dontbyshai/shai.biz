@@ -18,21 +18,20 @@ const html = renderParagraphs(post.paragraphs[locale], locale)
 ---
 
 <Base locale={locale} path={`/blog/${post.slug}/`} title={post.title[locale]} description={post.description[locale]} image={post.image?.src}>
-  <article class="wrap page article">
-    <div class="article-wrap">
-      <p style="margin-bottom:20px">
+  <article class="page article">
+    <header class="page-head">
+      <p style="margin-bottom:6px">
         <a class="link" href={L("/blog/")}>← {t(locale, "back")}</a>
       </p>
+      <p class="eyebrow">
+        {post.date ? <time datetime={post.date}>{formatDay(post.date, locale)}</time> : null}
+        · {readingMinutes(post, locale)} {t(locale, "readTime")}
+      </p>
+      <h1>{post.title[locale]}</h1>
+      <p class="lede">{post.description[locale]}</p>
+    </header>
 
-      <header class="page-head">
-        <p class="eyebrow">
-          {post.date ? <time datetime={post.date}>{formatDay(post.date, locale)}</time> : null}
-          · {readingMinutes(post, locale)} {t(locale, "readTime")}
-        </p>
-        <h1>{post.title[locale]}</h1>
-        <p class="lede">{post.description[locale]}</p>
-      </header>
-
+    <div class="article-card">
       {
         post.image && (
           <figure>

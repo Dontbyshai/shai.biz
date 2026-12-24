@@ -15,12 +15,12 @@ export function mountDome(canvas: HTMLCanvasElement) {
   let h = 1
   let imgData = ctx.createImageData(1, 1)
   let visible = false
-  
+
   const colors = () => {
     const dark = document.documentElement.dataset.theme === "dark"
     return dark
-      ? { bg: [14, 16, 21], ridge: [42, 48, 62], accent: [96, 165, 250] }
-      : { bg: [250, 250, 247], ridge: [185, 190, 200], accent: [29, 78, 216] }
+      ? { bg: [9, 11, 16], ridge: [30, 39, 58], accent: [96, 165, 250] }
+      : { bg: [248, 250, 252], ridge: [203, 213, 225], accent: [29, 78, 216] }
   }
 
   const draw = (now: number) => {
@@ -31,17 +31,17 @@ export function mountDome(canvas: HTMLCanvasElement) {
       const nx = x / Math.max(1, w - 1)
       const h1 =
         0.24 +
-        0.38 * Math.exp(-Math.pow((nx - 0.52) / 0.16, 2)) +
-        0.18 * Math.exp(-Math.pow((nx - 0.22) / 0.14, 2)) +
-        0.16 * Math.exp(-Math.pow((nx - 0.82) / 0.13, 2)) +
+        0.42 * Math.exp(-Math.pow((nx - 0.52) / 0.16, 2)) +
+        0.20 * Math.exp(-Math.pow((nx - 0.22) / 0.14, 2)) +
+        0.18 * Math.exp(-Math.pow((nx - 0.82) / 0.13, 2)) +
         0.02 * Math.sin(nx * 12 + t * 0.4)
       for (let y = 0; y < h; y++) {
         const ny = 1 - y / Math.max(1, h - 1)
         const b = BAYER4[((y & 3) << 2) + (x & 3)]!
         let c = bg
         if (ny < h1) {
-          const crest = h1 - ny < 0.05
-          const shade = 0.22 + (h1 - ny) * 0.9
+          const crest = h1 - ny < 0.06
+          const shade = 0.24 + (h1 - ny) * 0.9
           if (crest && 0.65 > b) c = accent
           else if (shade > b) c = ridge
         }
@@ -58,7 +58,7 @@ export function mountDome(canvas: HTMLCanvasElement) {
   const resize = () => {
     const r = canvas.getBoundingClientRect()
     w = Math.max(60, Math.min(480, Math.ceil(r.width / CELL)))
-    h = Math.max(16, Math.min(48, Math.ceil(r.height / CELL)))
+    h = Math.max(16, Math.min(64, Math.ceil(r.height / CELL)))
     canvas.width = w
     canvas.height = h
     imgData = ctx.createImageData(w, h)

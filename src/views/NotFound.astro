@@ -11,13 +11,13 @@ const { locale } = Astro.props
 ---
 
 <Base locale={locale} path="/404" title="404" noindex>
-  <div class="wrap page">
-    <header class="page-head" style="border-bottom:0">
+  <div class="page">
+    <header class="page-head">
       <p class="eyebrow">404</p>
       <h1>{t(locale, "notFoundTitle")}</h1>
       <p class="lede">{t(locale, "notFoundText")}</p>
-      <div style="margin-top:16px">
-        <a class="btn" href={localizedPath(locale, "/")}>{t(locale, "notFoundHome")}</a>
+      <div style="margin-top:12px">
+        <a class="btn btn--sm" href={localizedPath(locale, "/")}>{t(locale, "notFoundHome")}</a>
       </div>
     </header>
   </div>

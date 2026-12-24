@@ -1,306 +1,322 @@
 ---
 import Contributions from "@/components/Contributions.astro"
-import HeroCanvas from "@/components/HeroCanvas.astro"
+import Logo from "@/components/Logo.astro"
+import Phone from "@/components/Phone.astro"
 import Base from "@/layouts/Base.astro"
 import { apps } from "@/data/apps"
-import { SITE } from "@/data/site"
+import { SITE, SOCIALS } from "@/data/site"
 import type { Locale } from "@/data/types"
 import { getContributions } from "@/lib/contributions"
 import { getGithubProfile } from "@/lib/github"
 import { t } from "@/i18n/ui"
 import { localizedPath } from "@/lib/paths"
-import { postsNewestFirst, readingMinutes } from "@/lib/posts"
+import { postsNewestFirst } from "@/lib/posts"
 
 interface Props {
   locale: Locale
 }
 const { locale } = Astro.props
 const L = (p: string) => localizedPath(locale, p)
-const allPosts = postsNewestFirst()
-const latest = allPosts.slice(0, 5)
-const featuredApps = apps.filter((a) => a.featured)
+const latest = postsNewestFirst().slice(0, 4)
+const featuredApps = apps.filter((a) => a.featured).slice(0, 6)
 const profile = await getGithubProfile()
 const contrib = await getContributions()
-const latestRepos = profile.repos.filter((r) => !r.fork).slice(0, 4)
 const tag = locale === "fr" ? "fr-FR" : "en-GB"
-const shortDate = (iso: string) =>
-  new Intl.DateTimeFormat(tag, { day: "2-digit", month: "short", year: "numeric" })
+const short = (iso: string) =>
+  new Intl.DateTimeFormat(tag, { day: "2-digit", month: "short" })
     .format(new Date(`${iso}T12:00:00Z`))
     .replace(".", "")
 
-const langPalette = ["#1d4ed8", "#3b82f6", "#3d4452", "#646c7b", "#94a3b8", "#cbd5e1"]
+const langPalette = ["#1d4ed8", "#3b82f6", "#334155", "#64748b", "#94a3b8", "#cbd5e1"]
+const flakes = Array.from({ length: 28 }, (_, i) => ({
+  x: (i * 37) % 100,
+  d: 7 + ((i * 13) % 8),
+  delay: -((i * 7) % 11),
+  s: 2 + (i % 3),
+}))
+const statusLabels =
+  locale === "fr"
+    ? { night: "Nuit en Auvergne", morning: "Matinée", afternoon: "Après-midi", evening: "Soirée" }
+    : { night: "Night in Auvergne", morning: "Morning", afternoon: "Afternoon", evening: "Evening" }
 ---
 
-<Base locale={locale} path="/" hero>
-  <section class="hero-section">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="hero-badge mono">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span>45.77° N · Puy-de-Dôme (63)</span>
-          <span aria-hidden="true">·</span>
-          <span data-paris-time>--:-- CET</span>
-        </p>
+<Base locale={locale} path="/">
+  <h1 class="sr-only">Shaï Chomette-Dugat · shai.biz</h1>
 
-        <h1 class="hero-title">
-          Shaï Chomette-Dugat
-          <span class="hero-handle">{SITE.handle}</span>
-        </h1>
-
-        <p class="hero-lede">{t(locale, "hello")}</p>
-
-        <div class="hero-actions">
-          <a class="btn" href={L("/work/")}>{t(locale, "seeApps")}</a>
-          <a class="btn btn--ghost" href={L("/plan/")}>{t(locale, "seePlan")}</a>
-        </div>
-
-        <dl class="hero-metrics">
-          <div>
-            <dt>{t(locale, "reposPublic")}</dt>
-            <dd data-gh-repos data-count={profile.publicRepos}>{profile.publicRepos}</dd>
-          </div>
-          <div>
-            <dt>{t(locale, "contributions12m")}</dt>
-            <dd data-count={contrib.total}>{contrib.total.toLocaleString(tag)}</dd>
-          </div>
-          <div>
-            <dt>{t(locale, "articlesCount")}</dt>
-            <dd data-count={allPosts.length}>{allPosts.length}</dd>
-          </div>
-        </dl>
+  <div class="bento">
+    <!-- 1. INTRO: Interactive Bayer 4x4 Chaîne des Puys / Puy-de-Dôme full-bleed canvas -->
+    <section class="tile intro" data-reveal style="--stagger:0">
+      <canvas class="intro-canvas" data-hero-canvas aria-hidden="true"></canvas>
+      <div class="intro-top mono">
+        <span data-hero-alt>1 465 m · Puy de Dôme</span>
+        <span>{locale === "fr" ? "45.77° N · Auvergne (63)" : "45.77° N · Auvergne, FR"}</span>
       </div>
-
-      <HeroCanvas locale={locale} />
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head" data-reveal>
-        <div class="section-head-copy">
-          <p class="eyebrow">01 · {t(locale, "nowTitle")}</p>
-          <h2>{t(locale, "nowTitle")}</h2>
-          <p class="section-sub">{t(locale, "nowLede")}</p>
+      <div class="intro-card">
+        <div class="tile-top">
+          <p class="intro-name">Shaï Chomette-Dugat</p>
+          <span class="intro-handle">{SITE.handle}</span>
+        </div>
+        <p>{t(locale, "hello")}</p>
+        <div class="intro-actions">
+          <a class="btn btn--sm" href={L("/work/")}>{t(locale, "seeApps")}</a>
+          <a class="btn btn--ghost btn--sm" href={L("/plan/")}>{t(locale, "seePlan")}</a>
         </div>
       </div>
+    </section>
 
-      <div class="now-grid">
-        <article class="now-card" data-reveal style="--stagger:0">
-          <div class="now-card-top">
-            <h3>NotiaNote</h3>
-            <span class="status-pill status-pill--live">{locale === "fr" ? "En ligne" : "Live"}</span>
-          </div>
-          <p>
-            {
-              locale === "fr"
-                ? "Application scolaire sur iPhone, Android et le web. NotiaNote IA tourne sur ia.notianote.fr."
-                : "School app on iPhone, Android and the web. NotiaNote IA runs at ia.notianote.fr."
-            }
-          </p>
-          <a class="link" href="https://app.notianote.fr" rel="noopener">app.notianote.fr ↗</a>
-        </article>
-
-        <article class="now-card" data-reveal style="--stagger:1">
-          <div class="now-card-top">
-            <h3>Bitixe</h3>
-            <span class="status-pill status-pill--soon">Coming soon</span>
-          </div>
-          <p>
-            {
-              locale === "fr"
-                ? "Bitixe OÜ est en cours de création pour accueillir la plateforme. bitixe.com reste fermé le temps de l’ouverture."
-                : "Bitixe OÜ is being incorporated to run the platform. bitixe.com stays closed until launch."
-            }
-          </p>
-          <a class="link" href={L("/blog/bitixe/")}>{t(locale, "readPost")}</a>
-        </article>
-
-        <article class="now-card" data-reveal style="--stagger:2">
-          <div class="now-card-top">
-            <h3>Shai Company</h3>
-            <span class="status-pill status-pill--live">{locale === "fr" ? "Nom commercial" : "Trade name"}</span>
-          </div>
-          <p>
-            {
-              locale === "fr"
-                ? "Centralisation autour de SHAI COMPANY FRANCE SASU, Bitixe OÜ en préparation et les projets NDF."
-                : "Organised around SHAI COMPANY FRANCE SASU, Bitixe OÜ in preparation and NDF projects."
-            }
-          </p>
-          <a class="link" href={L("/plan/")}>{t(locale, "seePlan")}</a>
-        </article>
+    <!-- 2. NOTIANOTE: Real iPhone mockup -->
+    <a class="tile nn" href={L("/blog/notianote-app-store/")} data-reveal style="--stagger:1">
+      <div class="nn-head">
+        <img src="/images/notianote-icon.webp" alt="" width="46" height="46" loading="eager" />
+        <span class="status-text status-text--live">App Store · IA</span>
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head" data-reveal>
-        <div class="section-head-copy">
-          <p class="eyebrow">02 · {t(locale, "myApps")}</p>
-          <h2>{locale === "fr" ? "Applications & produits" : "Applications & products"}</h2>
-          <p class="section-sub">
-            {
-              locale === "fr"
-                ? "Sélection des apps publiées ou en préparation, entre SHAI COMPANY FRANCE SASU, Bitixe OÜ et NDF."
-                : "A selection of shipped and upcoming apps across SHAI COMPANY FRANCE SASU, Bitixe OÜ and NDF."
-            }
-          </p>
-        </div>
-        <a class="btn btn--ghost btn--sm" href={L("/work/")}>{t(locale, "seeApps")} →</a>
-      </div>
-
-      <div class="app-grid">
+      <h2>NotiaNote</h2>
+      <p class="nn-text">
         {
-          featuredApps.map((app, idx) => (
-            <article class="app-card" data-reveal style={`--stagger:${idx % 4}`}>
-              <div class="app-card-head">
-                {app.icon ? (
-                  <img class="app-icon" src={app.icon} alt="" width="48" height="48" loading="lazy" />
-                ) : (
-                  <span class="app-icon-ph" aria-hidden="true">{app.name.slice(0, 2).toUpperCase()}</span>
-                )}
-                <div class="app-head-meta">
-                  <div class="app-title-row">
-                    <h3>{app.name}</h3>
-                    <span class={`status-pill status-pill--${app.status}`}>{app.statusLabel[locale]}</span>
-                  </div>
-                  <p class="app-entity">{app.entity[locale]}</p>
-                </div>
-              </div>
-
-              <p class="app-summary">{app.summary[locale]}</p>
-
-              <div class="app-card-foot">
-                <span class="app-platform">{app.platform[locale]}</span>
-                <div class="app-links">
-                  {app.slug && <a class="link" href={L(`/blog/${app.slug}/`)}{...{}}>{t(locale, "readPost")}</a>}
-                  {app.href && (
-                    <a class="link" href={app.href} rel="noopener">
-                      {t(locale, "openSite")} ↗
-                    </a>
-                  )}
-                </div>
-              </div>
-            </article>
-          ))
+          locale === "fr"
+            ? "Notes, emploi du temps et devoirs sur iPhone, Android et web. Notia sur ia.notianote.fr."
+            : "Grades, timetable and homework on iPhone, Android and web. Notia at ia.notianote.fr."
         }
+      </p>
+      <div class="nn-phone" aria-hidden="true">
+        <Phone src="/images/notianote-accueil.webp" loading="eager" />
       </div>
-    </div>
-  </section>
+      <span class="go">↗</span>
+    </a>
 
-  <section class="section" id="github">
-    <div class="wrap">
-      <div class="section-head" data-reveal>
-        <div class="section-head-copy">
-          <p class="eyebrow">03 · GitHub</p>
-          <h2>{t(locale, "githubTitle")} · @Dontbyshai</h2>
-          <p class="section-sub">{t(locale, "githubLede")}</p>
-        </div>
-        <a class="btn btn--ghost btn--sm" href="https://github.com/Dontbyshai" rel="me noopener">
-          github.com/Dontbyshai ↗
-        </a>
+    <!-- 3. LIVE AUVERGNE CLOCK -->
+    <section class="tile clock" data-clock data-status={JSON.stringify(statusLabels)} data-reveal style="--stagger:2">
+      <p class="eyebrow">{locale === "fr" ? "Heure locale" : "Local time"}</p>
+      <p class="clock-time">
+        <span data-h>--</span><span class="clock-colon">:</span><span data-m>--</span>
+      </p>
+      <div class="clock-foot mono">
+        <span>Puy-de-Dôme (63) · <span data-off>UTC+1</span></span>
+        <span data-status-text>{statusLabels.evening}</span>
       </div>
+    </section>
 
-      <div class="gh-panel" data-reveal>
-        <dl class="gh-stats">
-          <div>
-            <dt>{t(locale, "reposPublic")}</dt>
-            <dd data-gh-repos>{profile.publicRepos}</dd>
-          </div>
-          <div>
-            <dt>{t(locale, "contributions12m")}</dt>
-            <dd>{contrib.total.toLocaleString(tag)}</dd>
-          </div>
-          <div>
-            <dt>{t(locale, "languages")}</dt>
-            <dd data-gh-toplang>{profile.languages[0]?.name ?? "—"}</dd>
-          </div>
-          <div>
-            <dt>{t(locale, "followers")}</dt>
-            <dd data-gh-followers>{profile.followers}</dd>
-          </div>
-        </dl>
-
-        <div>
-          <div class="lang-bar" data-gh-langs>
-            {
-              profile.languages.slice(0, 6).map((l, i) => (
-                <span style={`flex:${l.share};background:${langPalette[i % langPalette.length]}`} title={`${l.name} ${l.share}%`} />
-              ))
-            }
-          </div>
-          <div class="lang-legend" data-gh-lang-legend style="margin-top:10px">
-            {
-              profile.languages.slice(0, 6).map((l, i) => (
-                <span>
-                  <i style={`background:${langPalette[i % langPalette.length]}`} />
-                  {l.name} {l.share}%
-                </span>
-              ))
-            }
-          </div>
-        </div>
-
-        <Contributions locale={locale} />
-
-        <div>
-          <p class="eyebrow" style="margin-bottom:12px">{locale === "fr" ? "Dépôts récents" : "Recent repositories"}</p>
-          <ul class="repo-list">
-            {
-              latestRepos.map((r) => (
-                <li>
-                  <a href={r.htmlUrl} rel="noopener">
-                    <time datetime={r.updatedAt.slice(0, 10)}>{r.updatedAt.slice(0, 10)}</time>
-                    <div>
-                      <h3>{r.name}</h3>
-                      {r.description && <p>{r.description}</p>}
-                    </div>
-                    <span class="meta">{r.language ?? "—"}</span>
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-
-        <p class="gh-source" data-gh-source></p>
+    <!-- 4. PROFILE / PERSONAL REFERENCES -->
+    <a class="tile prof" href={L("/about/")} data-reveal style="--stagger:3">
+      <div class="tile-top">
+        <Logo size={24} showWordmark={false} />
+        <span class="mono eyebrow">18 ans · NSI</span>
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head" data-reveal>
-        <div class="section-head-copy">
-          <p class="eyebrow">04 · {t(locale, "blog")}</p>
-          <h2>{t(locale, "latest")}</h2>
-          <p class="section-sub">{t(locale, "blogLede")}</p>
-        </div>
-        <a class="btn btn--ghost btn--sm" href={L("/blog/")}>{t(locale, "allPosts")} ({allPosts.length}) →</a>
+      <div>
+        <p class="prof-name">Shaï Chomette-Dugat</p>
+        <p class="prof-role">
+          {locale === "fr" ? "Fondateur · SHAI COMPANY FRANCE SASU" : "Founder · SHAI COMPANY FRANCE SASU"}
+        </p>
       </div>
+      <p class="prof-ref">
+        {locale === "fr" ? "Arbitre officiel FFF · District 63 & Ligue AuRA" : "Official FFF Referee · District 63 & AuRA"}
+      </p>
+    </a>
 
-      <ul class="post-list" data-reveal>
+    <!-- 5. LATEST BLOG POSTS -->
+    <section class="tile latest" data-reveal style="--stagger:4">
+      <div class="tile-top">
+        <p class="eyebrow">{t(locale, "latest")}</p>
+        <a class="mono eyebrow link" href={L("/blog/")}>{t(locale, "allPosts")} →</a>
+      </div>
+      <ol>
         {
           latest.map((post) => (
             <li>
               <a href={L(`/blog/${post.slug}/`)}>
-                <time datetime={post.date ?? ""}>{post.date ? shortDate(post.date) : ""}</time>
-                <div>
-                  <h3>{post.title[locale]}</h3>
-                  <p>{post.description[locale]}</p>
-                </div>
-                <span class="meta">{readingMinutes(post, locale)} min</span>
+                <time class="mono" datetime={post.date ?? ""}>{post.date ? short(post.date) : ""}</time>
+                <span class="latest-title">{post.title[locale]}</span>
+                <span class="mono eyebrow">→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- 6. GITHUB LIVE CONTRIBUTIONS -->
+    <section class="tile contrib-tile" data-reveal style="--stagger:5">
+      <Contributions locale={locale} />
+    </section>
+
+    <!-- 7. TOPOGRAPHY + SHAI COMPANY PLAN SUMMARY -->
+    <a class="tile topo-tile" href={L("/plan/")} data-reveal style="--stagger:6">
+      <div class="tile-top">
+        <p class="eyebrow">Shai Company · {locale === "fr" ? "Nom commercial" : "Trade name"}</p>
+        <span class="mono eyebrow">{locale === "fr" ? "Plan →" : "Map →"}</span>
+      </div>
+      <canvas class="topo-canvas" data-dome aria-hidden="true"></canvas>
+      <div class="topo-entities">
+        <div class="topo-row">
+          <strong>SHAI COMPANY FRANCE SASU</strong>
+          <span class="mono eyebrow">NotiaNote · Left to Live</span>
+        </div>
+        <div class="topo-row">
+          <strong>Bitixe OÜ</strong>
+          <span class="mono eyebrow">{locale === "fr" ? "En création · Bitixe" : "Incorporating · Bitixe"}</span>
+        </div>
+        <div class="topo-row">
+          <strong>NDF</strong>
+          <span class="mono eyebrow">Fuel Tracker · ProbaGoal · Love Map</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- 8. APPS GRID WITH REAL ICONS -->
+    <section class="tile apps-tile" data-reveal style="--stagger:7">
+      <div class="tile-top">
+        <p class="eyebrow">{t(locale, "myApps")}</p>
+        <a class="mono eyebrow link" href={L("/work/")}>{t(locale, "seeApps")} →</a>
+      </div>
+      <div class="apps-mini-grid">
+        {
+          featuredApps.map((a) => (
+            <a href={a.slug ? L(`/blog/${a.slug}/`) : (a.href ?? L("/work/"))}>
+              {a.icon && <img src={a.icon} alt="" width="40" height="40" loading="lazy" />}
+              <span class="apps-mini-name">{a.name.replace(" App", "")}</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 9. LEFT TO LIVE ECG -->
+    <a class="tile ltl" href={L("/blog/left-to-live-app-store/")} data-reveal style="--stagger:8">
+      <div class="ltl-head">
+        <img src="/images/lefttolive-icon.webp" alt="" width="36" height="36" loading="lazy" />
+        <div>
+          <p class="ltl-name">Left to Live</p>
+          <p class="mono eyebrow">iPhone · Watch</p>
+        </div>
+      </div>
+      <svg class="ecg" viewBox="0 0 200 50" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ecg-base" d="M0 30h46l6-4 5 4h12l5-24 7 40 6-16h20l7-6 6 6h35l5-22 7 38 6-16h27"></path>
+        <path class="ecg-live" d="M0 30h46l6-4 5 4h12l5-24 7 40 6-16h20l7-6 6 6h35l5-22 7 38 6-16h27"></path>
+      </svg>
+      <p class="eyebrow">{locale === "fr" ? "Le temps en battements" : "Time in heartbeats"}</p>
+      <span class="go">↗</span>
+    </a>
+
+    <!-- 10. GITHUB LIVE STAT -->
+    <a class="tile gh-tile" href="https://github.com/Dontbyshai" rel="me noopener" data-reveal style="--stagger:9">
+      <p class="eyebrow">GitHub · @Dontbyshai</p>
+      <div>
+        <p class="gh-big" data-gh-repos data-count={profile.publicRepos}>{profile.publicRepos}</p>
+        <p class="mono eyebrow">{t(locale, "reposPublic")} · {contrib.total} contrib.</p>
+      </div>
+      <span class="go">↗</span>
+    </a>
+
+    <!-- 11. SNOWBOUND ANIMATED SNOW -->
+    <a class="tile snow-tile" href="https://snowbound.fr" rel="noopener" data-reveal style="--stagger:10">
+      <div class="flakes" aria-hidden="true">
+        {flakes.map((f) => <i style={`left:${f.x}%;--d:${f.d}s;--delay:${f.delay}s;--s:${f.s}px`} />)}
+      </div>
+      <span class="eyebrow">snowbound.fr</span>
+      <div>
+        <h2 style="font-size:20px;font-weight:600;letter-spacing:-0.02em">Snowbound</h2>
+        <p class="nn-text">
+          {
+            locale === "fr"
+              ? "Boutique en ligne lancée en novembre 2026, toujours ouverte."
+              : "Online shop launched in November 2026, still open."
+          }
+        </p>
+      </div>
+      <span class="go">↗</span>
+    </a>
+
+    <!-- 12. LANGUAGES LIVE -->
+    <section class="tile lang-tile" data-reveal style="--stagger:11">
+      <p class="eyebrow">{t(locale, "languages")}</p>
+      <div class="lang-bar" data-gh-langs>
+        {
+          profile.languages.slice(0, 5).map((l, i) => (
+            <span style={`flex:${l.share};background:${langPalette[i % langPalette.length]}`} />
+          ))
+        }
+      </div>
+      <ul>
+        {
+          profile.languages.slice(0, 4).map((l, i) => (
+            <li>
+              <span class="sw" style={`background:${langPalette[i % langPalette.length]}`} />
+              <span>{l.name}</span>
+              <span class="mono pct">{l.share}%</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <!-- 13. BITIXE SPARKLINE -->
+    <a class="tile bx-tile" href="https://bitixe.com" rel="noopener" data-reveal style="--stagger:12">
+      <div class="bx-head">
+        <img src="/images/bitixe-icon.webp" alt="" width="34" height="34" loading="lazy" />
+        <span class="status-text">Coming soon</span>
+      </div>
+      <svg class="spark" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
+        <path class="spark-line" d="M0 32 L12 28 L22 30 L34 20 L44 24 L56 14 L66 18 L78 10 L90 15 L102 6 L120 9"></path>
+      </svg>
+      <div>
+        <p style="font-size:14px;font-weight:600">Bitixe</p>
+        <p class="mono eyebrow">Bitixe OÜ · bitixe.com</p>
+      </div>
+      <span class="go">↗</span>
+    </a>
+
+    <!-- 14. ELSEWHERE -->
+    <section class="tile else-tile" data-reveal style="--stagger:13">
+      <p class="eyebrow">{t(locale, "elsewhere")}</p>
+      <ul>
+        {
+          SOCIALS.slice(0, 4).map((s) => (
+            <li>
+              <a href={s.href} rel={s.href.startsWith("http") ? "me noopener" : undefined}>
+                <span>{s.label}</span>
+                <span class="mono else-handle">{s.handle} ↗</span>
               </a>
             </li>
           ))
         }
       </ul>
-    </div>
-  </section>
+    </section>
+  </div>
 </Base>
 
 <script>
   import { hydrateGithub } from "@/scripts/github-live"
+  import { mountHero } from "@/scripts/hero"
+
   hydrateGithub(document.documentElement.lang === "en" ? "en" : "fr")
+
+  const heroCanvas = document.querySelector<HTMLCanvasElement>("[data-hero-canvas]")
+  if (heroCanvas) mountHero(heroCanvas)
+
+  const clockEl = document.querySelector<HTMLElement>("[data-clock]")
+  if (clockEl) {
+    const status = JSON.parse(clockEl.dataset.status ?? "{}") as Record<string, string>
+    const h = clockEl.querySelector("[data-h]")
+    const m = clockEl.querySelector("[data-m]")
+    const off = clockEl.querySelector("[data-off]")
+    const st = clockEl.querySelector("[data-status-text]")
+    const fmt = new Intl.DateTimeFormat("fr-FR", {
+      timeZone: "Europe/Paris",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+      timeZoneName: "shortOffset",
+    })
+    const tick = () => {
+      const parts = Object.fromEntries(fmt.formatToParts(new Date()).map((p) => [p.type, p.value]))
+      if (h) h.textContent = parts.hour ?? "--"
+      if (m) m.textContent = parts.minute ?? "--"
+      if (off) off.textContent = (parts.timeZoneName ?? "UTC+1").replace("GMT", "UTC")
+      const hour = Number(parts.hour)
+      const key = hour < 7 ? "night" : hour < 12 ? "morning" : hour < 17 ? "afternoon" : hour < 23 ? "evening" : "night"
+      if (st) st.textContent = status[key] ?? ""
+    }
+    tick()
+    setInterval(tick, 10_000)
+  }
 </script>

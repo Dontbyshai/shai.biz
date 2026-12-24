@@ -16,20 +16,15 @@ const stateText = {
   current: { fr: "En cours", en: "Current" },
   next: { fr: "2027", en: "2027" },
 }
-const stateClass = {
-  done: "status-pill--live",
-  current: "status-pill--soon",
-  next: "status-pill--wip",
-}
 ---
 
 <Base locale={locale} path="/plan/" title={t(locale, "planTitle")} description={t(locale, "planLede")}>
-  <div class="wrap page">
+  <div class="page">
     <header class="page-head">
-      <p class="eyebrow">01 · {t(locale, "plan")}</p>
+      <p class="eyebrow">shai.biz / plan</p>
       <h1>{t(locale, "planTitle")}</h1>
       <p class="lede">{t(locale, "planLede")}</p>
-      <p class="section-sub">{t(locale, "planHint")}</p>
+      <p class="eyebrow">{t(locale, "planHint")}</p>
     </header>
 
     <div class="plan-grid" data-plan>
@@ -39,7 +34,6 @@ const stateClass = {
           class="plan-root-card"
           data-plan-node={tradeName.name}
           data-kind={tradeName.kind[locale]}
-          data-status="live"
           data-facts={JSON.stringify(tradeName.facts[locale])}
           data-href="https://shaicompany.com"
         >
@@ -56,14 +50,13 @@ const stateClass = {
                   type="button"
                   data-plan-node={entity.name}
                   data-kind={entity.kind[locale]}
-                  data-status={entity.status}
                   data-facts={JSON.stringify(entity.facts[locale])}
                 >
                   <div>
                     <span class="eyebrow">{entity.kind[locale]}</span>
                     <strong>{entity.name}</strong>
                   </div>
-                  <span class={`status-pill status-pill--${entity.status}`}>
+                  <span class={`status-text status-text--${entity.status}`}>
                     {entity.status === "live"
                       ? locale === "fr" ? "Actif" : "Active"
                       : entity.status === "soon"
@@ -79,7 +72,6 @@ const stateClass = {
                       class="plan-app-btn"
                       data-plan-node={p.name}
                       data-kind={`${entity.name} · ${p.note[locale]}`}
-                      data-status={p.status ?? "live"}
                       data-facts={JSON.stringify([
                         `${locale === "fr" ? "Rattachement" : "Entity"} : ${entity.name}`,
                         p.note[locale],
@@ -88,7 +80,7 @@ const stateClass = {
                       data-slug={p.slug ? L(`/blog/${p.slug}/`) : ""}
                     >
                       {p.icon ? (
-                        <img src={p.icon} alt="" width="26" height="26" />
+                        <img src={p.icon} alt="" width="24" height="24" />
                       ) : (
                         <span class="plan-ph" aria-hidden="true">{p.name.slice(0, 2).toUpperCase()}</span>
                       )}
@@ -112,7 +104,7 @@ const stateClass = {
                 personalProjects.map((p) => (
                   <a class="plan-app-btn" href={p.slug ? L(`/blog/${p.slug}/`) : (p.href ?? L("/work/"))}>
                     {p.icon ? (
-                      <img src={p.icon} alt="" width="26" height="26" />
+                      <img src={p.icon} alt="" width="24" height="24" />
                     ) : (
                       <span class="plan-ph" aria-hidden="true">{p.name.slice(0, 2).toUpperCase()}</span>
                     )}
@@ -139,21 +131,19 @@ const stateClass = {
     </div>
 
     <section class="roadmap">
-      <div class="section-head" data-reveal>
-        <div class="section-head-copy">
-          <p class="eyebrow">02 · Timeline</p>
-          <h2>{t(locale, "roadmapTitle")}</h2>
-          <p class="section-sub">{t(locale, "roadmapLede")}</p>
-        </div>
+      <div class="page-head" style="margin-bottom:0">
+        <p class="eyebrow">Timeline</p>
+        <h2 style="font-size:22px;font-weight:600">{t(locale, "roadmapTitle")}</h2>
+        <p class="lede">{t(locale, "roadmapLede")}</p>
       </div>
 
       <ol class="roadmap-list">
         {
           roadmap.map((step, idx) => (
             <li class:list={["roadmap-step", { "roadmap-step--current": step.state === "current" }]} data-reveal style={`--stagger:${idx}`}>
-              <div class="now-card-top">
+              <div class="tile-top">
                 <span class="eyebrow">{step.period[locale]}</span>
-                <span class={`status-pill ${stateClass[step.state]}`}>{stateText[step.state][locale]}</span>
+                <span class={`status-text ${step.state === "current" ? "status-text--live" : ""}`}>{stateText[step.state][locale]}</span>
               </div>
               <h3>{step.title[locale]}</h3>
               <p>{step.detail[locale]}</p>

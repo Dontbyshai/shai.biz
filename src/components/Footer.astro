@@ -13,14 +13,13 @@ const { locale } = Astro.props
 ---
 
 <footer class="footer">
-  <div class="wrap footer-inner">
+  <div class="footer-inner">
     <div class="footer-brand">
       <a href={localizedPath(locale, "/")} aria-label="shai.biz">
-        <Logo size={24} />
+        <Logo size={22} />
       </a>
       <p class="footer-tag">{t(locale, "footerTag")}</p>
       <p class="footer-meta mono">
-        <span class="live-dot" aria-hidden="true"></span>
         <span>{SITE.coords} · {SITE.location[locale]}</span>
         <span aria-hidden="true">·</span>
         <span data-paris-time>--:-- CET</span>
@@ -55,9 +54,9 @@ const { locale } = Astro.props
     </div>
   </div>
 
-  <div class="wrap footer-bottom">
-    <p class="mono">© 2026 {SITE.author} ({SITE.handle})</p>
-    <p class="mono">SHAI COMPANY FRANCE SASU</p>
+  <div class="footer-bottom mono">
+    <p>© 2026 {SITE.author} ({SITE.handle})</p>
+    <p>SHAI COMPANY FRANCE SASU</p>
   </div>
 
   <canvas class="footer-band" data-dome aria-hidden="true"></canvas>

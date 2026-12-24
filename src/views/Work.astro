@@ -27,9 +27,9 @@ const totalCount = apps.length + curatedRepos.length
 ---
 
 <Base locale={locale} path="/work/" title={t(locale, "workTitle")} description={t(locale, "workLede")}>
-  <div class="wrap page">
+  <div class="page">
     <header class="page-head">
-      <p class="eyebrow">02 · {t(locale, "work")}</p>
+      <p class="eyebrow">shai.biz / {t(locale, "work").toLowerCase()}</p>
       <h1>{t(locale, "workTitle")}</h1>
       <p class="lede">{t(locale, "workLede")}</p>
     </header>
@@ -65,17 +65,17 @@ const totalCount = apps.length + curatedRepos.length
           const cats = [app.category]
           if (app.category === "in-dev") cats.push("ndf")
           return (
-            <article class="app-card" data-cats={cats.join(" ")} data-reveal style={`--stagger:${idx % 4}`}>
+            <article class="app-card" data-cats={cats.join(" ")} data-reveal style={`--stagger:${idx % 6}`}>
               <div class="app-card-head">
                 {app.icon ? (
-                  <img class="app-icon" src={app.icon} alt="" width="48" height="48" loading="lazy" />
+                  <img class="app-icon" src={app.icon} alt="" width="42" height="42" loading="lazy" />
                 ) : (
                   <span class="app-icon-ph" aria-hidden="true">{app.name.slice(0, 2).toUpperCase()}</span>
                 )}
                 <div class="app-head-meta">
                   <div class="app-title-row">
                     <h3>{app.name}</h3>
-                    <span class={`status-pill status-pill--${app.status}`}>{app.statusLabel[locale]}</span>
+                    <span class={`status-text status-text--${app.status}`}>{app.statusLabel[locale]}</span>
                   </div>
                   <p class="app-entity">{app.entity[locale]}</p>
                 </div>
@@ -101,17 +101,17 @@ const totalCount = apps.length + curatedRepos.length
 
       {
         curatedRepos.map((repo, idx) => (
-          <article class="app-card" data-cats="open-source" data-reveal style={`--stagger:${idx % 4}`}>
+          <article class="app-card" data-cats="open-source" data-reveal style={`--stagger:${idx % 6}`}>
             <div class="app-card-head">
               {repo.image ? (
-                <img class="app-icon" src={repo.image} alt="" width="48" height="48" loading="lazy" />
+                <img class="app-icon" src={repo.image} alt="" width="42" height="42" loading="lazy" />
               ) : (
                 <span class="app-icon-ph" aria-hidden="true">{repo.name.slice(0, 2).toUpperCase()}</span>
               )}
               <div class="app-head-meta">
                 <div class="app-title-row">
                   <h3>{repo.name}</h3>
-                  <span class="status-pill status-pill--live">{statusLabel[repo.status][locale]}</span>
+                  <span class="status-text status-text--live">{statusLabel[repo.status][locale]}</span>
                 </div>
                 <p class="app-entity">{repo.repo}</p>
               </div>
@@ -133,57 +133,56 @@ const totalCount = apps.length + curatedRepos.length
       }
     </div>
 
-    <section class="section" style="padding-bottom:0;border-bottom:0">
-      <div class="section-head" data-reveal>
-        <div class="section-head-copy">
+    <div class="gh-panel" data-reveal>
+      <div class="tile-top">
+        <div>
           <p class="eyebrow">GitHub live · @Dontbyshai</p>
-          <h2>{locale === "fr" ? "Dépôts publics & contributions" : "Public repos & contributions"}</h2>
-          <p class="section-sub">{t(locale, "githubLede")}</p>
+          <h2 style="font-size:20px;font-weight:600;margin-top:4px">
+            {locale === "fr" ? "Dépôts publics & contributions" : "Public repos & contributions"}
+          </h2>
         </div>
         <a class="btn btn--ghost btn--sm" href="https://github.com/Dontbyshai" rel="noopener">GitHub ↗</a>
       </div>
 
-      <div class="gh-panel" data-reveal>
-        <dl class="gh-stats">
-          <div>
-            <dt>{t(locale, "reposPublic")}</dt>
-            <dd data-gh-repos>{profile.publicRepos}</dd>
-          </div>
-          <div>
-            <dt>{t(locale, "contributions12m")}</dt>
-            <dd>{contrib.total.toLocaleString(tag)}</dd>
-          </div>
-          <div>
-            <dt>{t(locale, "followers")}</dt>
-            <dd data-gh-followers>{profile.followers}</dd>
-          </div>
-          <div>
-            <dt>Handle</dt>
-            <dd>@Dontbyshai</dd>
-          </div>
-        </dl>
+      <dl class="gh-stats">
+        <div>
+          <dt>{t(locale, "reposPublic")}</dt>
+          <dd data-gh-repos>{profile.publicRepos}</dd>
+        </div>
+        <div>
+          <dt>{t(locale, "contributions12m")}</dt>
+          <dd>{contrib.total.toLocaleString(tag)}</dd>
+        </div>
+        <div>
+          <dt>{t(locale, "followers")}</dt>
+          <dd data-gh-followers>{profile.followers}</dd>
+        </div>
+        <div>
+          <dt>Handle</dt>
+          <dd>@Dontbyshai</dd>
+        </div>
+      </dl>
 
-        <Contributions locale={locale} />
+      <Contributions locale={locale} />
 
-        <ul class="repo-list" data-gh-repo-list>
-          {
-            publicRepos.map((r) => (
-              <li>
-                <a href={r.htmlUrl} rel="noopener">
-                  <time datetime={r.updatedAt.slice(0, 10)}>{r.updatedAt.slice(0, 10)}</time>
-                  <div>
-                    <h3>{r.name}</h3>
-                    {r.description && <p>{r.description}</p>}
-                  </div>
-                  <span class="meta">{r.language ?? "—"}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-        <p class="gh-source" data-gh-source></p>
-      </div>
-    </section>
+      <ul class="repo-list" data-gh-repo-list>
+        {
+          publicRepos.map((r) => (
+            <li>
+              <a href={r.htmlUrl} rel="noopener">
+                <time datetime={r.updatedAt.slice(0, 10)}>{r.updatedAt.slice(0, 10)}</time>
+                <div>
+                  <h3>{r.name}</h3>
+                  {r.description && <p>{r.description}</p>}
+                </div>
+                <span class="meta">{r.language ?? "—"}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="gh-source" data-gh-source></p>
+    </div>
   </div>
 </Base>
 

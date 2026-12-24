@@ -1,0 +1,75 @@
+---
+import Logo from "@/components/Logo.astro"
+import type { Locale } from "@/data/types"
+import { t } from "@/i18n/ui"
+import { localizedPath } from "@/lib/paths"
+
+interface Props {
+  locale: Locale
+  path: string
+  frOnly?: boolean
+}
+const { locale, path, frOnly = false } = Astro.props
+const here = localizedPath(locale, path)
+const items = [
+  { href: localizedPath(locale, "/"), label: t(locale, "home"), exact: true },
+  { href: localizedPath(locale, "/work/"), label: t(locale, "work") },
+  { href: localizedPath(locale, "/plan/"), label: t(locale, "plan") },
+  { href: localizedPath(locale, "/blog/"), label: t(locale, "blog") },
+  { href: localizedPath(locale, "/about/"), label: t(locale, "about") },
+  ...(locale === "fr" ? [{ href: "/mail/", label: t(locale, "mail") }] : []),
+]
+---
+
+<aside class="side">
+  <div class="side-inner">
+    <a class="brand-link" href={localizedPath(locale, "/")} aria-label="shai.biz">
+      <Logo size={26} />
+    </a>
+
+    <nav class="side-nav" aria-label={t(locale, "nav")}>
+      <ul>
+        {
+          items.map((item) => {
+            const active = item.exact ? here === item.href : here === item.href || here.startsWith(item.href)
+            return (
+              <li>
+                <a href={item.href} aria-current={active ? "page" : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            )
+          })
+        }
+      </ul>
+    </nav>
+
+    <div class="side-meta mono">
+      <p>45.77° N · 2.96° E</p>
+      <p>Puy-de-Dôme (63)</p>
+    </div>
+
+    <div class="side-tools">
+      <div class="lang-switch" role="group" aria-label="Langue">
+        <a class:list={{ "is-active": locale === "fr" }} href={frOnly ? "/" : localizedPath("fr", path)} hreflang="fr" lang="fr">FR</a>
+        <a class:list={{ "is-active": locale === "en" }} href={frOnly ? "/en/" : localizedPath("en", path)} hreflang="en" lang="en">EN</a>
+      </div>
+
+      <button
+        type="button"
+        class="icon-btn theme-btn"
+        data-theme-toggle
+        aria-label={t(locale, "themeToggle")}
+        title={t(locale, "themeToggle")}
+      >
+        <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</aside>

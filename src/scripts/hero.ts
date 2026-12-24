@@ -1,5 +1,5 @@
 // Interactive Chaîne des Puys / Puy-de-Dôme Bayer 4×4 dither scene
-// Runs cleanly on every device (including headless/no-WebGL) at 60 fps
+// Pure crisp white / cool slate / cobalt in light mode, carbon black in dark mode
 
 const BAYER4 = [
   0, 8, 2, 10,
@@ -9,43 +9,38 @@ const BAYER4 = [
 ].map((v) => (v + 0.5) / 16)
 
 function ridgeProfile(x: number, t: number): [number, number, number, number] {
-  // x in [0, 1] across the canvas
-  // 4 layered volcanic ridges of the Chaîne des Puys, with Puy de Dôme prominent at x ~ 0.58
+  // Puy de Dôme positioned at x ~ 0.34 so the summit stands clean on the left while bio sits bottom-right
   const puyDome =
-    0.34 * Math.exp(-Math.pow((x - 0.58) / 0.145, 2)) +
-    0.055 * Math.exp(-Math.pow((x - 0.58) / 0.032, 2)) // antenna/summit silhouette
-  const puyPariou = 0.21 * Math.exp(-Math.pow((x - 0.28) / 0.11, 2)) - 0.03 * Math.exp(-Math.pow((x - 0.28) / 0.03, 2))
-  const puyCome = 0.18 * Math.exp(-Math.pow((x - 0.84) / 0.12, 2))
+    0.36 * Math.exp(-Math.pow((x - 0.34) / 0.135, 2)) +
+    0.065 * Math.exp(-Math.pow((x - 0.34) / 0.026, 2))
+  const puyPariou = 0.22 * Math.exp(-Math.pow((x - 0.14) / 0.10, 2)) - 0.03 * Math.exp(-Math.pow((x - 0.14) / 0.028, 2))
+  const puyCome = 0.21 * Math.exp(-Math.pow((x - 0.64) / 0.12, 2))
+  const puyRight = 0.17 * Math.exp(-Math.pow((x - 0.88) / 0.11, 2))
 
-  // Far ridge (misty horizon)
   const r0 =
-    0.34 +
-    0.16 * Math.exp(-Math.pow((x - 0.16) / 0.16, 2)) +
-    0.20 * Math.exp(-Math.pow((x - 0.44) / 0.18, 2)) +
-    0.17 * Math.exp(-Math.pow((x - 0.76) / 0.15, 2)) +
+    0.36 +
+    0.16 * Math.exp(-Math.pow((x - 0.22) / 0.16, 2)) +
+    0.20 * Math.exp(-Math.pow((x - 0.54) / 0.18, 2)) +
+    0.17 * Math.exp(-Math.pow((x - 0.82) / 0.15, 2)) +
     0.014 * Math.sin(x * 11 + t * 0.25)
 
-  // Mid-far ridge (Pariou + Come)
   const r1 =
     0.26 +
     puyPariou +
     puyCome +
-    0.025 * Math.sin(x * 8.5 - t * 0.18) +
-    0.012 * Math.cos(x * 19 + 1.2)
+    puyRight +
+    0.022 * Math.sin(x * 8.5 - t * 0.18)
 
-  // Main ridge (Puy de Dôme)
   const r2 =
-    0.19 +
+    0.18 +
     puyDome +
-    0.09 * Math.exp(-Math.pow((x - 0.18) / 0.13, 2)) +
-    0.08 * Math.exp(-Math.pow((x - 0.88) / 0.14, 2)) +
+    0.10 * Math.exp(-Math.pow((x - 0.72) / 0.15, 2)) +
     0.010 * Math.sin(x * 14 + t * 0.14)
 
-  // Foreground volcanic slope
   const r3 =
-    0.11 +
-    0.08 * Math.exp(-Math.pow((x - 0.36) / 0.22, 2)) +
-    0.07 * Math.exp(-Math.pow((x - 0.74) / 0.2, 2)) +
+    0.10 +
+    0.08 * Math.exp(-Math.pow((x - 0.26) / 0.22, 2)) +
+    0.07 * Math.exp(-Math.pow((x - 0.76) / 0.2, 2)) +
     0.008 * Math.sin(x * 9 - t * 0.1)
 
   return [r0, r1, r2, r3]
@@ -53,29 +48,29 @@ function ridgeProfile(x: number, t: number): [number, number, number, number] {
 
 interface Palette {
   bg: [number, number, number]
-  ink: [number, number, number]
-  mid: [number, number, number]
-  accent: [number, number, number]
   wash: [number, number, number]
+  mid: [number, number, number]
+  ink: [number, number, number]
+  accent: [number, number, number]
 }
 
 function getPalette(): Palette {
   const dark = document.documentElement.dataset.theme === "dark"
   if (dark) {
     return {
-      bg: [14, 16, 21],       // #0e1015
-      wash: [24, 28, 38],     // #181c26
-      mid: [72, 82, 102],     // #485266
-      ink: [226, 232, 240],   // #e2e8f0
-      accent: [96, 165, 250], // #60a5fa
+      bg: [17, 20, 29],        // #11141d
+      wash: [28, 35, 51],      // #1c2333
+      mid: [71, 85, 105],      // #475569
+      ink: [226, 232, 240],    // #e2e8f0
+      accent: [96, 165, 250],  // #60a5fa
     }
   }
   return {
-    bg: [250, 250, 247],      // #fafaf7
-    wash: [236, 235, 229],    // #ecebe5
-    mid: [110, 118, 134],     // #6e7686
-    ink: [15, 18, 24],        // #0f1218
-    accent: [29, 78, 216],    // #1d4ed8
+    bg: [255, 255, 255],       // #ffffff (pure white!)
+    wash: [226, 232, 240],     // #e2e8f0 (cool slate)
+    mid: [100, 116, 139],      // #64748b
+    ink: [10, 12, 16],         // #0a0c10
+    accent: [29, 78, 216],     // #1d4ed8 (cobalt)
   }
 }
 
@@ -93,13 +88,12 @@ export function mountHero(canvas: HTMLCanvasElement) {
   let visible = true
   let raf = 0
   const start = performance.now()
-
-  const pointer = { x: 0.58, y: 0.42, tx: 0.58, ty: 0.42, active: 0, tActive: 0 }
+  const pointer = { x: 0.34, y: 0.38, tx: 0.34, ty: 0.38, active: 0, tActive: 0 }
 
   const resize = () => {
     const r = canvas.getBoundingClientRect()
-    w = Math.max(60, Math.min(340, Math.ceil(r.width / CELL)))
-    h = Math.max(48, Math.min(260, Math.ceil(r.height / CELL)))
+    w = Math.max(80, Math.min(380, Math.ceil(r.width / CELL)))
+    h = Math.max(60, Math.min(260, Math.ceil(r.height / CELL)))
     canvas.width = w
     canvas.height = h
     imgData = ctx.createImageData(w, h)
@@ -117,8 +111,8 @@ export function mountHero(canvas: HTMLCanvasElement) {
     pointer.tActive = 1
     if (altEl) {
       const [, , r2] = ridgeProfile(pointer.tx, 0)
-      const meters = Math.round(780 + Math.min(1, r2 / 0.59) * 685)
-      const nearPeak = Math.abs(pointer.tx - 0.58) < 0.09
+      const meters = Math.round(780 + Math.min(1, r2 / 0.6) * 685)
+      const nearPeak = Math.abs(pointer.tx - 0.34) < 0.09
       altEl.textContent = nearPeak ? "1 465 m · Puy de Dôme" : `${meters.toLocaleString("fr-FR")} m · Chaîne des Puys`
     }
     if (reduce) draw(performance.now())
@@ -136,7 +130,7 @@ export function mountHero(canvas: HTMLCanvasElement) {
 
   function draw(now: number) {
     const t = reduce ? 4.2 : (now - start) / 1000
-    const intro = reduce ? 1 : Math.min(1, t / 1.1)
+    const intro = reduce ? 1 : Math.min(1, t / 0.9)
     const easedIntro = 1 - Math.pow(1 - intro, 3)
 
     pointer.x += (pointer.tx - pointer.x) * 0.1
@@ -148,7 +142,6 @@ export function mountHero(canvas: HTMLCanvasElement) {
     const pxOffset = (pointer.x - 0.5) * 0.035 * pointer.active
     const pyOffset = (pointer.y - 0.5) * 0.02 * pointer.active
 
-    // Precompute ridge heights per column for speed
     const r0Arr = new Float32Array(w)
     const r1Arr = new Float32Array(w)
     const r2Arr = new Float32Array(w)
@@ -167,8 +160,8 @@ export function mountHero(canvas: HTMLCanvasElement) {
     }
 
     for (let y = 0; y < h; y++) {
-      const ny = 1 - y / (h - 1) // 0 at bottom, 1 at top
-      const pyDist = (y / h - pointer.y)
+      const ny = 1 - y / (h - 1)
+      const pyDist = y / h - pointer.y
       const by = (y & 3) << 2
 
       for (let x = 0; x < w; x++) {
@@ -183,62 +176,48 @@ export function mountHero(canvas: HTMLCanvasElement) {
         const r2 = r2Arr[x]!
         const r3 = r3Arr[x]!
 
-        // Topographic field & subtle sky grid
         let col = bg
 
         if (ny < r3) {
-          // Foreground darkest ridge with fine contour steps
           const depth = (r3 - ny) / Math.max(0.05, r3)
           const contour = Math.abs(((ny * 26) % 1) - 0.5) < 0.06
           const shade = 0.62 + depth * 0.34 - lamp * 0.22
-          if (contour && lamp > 0.16) {
-            col = accent
-          } else {
-            col = shade > bayer ? ink : mid
-          }
+          col = contour && lamp > 0.16 ? accent : shade > bayer ? ink : mid
         } else if (ny < r2) {
-          // Puy de Dôme main ridge — crisp cobalt crest + ink Bayer dither body
           const distFromCrest = r2 - ny
-          const isCrest = distFromCrest < 0.016
+          const isCrest = distFromCrest < 0.018
           const contour = Math.abs(((ny * 22 + nx * 0.8) % 1) - 0.5) < 0.055
-          const shade = Math.min(0.95, 0.32 + distFromCrest * 1.9 + lamp * 0.18)
+          const shade = Math.min(0.95, 0.3 + distFromCrest * 1.9 + lamp * 0.18)
           if (isCrest) {
-            col = (0.72 + lamp * 0.28) > bayer ? accent : ink
+            col = 0.75 + lamp * 0.25 > bayer ? accent : ink
           } else if (contour) {
-            col = (0.45 + lamp * 0.5) > bayer ? accent : wash
+            col = 0.45 + lamp * 0.5 > bayer ? accent : wash
           } else {
             col = shade > bayer ? (lamp > 0.28 && bayer > 0.45 ? accent : ink) : wash
           }
         } else if (ny < r1) {
-          // Mid-far ridge (Pariou & Côme)
           const distFromCrest = r1 - ny
-          const shade = Math.min(0.8, 0.16 + distFromCrest * 1.5 + lamp * 0.16)
-          if (distFromCrest < 0.012) {
-            col = 0.65 > bayer ? mid : bg
-          } else {
-            col = shade > bayer ? (lamp > 0.38 ? accent : mid) : bg
-          }
+          const shade = Math.min(0.75, 0.16 + distFromCrest * 1.4 + lamp * 0.16)
+          col = distFromCrest < 0.012 ? (0.65 > bayer ? mid : bg) : shade > bayer ? (lamp > 0.38 ? accent : mid) : bg
         } else if (ny < r0) {
-          // Far horizon ridge
           const distFromCrest = r0 - ny
-          const shade = Math.min(0.45, 0.08 + distFromCrest * 0.9 + lamp * 0.12)
+          const shade = Math.min(0.45, 0.08 + distFromCrest * 0.85 + lamp * 0.12)
           col = shade > bayer ? wash : bg
         } else {
-          // Sky: subtle topo grid + soft pointer halo + tiny altitude stars/beacon near Puy de Dôme
-          const gridX = (x % 24) === 0
-          const gridY = (y % 24) === 0
-          const beaconDx = nx - (0.58 - pxOffset * 1.25)
+          const gridX = x % 22 === 0
+          const gridY = y % 22 === 0
+          const beaconDx = nx - (0.34 - pxOffset * 1.25)
           const beaconDy = ny - (r2 + 0.045)
           const beacon = Math.exp(-(beaconDx * beaconDx * 420 + beaconDy * beaconDy * 420))
           const pulse = 0.65 + 0.35 * Math.sin(t * 2.2)
           if (beacon * pulse > bayer * 0.85) {
             col = accent
-          } else if (lamp * 0.32 > bayer) {
+          } else if (lamp * 0.34 > bayer) {
             col = accent
-          } else if ((gridX && gridY) && 0.5 > bayer) {
+          } else if (gridX && gridY && 0.55 > bayer) {
             col = mid
-          } else if (ny < r0 + 0.14) {
-            const mist = (1 - (ny - r0) / 0.14) * 0.14
+          } else if (ny < r0 + 0.15) {
+            const mist = (1 - (ny - r0) / 0.15) * 0.16
             col = mist > bayer ? wash : bg
           }
         }
