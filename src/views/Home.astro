@@ -146,13 +146,13 @@ const statusLabels =
       <Contributions locale={locale} />
     </section>
 
-    <!-- 7. CHAÎNE DES PUYS TOPO MAP (origin/main Topo, recolorée neutre, sans coordonnées GPS) -->
-    <section class="tile topo-map-tile" data-reveal style="--stagger:6" aria-label={t(locale, "mapCaption")}>
-      <Topo />
+    <!-- 7. CARTE PIXEL LANDOGNE & LES PUYS (même style Bayer que la bannière) -->
+    <section class="tile topo-map-tile" data-reveal style="--stagger:6" aria-label="Landogne">
+      <Topo locale={locale} />
       <div class="topo-label">
-        <p class="mono">{locale === "fr" ? "Auvergne · Puy-de-Dôme" : "Auvergne · Puy-de-Dôme, France"}</p>
-        <p class="topo-name">{t(locale, "mapCaption")}</p>
-        <p class="topo-text">{t(locale, "puysText")}</p>
+        <p class="mono">{locale === "fr" ? "Combrailles · Puy-de-Dôme" : "Combrailles · Puy-de-Dôme, France"}</p>
+        <p class="topo-name">Landogne</p>
+        <p class="topo-text">{locale === "fr" ? "Mon village dans les Combrailles, face aux volcans de la Chaîne des Puys." : "My village in the Combrailles, facing the Chaîne des Puys volcanoes."}</p>
       </div>
     </section>
 

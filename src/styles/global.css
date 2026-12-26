@@ -2761,3 +2761,14 @@ a.tile:hover .go {
 
 .topo-map-tile { background: var(--topo-bg) !important; }
 .topo-map-tile .topo-map { background: var(--topo-bg) !important; }
+
+/* V10 — carte pixel Landogne : halo des libellés assorti au fond de la bannière */
+:root, :root[data-theme="light"] { --topo-halo: rgba(255, 255, 255, 0.92); }
+:root[data-theme="dark"] { --topo-halo: rgba(17, 20, 29, 0.92); }
+.topo-map-tile { background: #ffffff !important; }
+:root[data-theme="dark"] .topo-map-tile { background: #11141d !important; }
+
+/* V10 — le sous-texte Landogne reste visible sur mobile */
+@container main (max-width: 739px) {
+  .topo-map-tile .topo-text { display: block; }
+}
