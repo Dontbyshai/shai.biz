@@ -35,6 +35,9 @@ const expected: Record<string, string | null> = {
   "fuel-tracker-app-store": "2026-11-19",
   "shaicompany-domaine": "2026-11-30",
   "shai-biz-mail": "2026-11-30",
+  "nsi-refont": "2026-12-14",
+  kubeplaza: "2026-12-22",
+  "fin-decembre-2026": "2026-12-24",
 }
 
 const banned = [

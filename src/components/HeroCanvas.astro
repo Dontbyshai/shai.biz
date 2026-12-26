@@ -1,0 +1,20 @@
+---
+interface Props {
+  locale: "fr" | "en"
+}
+const { locale } = Astro.props
+---
+
+<div class="hero-stage" data-hero>
+  <canvas class="hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
+  <div class="hero-stage-bar mono">
+    <span data-hero-alt>1 465 m · Puy de Dôme</span>
+    <span class="hero-stage-hint">{locale === "fr" ? "Survolez le relief" : "Hover the ridge"}</span>
+  </div>
+</div>
+
+<script>
+  import { mountHero } from "@/scripts/hero"
+  const canvas = document.querySelector<HTMLCanvasElement>("[data-hero-canvas]")
+  if (canvas) mountHero(canvas)
+</script>

@@ -87,3 +87,33 @@ export async function mailRefused(p: { to: string; address: string }) {
 export async function mailAdminNotice(subject: string, text: string) {
   await send(config.notify.adminEmail, subject, layout(subject, `<p style="font-size:15px;white-space:pre-wrap">${esc(text)}</p>`), text)
 }
+
+export async function mailAdminSubdomainRequest(p: {
+  host: string
+  type: string
+  target: string
+  description: string
+  contact: string
+}) {
+  const subject = `[shai.biz] Demande de sous-domaine : ${p.host}`
+  const text = [
+    `Nouvelle demande de sous-domaine sur shai.biz :`,
+    ``,
+    `Sous-domaine : ${p.host}`,
+    `Type : ${p.type}`,
+    `Cible : ${p.target}`,
+    `Contact : ${p.contact}`,
+    ``,
+    `Description :`,
+    p.description,
+  ].join("\n")
+  const html = `<p>Nouvelle demande de sous-domaine sur <strong>shai.biz</strong> :</p>
+<ul>
+  <li><strong>Sous-domaine :</strong> ${esc(p.host)}</li>
+  <li><strong>Type :</strong> ${esc(p.type)}</li>
+  <li><strong>Cible :</strong> ${esc(p.target)}</li>
+  <li><strong>Contact :</strong> ${esc(p.contact)}</li>
+</ul>
+<p><strong>Description :</strong><br/>${esc(p.description).replace(/\n/g, "<br/>")}</p>`
+  await sendMail({ to: config.adminEmail, subject, text, html, replyTo: p.contact })
+}

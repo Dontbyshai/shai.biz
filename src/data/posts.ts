@@ -196,7 +196,7 @@ export const posts: Post[] = [
       fr: [
         "Le 27 novembre 2025, je crée le dépôt NotiaNote. L'idée : réunir notes, emploi du temps et devoirs dans une appli plus agréable que ce qu'on utilise au lycée, une alternative à ÉcoleDirecte.",
         "La partie web est en JavaScript, avec un petit serveur Node qui sert de passerelle vers les plateformes scolaires. Quatre jours plus tard, je sors la [[notianote-v1|v1.0.0]].",
-        "C'est devenu mon projet principal : il a maintenant son site, [notianote.fr](https://notianote.fr), et une appli iOS et Android.",
+        "C'est devenu mon projet principal : il a maintenant son site, [notianote.fr](https://notianote.fr), et une appli iPhone, Android et web.",
       ],
       en: [
         "On 27 November 2025 I created the NotiaNote repo. The idea: bring grades, timetable and homework together in an app that's nicer than what we use at school, an alternative to ÉcoleDirecte.",
@@ -313,14 +313,14 @@ export const posts: Post[] = [
         "Le site est en React 19 et TypeScript avec Vite. Les animations passent par Framer Motion, le fond dégradé par ShaderGradient, et la 3D par React Three Fiber.",
         "Les mises à jour :",
         "- 10 août : pages IA, Web3 et Investissement.\n- 30 août : v1.1, le site devient vraiment lisible sur mobile.\n- 9 octobre : pages légales de Fuel Tracker.\n- 13 novembre : politique de confidentialité complète de Fuel Tracker.",
-        "Le site est en ligne sur [shaicompany.com](https://shaicompany.com). Le 30 novembre 2026, il a quitté shaiscompany.com, qui redirige maintenant vers le nouveau nom. Le site est en refonte pour l'instant. Pour savoir quelle société porte quel projet, j'ai fait la page [Plan](/plan/).",
+        "Le site est en ligne sur [shaicompany.com](https://shaicompany.com). Le 30 novembre 2026, il a quitté shaiscompany.com, qui redirige maintenant vers le nouveau nom. Fin décembre 2026, shaicompany.com affiche encore une page de reconstruction. Shai Company y est présenté comme nom commercial, et le pied de page indique SHAI COMPANY FRANCE SASU. Pour savoir qui porte quel projet, j'ai fait la page [Plan](/plan/).",
       ],
       en: [
         "Shaï Company is the name I ship my apps under. The showcase site repo, Shai-company-website, was created on 1 February 2026, and the clean code landed on the night of 2 to 3 August.",
         "The site is React 19 and TypeScript with Vite. Animations use Framer Motion, the gradient background uses ShaderGradient, and the 3D uses React Three Fiber.",
         "Updates:",
         "- 10 August: AI, Web3 and Investment pages.\n- 30 August: v1.1, the site becomes properly readable on mobile.\n- 9 October: Fuel Tracker legal pages.\n- 13 November: Fuel Tracker's full privacy policy.",
-        "The site is live at [shaicompany.com](https://shaicompany.com). On 30 November 2026 it left shaiscompany.com, which now redirects to the new name. The site is being redesigned for now. To see which company runs which project, I made the [Map](/plan/) page.",
+        "The site is live at [shaicompany.com](https://shaicompany.com). On 30 November 2026 it left shaiscompany.com, which now redirects to the new name. In late December 2026, shaicompany.com still shows a rebuilding page. Shai Company is presented there as a trade name, and the footer reads SHAI COMPANY FRANCE SASU. To see who runs which project, I made the [Map](/plan/) page.",
       ],
     },
   },
@@ -345,13 +345,13 @@ export const posts: Post[] = [
     image: notianoteNotes,
     paragraphs: {
       fr: [
-        "Le 3 mars 2026, NotiaNote sort sur l'App Store français. Elle est gratuite, rangée dans Éducation, et tourne à partir d'iOS 15.1. La version Android arrive sur le Play Store début décembre 2026.",
+        "Le 3 mars 2026, NotiaNote sort sur l'App Store français. Elle est gratuite, rangée dans Éducation, et tourne à partir d'iOS 15.1. Fin décembre 2026, [notianote.fr](https://notianote.fr) présente l'appli sur iPhone, Android et le web.",
         "Le principe ne change pas : on connecte son compte scolaire, et on retrouve au même endroit les notes, l'emploi du temps et les devoirs. L'écran d'accueil résume la journée : moyenne, devoirs, cours et messages.",
         "Depuis, l'appli continue d'avancer : la [[notianote-uca|connexion à l'UCA]] en septembre, puis la [[notianote-2-7-2|2.7.2]] en octobre. Mi-novembre 2026, elle a une note de 4,5 sur 5 sur l'App Store, avec 16 avis.",
         "Je n'ai pas de chiffres à montrer, mais depuis la rentrée, l'appli grandit fort. Et son IA, [[notianote-ia|Notia]], est revenue le 18 novembre, refaite de zéro.",
       ],
       en: [
-        "On 3 March 2026 NotiaNote went live on the French App Store. It's free, listed under Education, and runs on iOS 15.1 and later. The Android version is coming to the Play Store in early December 2026.",
+        "On 3 March 2026 NotiaNote went live on the French App Store. It's free, listed under Education, and runs on iOS 15.1 and later. In late December 2026, [notianote.fr](https://notianote.fr) lists the app on iPhone, Android and the web.",
         "The idea stays the same: you connect your school account and find your grades, timetable and homework in one place. The home screen sums up the day: average, homework, classes and messages.",
         "Since then the app has kept moving: the [[notianote-uca|UCA sign-in]] in September, then [[notianote-2-7-2|2.7.2]] in October. In mid-November 2026 it's rated 4.5 out of 5 on the App Store, from 16 ratings.",
         "I don't have numbers to show, but since the start of the school year the app has been growing fast. And its AI, [[notianote-ia|Notia]], came back on 18 November, rebuilt from scratch.",
@@ -576,11 +576,11 @@ export const posts: Post[] = [
     paragraphs: {
       fr: [
         "Le dépôt shai.biz est créé le 17 août 2026, et la première version arrive le lendemain : accueil, blog, projets et page à propos.",
-        "En novembre 2026, je commence à le réécrire entièrement. Cette refonte est encore en développement, elle n'est pas en ligne. C'est toujours de l'Astro en TypeScript, et tout le reste est neuf : l'accueil en tuiles, la carte de la Chaîne des Puys, le calendrier de contributions GitHub récupéré au moment du build, le thème clair et sombre, la version anglaise, et la page [Plan](/plan/).",
+        "En novembre 2026, je l'ai réécrit une première fois. Fin décembre, je le refais encore : même Astro, mais le style du nouveau site Shai Company, et les chiffres GitHub qui se mettent à jour à l'ouverture de la page, plus seulement au moment du build. La page [Plan](/plan/) suit le nom commercial, SHAI COMPANY FRANCE SASU, Bitixe OÜ et NDF.",
       ],
       en: [
         "The shai.biz repo was created on 17 August 2026, and the first version landed the next day: home, blog, projects and an about page.",
-        "In November 2026 I started rewriting it completely. The redesign is still in development and isn't live. It's still Astro in TypeScript, and everything else is new: the tiled home page, the Chaîne des Puys map, the GitHub contributions calendar fetched at build time, light and dark themes, the English version, and the [Map](/plan/) page.",
+        "In November 2026 I rewrote it once. In late December I am doing it again: still Astro, but in the new Shai Company style, with GitHub figures that refresh when the page opens, not only at build time. The [Map](/plan/) page follows the trade name, SHAI COMPANY FRANCE SASU, Bitixe OÜ and NDF.",
       ],
     },
   },
@@ -813,8 +813,8 @@ export const posts: Post[] = [
     date: "2026-10-29",
     title: { fr: "Bitixe, ma plateforme de trading", en: "Bitixe, my trading platform" },
     description: {
-      fr: "Commencée le 28 octobre 2026, plus de 60 versions en deux semaines. Ouverture le 8 décembre, prévue sur BNB Smart Chain.",
-      en: "Started on 28 October 2026, more than 60 versions in two weeks. Launching on 8 December, planned on BNB Smart Chain.",
+      fr: "Commencée le 28 octobre 2026. Au 24 décembre, bitixe.com affiche encore coming soon.",
+      en: "Started on 28 October 2026. As of 24 December, bitixe.com still says coming soon.",
     },
     links: [
       {
@@ -829,14 +829,14 @@ export const posts: Post[] = [
         "Le serveur est en Python (Flask, SQLite, waitress, derrière Nginx), et l'interface en JavaScript, HTML et CSS. Le compte se crée avec Google, Apple ou un e-mail, et c'est un portefeuille non custodial : les fonds restent à l'utilisateur.",
         "## Deux semaines de versions",
         "- 29 octobre, v0.9.0-beta : nouvel accueil et première bêta. Le soir même, v0.10 et v0.11 : connexion des portefeuilles (EIP-6963, WalletConnect), copy trading avec page détail, parrainage, classement, prix de liquidation estimé.\n- 30 octobre, de la v0.11.5 à la v0.12.28 : graphiques avec les positions, portefeuille complet, compte Bitixe avec portefeuille intégré, achat par carte ou virement, échanges entre réseaux, et les actions, matières premières et obligations en plus des cryptos.\n- 2 et 3 novembre : nouvelle page d'accueil, l'appli passe sur app.bitixe.com, et des tests de frais de réseau offerts sur le réseau de test.\n- 11 novembre, v0.13 : TP/SL simplifiés, gain estimé, partage d'un trade avec une carte de résultat, appli installable sur le téléphone.",
-        "Pour l'instant, le site est fermé au public : [bitixe.com](https://bitixe.com) affiche un compte à rebours jusqu'au lancement, le 8 décembre 2026. La date est confirmée, et le lancement est prévu sur BNB Smart Chain. Il est né juste après [[kairo|Kairo]], mais le moteur Kairo n'est pas dedans.",
+        "Le 8 décembre 2026 était la date affichée pour l'ouverture. Au 24 décembre, [bitixe.com](https://bitixe.com) montre encore « Coming soon » : le site public n'est pas ouvert. Bitixe OÜ, la société estonienne qui doit porter Bitixe, est toujours en cours de création. Il est né juste après [[kairo|Kairo]], mais le moteur Kairo n'est pas dedans.",
       ],
       en: [
         "On the morning of 28 October 2026 I started a new project, first called Essaim. A little over an hour later I renamed it Bitixe. The idea: make crypto trading simple, in French.",
         "The server is Python (Flask, SQLite, waitress, behind Nginx), and the interface is JavaScript, HTML and CSS. You sign up with Google, Apple or an email, and it's a non-custodial wallet: the funds stay with the user.",
         "## Two weeks of versions",
         "- 29 October, v0.9.0-beta: a new home page and the first beta. That same evening, v0.10 and v0.11: wallet connection (EIP-6963, WalletConnect), copy trading with a detail page, referrals, a leaderboard, estimated liquidation price.\n- 30 October, v0.11.5 to v0.12.28: charts showing positions, a full portfolio, a Bitixe account with a built-in wallet, buying by card or bank transfer, cross-chain swaps, and stocks, commodities and bonds on top of crypto.\n- 2 and 3 November: a new home page, the app moves to app.bitixe.com, and tests of sponsored network fees on the testnet.\n- 11 November, v0.13: simpler TP/SL, estimated profit, sharing a trade as a result card, an app you can install on your phone.",
-        "For now the site is closed to the public: [bitixe.com](https://bitixe.com) shows a countdown to the launch, on 8 December 2026. The date is confirmed, and the launch is planned on BNB Smart Chain. It was born right after [[kairo|Kairo]], but the Kairo engine isn't in it.",
+        "8 December 2026 was the date shown for the opening. As of 24 December, [bitixe.com](https://bitixe.com) still says “Coming soon”: the public site is not open. Bitixe OÜ, the Estonian company meant to run Bitixe, is still being incorporated. It was born right after [[kairo|Kairo]], but the Kairo engine isn't in it.",
       ],
     },
   },
@@ -961,13 +961,13 @@ export const posts: Post[] = [
         "Snowbound, c'est ma boutique de Noël éphémère, faite avec Shopify. Elle ouvre seulement pour les fêtes, puis elle disparaît. Et elle est ouverte : c'est sur [snowbound.fr](https://snowbound.fr).",
         "Le produit phare, c'est la guirlande lumineuse saule : une branche de saule couverte de petites LED blanc chaud, à poser au mur, au-dessus d'un lit, d'une cheminée ou d'un miroir. Il y a trois tailles : 72, 96 ou 144 LED.",
         "Autour, j'ai ajouté des petites décos à accrocher sur les branches : des mini boules dorées, des flocons en bois naturel et des mini pommes de pin.",
-        "Le premier produit est entré dans la boutique le 12 novembre 2026. C'est Shai Company France qui porte Snowbound (voir le [Plan](/plan/)).",
+        "Le premier produit est entré dans la boutique le 12 novembre 2026. Au 24 décembre, [snowbound.fr](https://snowbound.fr) est toujours ouvert.",
       ],
       en: [
         "Snowbound is my pop-up Christmas shop, built with Shopify. It opens only for the holidays, then it disappears. And it's open: it's at [snowbound.fr](https://snowbound.fr).",
         "The main product is the willow light garland: a willow branch covered in small warm-white LEDs, to put on a wall, above a bed, a fireplace or a mirror. It comes in three sizes: 72, 96 or 144 LEDs.",
         "Around it, I added small decorations to hang on the branches: mini gold baubles, natural wood snowflakes and mini pine cones.",
-        "The first product went into the shop on 12 November 2026. Snowbound is run by Shai Company France (see the [Map](/plan/)).",
+        "The first product went into the shop on 12 November 2026. As of 24 December, [snowbound.fr](https://snowbound.fr) is still open.",
       ],
     },
   },
@@ -1025,12 +1025,12 @@ export const posts: Post[] = [
     paragraphs: {
       fr: [
         "Le 30 novembre 2026, le site de Shaï Company passe sur [shaicompany.com](https://shaicompany.com). L'ancien nom, shaiscompany.com, redirige vers le nouveau, avec le même chemin. Les pages de confidentialité et les CGU restent accessibles.",
-        "Le site est en refonte complète pour l'instant, et la page d'accueil le dit. Je remettrai un vrai site plus tard.",
+        "Fin décembre 2026, shaicompany.com affiche toujours une page de reconstruction. Le contact indiqué est contact@shaicompany.com.",
         "J'avais déjà raconté cette vitrine dans l'article du [[shai-company|1er février]], et le petit outil qui la mettait à jour dans celui du [[shaiscompany-deploiement|2 novembre]].",
       ],
       en: [
         "On 30 November 2026, the Shaï Company site moved to [shaicompany.com](https://shaicompany.com). The old name, shaiscompany.com, redirects to the new one, keeping the same path. The privacy and terms pages stay available.",
-        "The site is being fully redesigned for now, and the home page says so. I'll put a real site back later.",
+        "In late December 2026, shaicompany.com still shows a rebuilding page. The contact listed is contact@shaicompany.com.",
         "I had already written about this showcase in the [[shai-company|1 February]] post, and about the little tool that updated it in the [[shaiscompany-deploiement|2 November]] one.",
       ],
     },
@@ -1059,6 +1059,79 @@ export const posts: Post[] = [
         "On 30 November 2026 I opened @shai.biz email addresses. If you want one, you request it at [shai.biz/mail](/mail/): you pick the name, you write in two lines why you want it, and I review every request myself.",
         "Once the address is activated, you read and send mail here on shai.biz, or in the mail app on your phone. There are no ads.",
         "To write to me, my contact address remains [hello@shai.biz](mailto:hello@shai.biz).",
+      ],
+    },
+  },
+  {
+    slug: "nsi-refont",
+    date: "2026-12-14",
+    title: { fr: "La refonte NSI est en ligne", en: "The NSI rewrite is live" },
+    description: {
+      fr: "La version 5 de NSI-refont est en ligne sur nsi.shai.biz : toutes les pages sont interactives.",
+      en: "Version 5 of NSI-refont is live at nsi.shai.biz: every page is interactive.",
+    },
+    links: [
+      { href: "https://nsi.shai.biz", label: { fr: "nsi.shai.biz", en: "nsi.shai.biz" } },
+      { href: "https://github.com/Dontbyshai/NSI-refont", label: { fr: "Dépôt GitHub", en: "GitHub repo" } },
+    ],
+    paragraphs: {
+      fr: [
+        "Le 14 décembre 2026, j’ouvre le dépôt NSI-refont. C’est la suite du travail de NSI, après le QCM de l’an dernier et Serpentix en novembre.",
+        "La version 5 est en ligne sur [nsi.shai.biz](https://nsi.shai.biz). Le README le dit : toutes les pages sont en ligne et interactives. Le 18 décembre, je pousse encore des mises à jour sur le dépôt.",
+      ],
+      en: [
+        "On 14 December 2026 I opened the NSI-refont repo. It follows the earlier NSI work, after last year’s quiz and Serpentix in November.",
+        "Version 5 is live at [nsi.shai.biz](https://nsi.shai.biz). The README says every page is live and interactive. On 18 December I pushed more updates to the repo.",
+      ],
+    },
+  },
+  {
+    slug: "kubeplaza",
+    date: "2026-12-22",
+    title: { fr: "KubePlaza, un serveur Minecraft mini-jeux", en: "KubePlaza, a Minecraft minigame server" },
+    description: {
+      fr: "Le 22 décembre 2026, je publie KubePlaza : un serveur Minecraft façon Hypixel, à héberger entre potes.",
+      en: "On 22 December 2026 I published KubePlaza: a Hypixel-style Minecraft server to host with friends.",
+    },
+    links: [{ href: "https://github.com/Dontbyshai/KubePlaza", label: { fr: "Dépôt GitHub", en: "GitHub repo" } }],
+    paragraphs: {
+      fr: [
+        "Le 22 décembre 2026, je publie KubePlaza sur GitHub. L’idée : un serveur Minecraft mini-jeux, dans l’esprit d’Hypixel, prêt à héberger entre potes.",
+        "Les modes listés dans le dépôt : BedWars, SkyWars, Loup-Garou, Mineral Contest, Bridge, Duels, Dropper, Dé à coudre. Ça vise les versions 1.8.8 à 1.21 et suivantes. Le même jour, une release part sur le dépôt.",
+      ],
+      en: [
+        "On 22 December 2026 I published KubePlaza on GitHub. The idea: a Minecraft minigame server in the spirit of Hypixel, ready to host with friends.",
+        "The modes listed in the repo: BedWars, SkyWars, Werewolf, Mineral Contest, Bridge, Duels, Dropper, Thimble. It targets versions 1.8.8 through 1.21 and later. A release went out the same day.",
+      ],
+    },
+  },
+  {
+    slug: "fin-decembre-2026",
+    date: "2026-12-24",
+    title: { fr: "Fin décembre, où en sont les projets", en: "Late December, where the projects stand" },
+    description: {
+      fr: "Point au 24 décembre 2026 : ce qui est sorti, ce qui avance, et ce qui n’est pas encore ouvert.",
+      en: "A note on 24 December 2026: what shipped, what is moving, and what is not open yet.",
+    },
+    links: [
+      { href: "https://notianote.fr", label: { fr: "notianote.fr", en: "notianote.fr" } },
+      { href: "https://bitixe.com", label: { fr: "bitixe.com", en: "bitixe.com" } },
+      { href: "https://shaicompany.com", label: { fr: "shaicompany.com", en: "shaicompany.com" } },
+    ],
+    paragraphs: {
+      fr: [
+        "Je fais le point au 24 décembre 2026, sans gonfler.",
+        "NotiaNote est présenté sur [notianote.fr](https://notianote.fr) pour iPhone, Android et le web. Notia tourne sur [ia.notianote.fr](https://ia.notianote.fr). Left to Live est toujours sur l’App Store. Fuel Tracker aussi, avec le site [fueltracker.fr](https://fueltracker.fr). ProbaGoal est sur [probagoal.com](https://probagoal.com).",
+        "Bitixe n’est pas ouvert au public : [bitixe.com](https://bitixe.com) affiche encore coming soon, alors que le 8 décembre est passé. Bitixe OÜ est en cours de création. Love Map, 1 jour 1 fait et AutoTracker sont encore en construction. NotiaNote Éducation est en préparation.",
+        "Shai Company reste un nom commercial. SHAI COMPANY FRANCE SASU porte NotiaNote App, NotiaNote IA et Left to Live. Le détail est sur le [Plan](/plan/). shaicompany.com est encore en reconstruction. Snowbound est toujours ouvert pour les fêtes.",
+        "Côté perso, KubePlaza est sorti le 22 décembre, et ce site change de peau pour coller au nouveau style. Les chiffres GitHub de @Dontbyshai se lisent maintenant à l’ouverture de la page, plus seulement au dernier déploiement.",
+      ],
+      en: [
+        "A plain status note on 24 December 2026.",
+        "NotiaNote is listed on [notianote.fr](https://notianote.fr) for iPhone, Android and the web. Notia runs at [ia.notianote.fr](https://ia.notianote.fr). Left to Live is still on the App Store. So is Fuel Tracker, with [fueltracker.fr](https://fueltracker.fr). ProbaGoal is at [probagoal.com](https://probagoal.com).",
+        "Bitixe is not open to the public: [bitixe.com](https://bitixe.com) still says coming soon, even though 8 December has passed. Bitixe OÜ is being incorporated. Love Map, 1 jour 1 fait and AutoTracker are still in development. NotiaNote Éducation is in preparation.",
+        "Shai Company remains a trade name. SHAI COMPANY FRANCE SASU runs NotiaNote App, NotiaNote IA and Left to Live. The breakdown is on the [Map](/plan/). shaicompany.com is still being rebuilt. Snowbound is still open for the holidays.",
+        "On the personal side, KubePlaza shipped on 22 December, and this site is changing skin to match the new style. GitHub figures for @Dontbyshai now load when the page opens, not only at the last deploy.",
       ],
     },
   },

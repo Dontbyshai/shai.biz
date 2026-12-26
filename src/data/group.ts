@@ -1,127 +1,325 @@
 import type { Localized } from "./types"
 
-/**
- * Organigramme de la page Plan.
- * Uniquement les informations données par Shaï : nom, pays, type de structure, détention et projets.
- * Aucune donnée légale (immatriculation, date de création, capital…) n'est inventée ici.
- */
-
 export interface GroupProject {
-  name: string
-  icon?: string
-  /** icône en pixel art (agrandie sans lissage) */
-  pixel?: boolean
-  /** fond sombre derrière l'icône */
-  dark?: boolean
-  /** article du blog */
-  slug?: string
-  /** site externe */
-  href?: string
-  note: Localized
-}
-
-export interface Company {
   id: string
   name: string
-  flag: "bs" | "us" | "fr"
-  country: Localized
-  /** type de structure, seulement s'il est connu */
-  kind?: Localized
-  role: Localized
-  /** part détenue par Shaï, en % (donnée par Shaï) */
-  share: number
-  /** détail de la détention */
-  owners: Localized
+  icon: string
+  slug?: string
+  href?: string
+  note: Localized
+  inDevelopment?: boolean
+  status?: "live" | "soon" | "wip"
+  children?: GroupProject[]
+}
+
+export interface Branch {
+  id: string
+  name: string
+  kind: Localized
+  status: "live" | "soon" | "wip"
+  facts: Localized<string[]>
+  links?: { label: string; href: string; external?: boolean }[]
   projects: GroupProject[]
 }
 
-export const companies: Company[] = [
+export const sasu = {
+  id: "sasu",
+  name: "SHAI COMPANY FRANCE SASU",
+  kind: { fr: "Société mère · France", en: "Parent company · France" } as Localized,
+  facts: {
+    fr: [
+      "Société mère française fondée et présidée par Shaï Chomette-Dugat",
+      "Exploite le nom commercial Shai Company et détient les sociétés filles NDF et Bitixe OÜ",
+      "Base juridique centrale des activités logicielles et applicatives",
+    ],
+    en: [
+      "French parent company founded and chaired by Shaï Chomette-Dugat",
+      "Operates the Shai Company trade name and owns subsidiaries NDF and Bitixe OÜ",
+      "Central legal entity for software and app operations",
+    ],
+  },
+  links: [{ label: "shaicompany.com", href: "https://shaicompany.com", external: true }],
+}
+
+export const branches: Branch[] = [
   {
-    id: "ltd",
-    name: "Shai's Company Ltd",
-    flag: "bs",
-    country: { fr: "Bahamas", en: "The Bahamas" },
-    kind: { fr: "Ltd · société à responsabilité limitée", en: "Ltd · limited company" },
-    role: { fr: "Web3 & crypto", en: "Web3 & crypto" },
-    share: 100,
-    owners: { fr: "100 % Shaï", en: "100% Shaï" },
+    id: "shai-company",
+    name: "Shai Company",
+    kind: {
+      fr: "Nom commercial de SHAI COMPANY FRANCE SASU",
+      en: "Trade name of SHAI COMPANY FRANCE SASU",
+    },
+    status: "live",
+    facts: {
+      fr: [
+        "Nom commercial exploité par SHAI COMPANY FRANCE SASU",
+        "Porte NotiaNote (NotiaNote App + NotiaNote IA) et Left to Live",
+        "Site vitrine sur shaicompany.com",
+      ],
+      en: [
+        "Trade name operated by SHAI COMPANY FRANCE SASU",
+        "Carries NotiaNote (NotiaNote App + NotiaNote IA) and Left to Live",
+        "Showcase website at shaicompany.com",
+      ],
+    },
+    links: [{ label: "shaicompany.com", href: "https://shaicompany.com", external: true }],
     projects: [
       {
-        name: "Bitixe",
-        icon: "/images/bitixe-icon.webp",
-        dark: true,
-        slug: "bitixe",
-        href: "https://bitixe.com",
-        note: { fr: "8 déc. 2026 · BNB Smart Chain", en: "8 Dec 2026 · BNB Smart Chain" },
+        id: "notianote",
+        name: "NotiaNote",
+        icon: "/images/notianote-icon.webp",
+        slug: "notianote",
+        href: "https://notianote.fr",
+        note: {
+          fr: "Écosystème scolaire complet : application mobile/web et assistante IA.",
+          en: "Complete school ecosystem: mobile/web app and AI study assistant.",
+        },
+        status: "live",
+        children: [
+          {
+            id: "notianote-app",
+            name: "NotiaNote App",
+            icon: "/images/notianote-icon.webp",
+            slug: "notianote",
+            href: "https://notianote.fr",
+            note: {
+              fr: "Notes, emploi du temps et devoirs sur iPhone, Android et web.",
+              en: "Grades, timetable and homework on iPhone, Android and web.",
+            },
+            status: "live",
+          },
+          {
+            id: "notianote-ia",
+            name: "NotiaNote IA",
+            icon: "/images/notianote-icon.webp",
+            slug: "notianote-ia",
+            href: "https://ia.notianote.fr",
+            note: {
+              fr: "Assistante scolaire IA : guidage par étapes, fiches et QCM sur ia.notianote.fr.",
+              en: "AI study assistant: step-by-step guidance, revision sheets and quizzes.",
+            },
+            status: "live",
+          },
+        ],
+      },
+      {
+        id: "left-to-live",
+        name: "Left to Live",
+        icon: "/images/lefttolive-icon.webp",
+        slug: "left-to-live",
+        href: "https://apps.apple.com/fr/app/left-to-live/id6749830106",
+        note: {
+          fr: "Temps restant en années, jours et battements de cœur sur iPhone et Apple Watch.",
+          en: "Remaining time in years, days and heartbeats on iPhone and Apple Watch.",
+        },
+        status: "live",
       },
     ],
   },
   {
-    id: "llc",
-    name: "Shai's Company LLC",
-    flag: "us",
-    country: { fr: "Nouveau-Mexique, États-Unis", en: "New Mexico, United States" },
-    kind: { fr: "LLC · Limited Liability Company", en: "LLC · Limited Liability Company" },
-    role: { fr: "Applications mobiles", en: "Mobile apps" },
-    share: 100,
-    owners: { fr: "100 % Shaï", en: "100% Shaï" },
+    id: "ndf",
+    name: "NDF",
+    kind: {
+      fr: "Société fille de SHAI COMPANY FRANCE SASU",
+      en: "Subsidiary of SHAI COMPANY FRANCE SASU",
+    },
+    status: "wip",
+    facts: {
+      fr: [
+        "Société fille de SHAI COMPANY FRANCE SASU",
+        "Regroupe NotiaNote Éducation, Tracker (Fuel Tracker + AutoTracker), ProbaGoal, Love Map et 1 jour 1 fait",
+      ],
+      en: [
+        "Subsidiary of SHAI COMPANY FRANCE SASU",
+        "Holds NotiaNote Éducation, Tracker (Fuel Tracker + AutoTracker), ProbaGoal, Love Map and 1 jour 1 fait",
+      ],
+    },
     projects: [
       {
-        name: "NotiaNote",
+        id: "notianote-education",
+        name: "NotiaNote Éducation",
         icon: "/images/notianote-icon.webp",
-        slug: "notianote-app-store",
         href: "https://notianote.fr",
-        note: { fr: "App Store · IA Notia · Play Store en déc.", en: "App Store · Notia AI · Play Store in Dec" },
+        note: {
+          fr: "Déclinaison établissement et équipes pédagogiques.",
+          en: "School and teaching-staff edition.",
+        },
+        status: "wip",
       },
       {
-        name: "Left To Live",
-        icon: "/images/lefttolive-icon.webp",
-        slug: "left-to-live-app-store",
-        note: { fr: "App Store", en: "App Store" },
-      },
-      {
-        name: "Fuel Tracker",
+        id: "tracker",
+        name: "Tracker",
         icon: "/images/fuel-tracker-icon.webp",
-        slug: "fuel-tracker-app-store",
-        href: "https://fueltracker.fr",
-        note: { fr: "App Store · web · Play Store bientôt", en: "App Store · web · Play Store soon" },
+        note: {
+          fr: "Gamme d’applications de suivi automobile : carburants (Fuel Tracker) et entretien (AutoTracker).",
+          en: "Automotive tracking suite: fuel prices (Fuel Tracker) and vehicle maintenance (AutoTracker).",
+        },
+        status: "live",
+        children: [
+          {
+            id: "fuel-tracker",
+            name: "Fuel Tracker",
+            icon: "/images/fuel-tracker-icon.webp",
+            slug: "fuel-tracker",
+            href: "https://fueltracker.fr",
+            note: {
+              fr: "Suivi des prix des carburants et des stations sur iPhone, iPad et web.",
+              en: "Fuel prices and nearby stations on iPhone, iPad and web.",
+            },
+            status: "live",
+          },
+          {
+            id: "autotracker",
+            name: "AutoTracker",
+            icon: "/images/autotracker-icon.webp",
+            href: "https://autotracker.fr",
+            note: {
+              fr: "Suivi d’entretien, dépenses et historique de véhicule sur autotracker.fr.",
+              en: "Vehicle maintenance, expenses and history at autotracker.fr.",
+            },
+            inDevelopment: true,
+            status: "wip",
+          },
+        ],
       },
       {
+        id: "probagoal",
+        name: "ProbaGoal",
+        icon: "/images/probagoal-icon.png",
+        slug: "probagoal",
+        href: "https://probagoal.com",
+        note: {
+          fr: "Analyse statistique et probabilités de matchs de football sur probagoal.com.",
+          en: "Football match statistics and probabilities at probagoal.com.",
+        },
+        status: "live",
+      },
+      {
+        id: "love-map",
         name: "Love Map",
         icon: "/images/lovemap-icon.webp",
         slug: "love-map",
-        note: { fr: "Pas encore de date de sortie", en: "No release date yet" },
+        note: {
+          fr: "Carte personnelle de lieux et souvenirs privés à garder ou partager.",
+          en: "Personal map of private places and memories to keep or share.",
+        },
+        inDevelopment: true,
+        status: "wip",
+      },
+      {
+        id: "un-jour-un-fait",
+        name: "1 jour 1 fait",
+        icon: "/images/1jour1fait-icon.png",
+        slug: "un-jour-un-fait",
+        note: {
+          fr: "Un fait court et sourcé par jour, pensé pour être lu en trente secondes.",
+          en: "One short, sourced fact a day, built to read in thirty seconds.",
+        },
+        inDevelopment: true,
+        status: "wip",
       },
     ],
   },
   {
-    id: "fr",
-    name: "Shai Company France",
-    flag: "fr",
-    country: { fr: "France", en: "France" },
-    kind: { fr: "SAS · société par actions simplifiée", en: "SAS · French simplified joint-stock company" },
-    role: { fr: "Boutiques Shopify", en: "Shopify shops" },
-    share: 50,
-    owners: { fr: "2 associés à 50 / 50", en: "2 partners, 50 / 50" },
+    id: "bitixe-ou",
+    name: "Bitixe OÜ",
+    kind: {
+      fr: "Société fille de SHAI COMPANY FRANCE SASU · en création",
+      en: "Subsidiary of SHAI COMPANY FRANCE SASU · being formed",
+    },
+    status: "soon",
+    facts: {
+      fr: [
+        "Société fille de SHAI COMPANY FRANCE SASU, en cours de création en Estonie (OÜ)",
+        "Dédiée à l’exploitation de Bitixe sur bitixe.com",
+      ],
+      en: [
+        "Subsidiary of SHAI COMPANY FRANCE SASU, being incorporated in Estonia (OÜ)",
+        "Dedicated to operating Bitixe at bitixe.com",
+      ],
+    },
+    links: [{ label: "bitixe.com", href: "https://bitixe.com", external: true }],
     projects: [
       {
-        name: "Snowbound",
-        slug: "snowbound",
-        href: "https://snowbound.fr",
-        note: { fr: "Boutique de Noël éphémère, ouverte", en: "Pop-up Christmas shop, open" },
+        id: "bitixe",
+        name: "Bitixe",
+        icon: "/images/bitixe-icon.webp",
+        slug: "bitixe",
+        href: "https://bitixe.com",
+        note: {
+          fr: "Plateforme de marchés crypto — actuellement en coming soon sur bitixe.com.",
+          en: "Crypto markets platform — currently coming soon at bitixe.com.",
+        },
+        status: "soon",
       },
     ],
   },
 ]
 
-/** Projets open source perso, sans lien avec les sociétés. */
 export const personalProjects: GroupProject[] = [
-  { name: "SolarScan", icon: "/images/solarscan-icon.webp", slug: "solarscan", note: { fr: "Electron · FastAPI", en: "Electron · FastAPI" } },
-  { name: "ShaiCraft Economy", icon: "/images/shaicraft-icon.webp", pixel: true, slug: "shaicraft-economy", note: { fr: "Mod Minecraft", en: "Minecraft mod" } },
-  { name: "ObsidianRAT", icon: "/images/obsidianrat-logo.webp", slug: "obsidianrat", note: { fr: "Recherche cyber", en: "Security research" } },
-  { name: "Serpentix", slug: "serpentix", note: { fr: "Projet NSI", en: "School project" } },
-  { name: "QCM interactif", slug: "qcm-interactif", note: { fr: "Projet NSI", en: "School project" } },
-  { name: "Animation Manim", slug: "animation-manim", note: { fr: "Python · Manim", en: "Python · Manim" } },
-  { name: "shai.biz", icon: "/apple-touch-icon.png", dark: true, slug: "shai-biz", note: { fr: "Ce site", en: "This site" } },
-  { name: "Mail @shai.biz", icon: "/apple-touch-icon.png", dark: true, slug: "shai-biz-mail", href: "https://shai.biz/mail/", note: { fr: "Adresses mail perso", en: "Personal email addresses" } },
+  {
+    id: "kubeplaza",
+    name: "KubePlaza",
+    icon: "/images/kubeplaza-icon.webp",
+    slug: "kubeplaza",
+    href: "https://github.com/Dontbyshai/kubeplaza",
+    note: { fr: "Serveur Minecraft mini-jeux", en: "Minecraft mini-game server" },
+    status: "live",
+  },
+  {
+    id: "serpentix",
+    name: "Serpentix",
+    icon: "/images/serpentix-icon.svg",
+    slug: "serpentix",
+    href: "https://github.com/Dontbyshai/serpentix",
+    note: { fr: "Jeu Snake 1v1 en ligne", en: "Online 1v1 Snake game" },
+    status: "live",
+  },
+  {
+    id: "snowbound",
+    name: "Snowbound",
+    icon: "/images/snowbound-icon.svg",
+    slug: "snowbound",
+    href: "https://snowbound.fr",
+    note: { fr: "Boutique en ligne", en: "Online store" },
+    status: "live",
+  },
+  {
+    id: "shai-biz",
+    name: "shai.biz",
+    icon: "/favicon.svg",
+    href: "https://shai.biz",
+    note: { fr: "Site personnel & services", en: "Personal site & services" },
+    status: "live",
+  },
+]
+
+export const openSourceProjects: GroupProject[] = [
+  {
+    id: "obsidianrat",
+    name: "ObsidianRAT",
+    icon: "/images/obsidianrat-logo.webp",
+    slug: "obsidianrat",
+    href: "https://github.com/Dontbyshai/ObsidianRAT",
+    note: { fr: "Outil de recherche cybersécurité", en: "Cybersecurity research tool" },
+    status: "live",
+  },
+  {
+    id: "solarscan",
+    name: "SolarScan",
+    icon: "/images/solarscan-icon.webp",
+    slug: "solarscan",
+    href: "https://github.com/Dontbyshai/SolarScan",
+    note: { fr: "Détection de panneaux solaires · IGN", en: "Solar panel detection · IGN" },
+    status: "live",
+  },
+  {
+    id: "shaicraft-economy",
+    name: "ShaiCraft Economy",
+    icon: "/images/shaicraft-icon.webp",
+    slug: "shaicraft-economy",
+    href: "https://github.com/Dontbyshai/ShaiCraft-Economy",
+    note: { fr: "Mod Minecraft Fabric économique", en: "Fabric Minecraft economy mod" },
+    status: "live",
+  },
 ]
