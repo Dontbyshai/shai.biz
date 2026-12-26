@@ -2772,3 +2772,186 @@ a.tile:hover .go {
 @container main (max-width: 739px) {
   .topo-map-tile .topo-text { display: block; }
 }
+
+/* ==========================================================================
+   V11 — Heure locale et Derniers articles plus présents
+   ========================================================================== */
+.clock-tile .clock-main {
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+}
+.clock-tile .clock-time {
+  font-size: clamp(52px, 4.6vw, 68px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.clock-tile .clock-date {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.clock-tile .clock-foot {
+  font-size: 12px;
+}
+.clock-tile .clock-tz {
+  font-size: 12px;
+}
+
+.latest ol {
+  flex: 1;
+  justify-content: space-between;
+  gap: 2px;
+}
+.latest li a {
+  grid-template-columns: 58px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  padding: 9px 10px !important;
+  gap: 12px;
+}
+.latest time {
+  font-size: 12.5px;
+}
+.latest-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.latest-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.latest-desc {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 480px) {
+  .clock-tile .clock-time { font-size: 60px; }
+  .latest li a { grid-template-columns: 52px minmax(0, 1fr) auto !important; }
+  .latest-title { font-size: 15px; }
+}
+
+/* ==========================================================================
+   V11 — tuiles de l'accueil plus remplies : shai.py, GitHub, Applications,
+   Langages, Liens publics, Left to Live, Bitixe
+   ========================================================================== */
+.py-card .py-code {
+  font-size: 13.5px;
+  line-height: 1.7;
+  padding: 14px 16px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.py-card .bio-ref { font-size: 12px; }
+.py-card .py-top .eyebrow { font-size: 12px; }
+
+.gh-tile { justify-content: space-between; gap: 10px; }
+.gh-main { display: flex; align-items: baseline; gap: 10px; }
+.gh-tile .gh-big { font-size: 60px; font-weight: 600; }
+.gh-label { font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.gh-mini {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: 3px;
+}
+.gh-mini i { display: block; aspect-ratio: 1; border-radius: 2px; background: var(--tile-2); }
+.gh-mini i.l1 { background: color-mix(in srgb, var(--accent) 35%, var(--tile-2)); }
+.gh-mini i.l2 { background: color-mix(in srgb, var(--accent) 60%, var(--tile-2)); }
+.gh-mini i.l3 { background: color-mix(in srgb, var(--accent) 80%, var(--tile-2)); }
+.gh-mini i.l4 { background: var(--accent); }
+.gh-foot { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--muted); }
+
+.apps-mini-grid { gap: 12px; flex: 1; align-content: center; }
+.apps-mini-grid a { gap: 8px; padding: 10px 4px; }
+.apps-mini-grid img { width: 52px; height: 52px; border-radius: 12px; }
+.apps-mini-name { font-size: 13.5px; font-weight: 550; }
+
+.lang-rows { flex: 1; justify-content: space-between; gap: 10px; }
+.lang-row-top { font-size: 14px; }
+.lang-row-top .pct { font-size: 13px; }
+.lang-name .sw { width: 10px; height: 10px; border-radius: 3px; }
+.lang-track { height: 7px; border-radius: 4px; }
+.lang-track span { border-radius: 4px; }
+
+.else-tile ul { flex: 1; align-content: space-between; margin-top: 6px; }
+.else-tile a { font-size: 15px; font-weight: 500; padding: 9px 0; }
+.else-handle { font-size: 12.5px; }
+
+.ltl { gap: 12px; }
+.ltl-head img { width: 40px; height: 40px; border-radius: 10px; }
+.ltl-name { font-size: 16px; font-weight: 650; letter-spacing: -0.01em; }
+.ltl-weeks {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 4px;
+}
+.ltl-weeks i { display: block; aspect-ratio: 1; border-radius: 3px; background: var(--tile-2); border: 1px solid var(--line); }
+.ltl-weeks i.past { background: color-mix(in srgb, var(--accent) 45%, var(--tile-2)); border-color: transparent; }
+.ltl-weeks i.now { background: var(--accent); border-color: transparent; }
+.ltl-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ltl-metrics div { display: flex; flex-direction: column; gap: 1px; padding: 7px 8px; border-radius: 9px; background: var(--tile-2); min-width: 0; }
+.ltl-metrics b { font-size: 15px; font-weight: 650; color: var(--ink); white-space: nowrap; }
+.ltl-metrics span { font-size: 10.5px; color: var(--muted); line-height: 1.2; }
+.ltl-note { font-size: 12px; color: var(--ink-2); line-height: 1.35; }
+
+.bx-tile { gap: 10px; }
+.bx-head { gap: 10px; justify-content: flex-start; }
+.bx-head img { width: 36px; height: 36px; border-radius: 9px; }
+.bx-id { flex: 1; min-width: 0; }
+.bx-name { font-size: 16px; font-weight: 650; letter-spacing: -0.01em; }
+.bx-chart {
+  position: relative;
+  flex: 1;
+  min-height: 84px;
+  border-radius: 10px;
+  background: var(--tile-2);
+  overflow: hidden;
+}
+.bx-chart svg { position: absolute; inset: 8px 8px 6px; width: calc(100% - 16px); height: calc(100% - 14px); }
+.bx-grid line { stroke: var(--line-strong); stroke-width: 0.5; stroke-dasharray: 2 3; opacity: 0.6; }
+.bx-line { fill: none; stroke: var(--accent); stroke-width: 1.4; vector-effect: non-scaling-stroke; opacity: 0.9; }
+.bx-candles line { stroke-width: 1; vector-effect: non-scaling-stroke; }
+.bx-candles .up rect, .bx-candles .up line { fill: var(--accent); stroke: var(--accent); }
+.bx-candles .dn rect { fill: var(--tile-2); stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.bx-candles .dn line { stroke: var(--ink-2); }
+.bx-chart-note { position: absolute; top: 6px; left: 8px; font-size: 9.5px; color: var(--muted); }
+.bx-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.bx-tags span { font-size: 11.5px; font-weight: 500; color: var(--ink-2); padding: 4px 9px; border-radius: 8px; background: var(--tile-2); }
+
+/* V11 — corrections : heure et shai.py sans coupure, libellé GitHub sous le nombre */
+.clock-tile .clock-time { font-size: clamp(44px, 3.5vw, 52px); letter-spacing: -0.06em; }
+.clock-tile { padding: 18px 16px !important; }
+.py-card .py-code { font-size: 11.5px; line-height: 1.75; padding: 12px 12px; }
+.py-card { padding: 16px 14px !important; }
+.gh-stack { flex-direction: column; align-items: flex-start; gap: 2px; }
+.gh-tile .gh-big { font-size: 64px; }
+.ltl-metrics b { font-size: 14px; }
+.ltl-metrics div { padding: 7px 6px; }
+.bx-chart svg { inset: 18px 8px 6px; height: calc(100% - 24px); }
+
+.ltl-metrics span { white-space: nowrap; font-size: 10px; }
+.ltl-metrics { grid-template-columns: 1fr 1.15fr 1fr; }
+
+@media (max-width: 480px) {
+  .py-card .py-code { font-size: 10px; padding: 10px 8px; }
+  .py-card { padding: 14px 12px !important; }
+  .bx-head { flex-wrap: wrap; }
+  .bx-head .status-text { margin-left: auto; white-space: nowrap; }
+  .bx-id .eyebrow { white-space: nowrap; }
+}
+
+@media (max-width: 480px) {
+  .bx-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 8px; row-gap: 4px; }
+  .bx-head .status-text { grid-column: 1 / -1; margin-left: 0; justify-self: start; }
+  .bx-id .eyebrow { font-size: 10px; }
+}

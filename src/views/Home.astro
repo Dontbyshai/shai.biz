@@ -98,7 +98,7 @@ const statusLabels =
         <p class="clock-date mono" data-clock-date>{locale === "fr" ? "Auvergne, France" : "Auvergne, France"}</p>
       </div>
       <div class="clock-foot mono">
-        <span>Auvergne, France</span>
+        <span>Europe/Paris</span>
         <span data-status-text>{statusLabels.evening}</span>
       </div>
     </section>
@@ -132,7 +132,7 @@ const statusLabels =
             <li>
               <a href={L(`/blog/${post.slug}/`)}>
                 <time class="mono" datetime={post.date ?? ""}>{post.date ? short(post.date) : ""}</time>
-                <span class="latest-title">{post.title[locale]}</span>
+                <span class="latest-body"><span class="latest-title">{post.title[locale]}</span><span class="latest-desc">{post.description[locale]}</span></span>
                 <span class="mono eyebrow">→</span>
               </a>
             </li>
@@ -175,30 +175,39 @@ const statusLabels =
     </section>
 
     <!-- 9. LEFT TO LIVE -->
-    <a class="tile ltl" href={L("/blog/left-to-live-app-store/")} data-reveal style="--stagger:8">
+    <a class="tile ltl" href={L("/blog/left-to-live-app-store/")} data-reveal style="--stagger:8" data-ltl data-locale={locale}>
       <div class="ltl-head">
-        <img src="/images/lefttolive-icon.webp" alt="" width="34" height="34" loading="lazy" />
+        <img src="/images/lefttolive-icon.webp" alt="" width="40" height="40" loading="lazy" />
         <div>
           <p class="ltl-name">Left to Live</p>
           <p class="mono eyebrow">iPhone · Apple Watch</p>
         </div>
       </div>
-      <div class="ltl-grid" aria-hidden="true">
-        {Array.from({ length: 40 }, (_, i) => <i class={i < 9 ? "past" : i === 9 ? "now" : ""} />)}
+      <div class="ltl-weeks" aria-hidden="true">
+        {Array.from({ length: 52 }, (_, i) => <i data-wk={i} />)}
       </div>
-      <div class="ltl-foot">
-        <span class="mono ltl-metric">~80 {locale === "fr" ? "ans" : "yrs"}</span>
-        <span class="eyebrow">{locale === "fr" ? "Temps & battements" : "Time & heartbeats"}</span>
+      <div class="ltl-metrics">
+        <div><b class="mono" data-ltl-pct>—</b><span>{locale === "fr" ? "année" : "of 2026"}</span></div>
+        <div><b class="mono" data-ltl-week>—</b><span>{locale === "fr" ? "semaines" : "weeks"}</span></div>
+        <div><b class="mono" data-ltl-days>—</b><span>{locale === "fr" ? "jours rest." : "days left"}</span></div>
       </div>
+      <p class="ltl-note">{locale === "fr" ? "Compte à rebours de vie, en années, jours et battements." : "A life countdown, in years, days and heartbeats."}</p>
       <span class="go">↗</span>
     </a>
 
     <!-- 10. GITHUB LIVE STAT -->
     <a class="tile gh-tile" href="https://github.com/Dontbyshai" rel="me noopener" data-reveal style="--stagger:9">
       <p class="eyebrow">GitHub · @Dontbyshai</p>
-      <div>
+      <div class="gh-main gh-stack">
         <p class="gh-big" data-gh-repos data-count={profile.publicRepos}>{profile.publicRepos}</p>
-        <p class="mono eyebrow">{t(locale, "reposPublic")} · {contrib.total} contrib.</p>
+        <p class="gh-label">{t(locale, "reposPublic")}</p>
+      </div>
+      <div class="gh-mini" aria-hidden="true">
+        {contrib.days.slice(-84).map((d) => <i class={`l${d.level}`} />)}
+      </div>
+      <div class="gh-foot mono">
+        <span>{contrib.total} contrib.</span>
+        <span>{locale === "fr" ? "12 derniers mois" : "last 12 months"}</span>
       </div>
       <span class="go">↗</span>
     </a>
@@ -229,18 +238,34 @@ const statusLabels =
       </ul>
     </section>
 
-    <!-- 13. BITIXE SPARKLINE -->
+    <!-- 13. BITIXE -->
     <a class="tile bx-tile" href="https://bitixe.com" rel="noopener" data-reveal style="--stagger:12">
       <div class="bx-head">
-        <img src="/images/bitixe-icon.webp" alt="" width="34" height="34" loading="lazy" />
+        <img src="/images/bitixe-icon.webp" alt="" width="36" height="36" loading="lazy" />
+        <div class="bx-id">
+          <p class="bx-name">Bitixe</p>
+          <p class="mono eyebrow">Bitixe OÜ · bitixe.com</p>
+        </div>
         <span class="status-text">Coming soon</span>
       </div>
-      <svg class="spark" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true">
-        <path class="spark-line" d="M0 32 L12 28 L22 30 L34 20 L44 24 L56 14 L66 18 L78 10 L90 15 L102 6 L120 9"></path>
-      </svg>
-      <div>
-        <p style="font-size:14px;font-weight:600">Bitixe</p>
-        <p class="mono eyebrow">Bitixe OÜ · bitixe.com</p>
+      <div class="bx-chart" aria-hidden="true">
+        <svg viewBox="0 0 160 44" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="bx-area" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="var(--accent)" stop-opacity="0.35" />
+              <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <g class="bx-grid"><line x1="0" x2="160" y1="11" y2="11"/><line x1="0" x2="160" y1="22" y2="22"/><line x1="0" x2="160" y1="33" y2="33"/></g>
+          <path class="bx-area" d="M0 34 L12 30 L24 32 L36 26 L48 28 L60 22 L72 24 L84 18 L96 20 L108 14 L120 16 L132 10 L144 12 L156 7 L160 8 L160 44 L0 44 Z" fill="url(#bx-area)" />
+          <path class="bx-line" d="M0 34 L12 30 L24 32 L36 26 L48 28 L60 22 L72 24 L84 18 L96 20 L108 14 L120 16 L132 10 L144 12 L156 7 L160 8" />
+        </svg>
+        <span class="mono bx-chart-note">{locale === "fr" ? "Aperçu d'interface" : "Interface preview"}</span>
+      </div>
+      <div class="bx-tags">
+        <span>{locale === "fr" ? "Marchés crypto" : "Crypto markets"}</span>
+        <span>{locale === "fr" ? "Actions" : "Stocks"}</span>
+        <span>Bitixe OÜ</span>
       </div>
       <span class="go">↗</span>
     </a>
@@ -286,6 +311,28 @@ const statusLabels =
 
   const heroCanvas = document.querySelector<HTMLCanvasElement>("[data-hero-canvas]")
   if (heroCanvas) mountHero(heroCanvas)
+
+  const ltlEl = document.querySelector<HTMLElement>("[data-ltl]")
+  if (ltlEl) {
+    const now = new Date()
+    const y = now.getFullYear()
+    const startY = new Date(y, 0, 1).getTime()
+    const endY = new Date(y + 1, 0, 1).getTime()
+    const frac = (now.getTime() - startY) / (endY - startY)
+    const week = Math.min(51, Math.floor(frac * 52))
+    ltlEl.querySelectorAll<HTMLElement>("[data-wk]").forEach((c, i) => {
+      c.classList.toggle("past", i < week)
+      c.classList.toggle("now", i === week)
+    })
+    const pct = ltlEl.querySelector("[data-ltl-pct]")
+    const wk = ltlEl.querySelector("[data-ltl-week]")
+    const dl = ltlEl.querySelector("[data-ltl-days]")
+    const fr = ltlEl.dataset.locale !== "en"
+    if (pct) pct.textContent = `${Math.round(frac * 100)} %`
+    if (wk) wk.textContent = `${week + 1}/52`
+    if (dl) dl.textContent = String(Math.max(0, Math.ceil((endY - now.getTime()) / 86400000)))
+    void fr
+  }
 
   const clockEl = document.querySelector<HTMLElement>("[data-clock]")
   if (clockEl) {
