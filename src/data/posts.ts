@@ -1057,11 +1057,13 @@ export const posts: Post[] = [
       fr: [
         "Le 30 novembre 2026, j'ouvre les adresses mail en @shai.biz. Si tu en veux une, tu la demandes sur [shai.biz/mail](/mail/) : tu choisis le nom, tu dis en deux lignes pourquoi tu la veux, et je valide moi-même chaque demande.",
         "Une fois l'adresse activée, tu lis et tu envoies tes mails ici sur shai.biz, ou dans l'app mail de ton téléphone.",
+        "Tu peux aussi connecter ton adresse @shai.biz à un compte Google ou à un autre fournisseur de mail, pour tout retrouver au même endroit.",
         "Pour m'écrire, mon adresse de contact reste [hello@shai.biz](mailto:hello@shai.biz).",
       ],
       en: [
         "On 30 November 2026 I opened @shai.biz email addresses. If you want one, you request it at [shai.biz/mail](/mail/): you pick the name, you write in two lines why you want it, and I review every request myself.",
         "Once the address is activated, you read and send mail here on shai.biz, or in the mail app on your phone.",
+        "You can also connect your @shai.biz address to a Google account or another email provider, to keep everything in one place.",
         "To write to me, my contact address remains [hello@shai.biz](mailto:hello@shai.biz).",
       ],
     },
