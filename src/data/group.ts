@@ -83,8 +83,8 @@ export const branches: Branch[] = [
             slug: "notianote",
             href: "https://notianote.fr",
             note: {
-              fr: "Notes, emploi du temps et devoirs sur iPhone, Android et web.",
-              en: "Grades, timetable and homework on iPhone, Android and web.",
+              fr: "Notes, emploi du temps, devoirs et l'IA Notia sur iPhone, Android et web.",
+              en: "Grades, timetable, homework and the Notia AI on iPhone, Android and web.",
             },
             status: "live",
           },
@@ -95,8 +95,8 @@ export const branches: Branch[] = [
             slug: "notianote-ia",
             href: "https://ia.notianote.fr",
             note: {
-              fr: "Assistante scolaire IA : guidage par étapes, fiches et QCM sur ia.notianote.fr.",
-              en: "AI study assistant: step-by-step guidance, revision sheets and quizzes.",
+              fr: "Assistante scolaire IA : guidage par étapes, fiches et QCM, sur ia.notianote.fr et dans l'app mobile.",
+              en: "AI study assistant: step-by-step guidance, revision sheets and quizzes, on ia.notianote.fr and in the mobile app.",
             },
             status: "live",
           },

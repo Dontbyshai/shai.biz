@@ -29,8 +29,8 @@ export const apps: AppItem[] = [
     statusLabel: { fr: "En ligne", en: "Live" },
     platform: { fr: "iPhone, Android, web", en: "iPhone, Android, web" },
     summary: {
-      fr: "Notes, emploi du temps et devoirs réunis dans une seule application scolaire.",
-      en: "Grades, timetable and homework brought together in one school app.",
+      fr: "Notes, emploi du temps, devoirs et Notia, l'IA scolaire, réunis dans une seule application.",
+      en: "Grades, timetable, homework and Notia, the study AI, brought together in one app.",
     },
     note: { fr: "App Store · Web", en: "App Store · Web" },
     featured: true,
@@ -44,12 +44,12 @@ export const apps: AppItem[] = [
     category: "shai-company",
     status: "live",
     statusLabel: { fr: "En ligne", en: "Live" },
-    platform: { fr: "Web", en: "Web" },
+    platform: { fr: "Web, iPhone, Android", en: "Web, iPhone, Android" },
     summary: {
-      fr: "Assistante scolaire qui guide par étapes avant de donner la réponse, fiches et QCM.",
-      en: "Study assistant that guides step by step before revealing the answer, with flashcards and quizzes.",
+      fr: "Assistante scolaire qui guide par étapes avant de donner la réponse, avec fiches et QCM. Sur ia.notianote.fr et dans l'app mobile NotiaNote.",
+      en: "Study assistant that guides step by step before revealing the answer, with flashcards and quizzes. On ia.notianote.fr and in the NotiaNote mobile app.",
     },
-    note: { fr: "ia.notianote.fr", en: "ia.notianote.fr" },
+    note: { fr: "Web · App mobile", en: "Web · Mobile app" },
     featured: true,
   },
   {
