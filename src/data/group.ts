@@ -229,18 +229,18 @@ export const branches: Branch[] = [
     facts: {
       fr: [
         "Société fille de SHAI COMPANY FRANCE SAS, en cours de création en Estonie (OÜ)",
-        "Dédiée à l’exploitation de Soul Tracker sur bitixe.com",
+        "Dédiée à l’exploitation de Bitixe sur bitixe.com",
       ],
       en: [
         "Subsidiary of SHAI COMPANY FRANCE SAS, being incorporated in Estonia (OÜ)",
-        "Dedicated to operating Soul Tracker at bitixe.com",
+        "Dedicated to operating Bitixe at bitixe.com",
       ],
     },
     links: [{ label: "bitixe.com", href: "https://bitixe.com", external: true }],
     projects: [
       {
         id: "bitixe",
-        name: "Soul Tracker",
+        name: "Bitixe",
         icon: "/images/bitixe-icon.webp",
         slug: "bitixe",
         href: "https://bitixe.com",

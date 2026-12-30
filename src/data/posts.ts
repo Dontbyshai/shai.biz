@@ -100,10 +100,10 @@ const bitixeShot: PostImage = {
   height: 900,
   wide: true,
   alt: {
-    fr: "Soul Tracker en mode sombre : la fenêtre de choix du marché, avec des actions.",
-    en: "Soul Tracker in dark mode: the market picker, with stocks.",
+    fr: "Bitixe en mode sombre : la fenêtre de choix du marché, avec des actions.",
+    en: "Bitixe in dark mode: the market picker, with stocks.",
   },
-  caption: { fr: "Le choix du marché dans Soul Tracker.", en: "Picking a market in Soul Tracker." },
+  caption: { fr: "Le choix du marché dans Bitixe.", en: "Picking a market in Bitixe." },
 }
 
 const shaiscompanySite: PostImage = {
@@ -786,8 +786,8 @@ export const posts: Post[] = [
     date: "2026-10-20",
     title: { fr: "Kairo, mon moteur de trading", en: "Kairo, my trading engine" },
     description: {
-      fr: "Un bot de trading crypto en Python, 18 versions en huit jours, puis archivé. Il a mené à Soul Tracker.",
-      en: "A crypto trading bot in Python, 18 versions in eight days, then archived. It led to Soul Tracker.",
+      fr: "Un bot de trading crypto en Python, 18 versions en huit jours, puis archivé. Il a mené à Bitixe.",
+      en: "A crypto trading bot in Python, 18 versions in eight days, then archived. It led to Bitixe.",
     },
     links: [
       {
@@ -801,21 +801,21 @@ export const posts: Post[] = [
         "Il calcule des indicateurs (EMA, RSI, ATR, VWAP, ADX, OBV), cherche des setups (cassure, pullback, RSI), et fait des comptes rendus à une équipe d'agents IA : scalpeur, intraday, swing, risque et journal.",
         "## Huit jours de versions",
         "- 21 octobre, v4.0.1 : passage en réel.\n- 22 octobre, v4.0-stable puis v4.1 : stop et take profit par trade avec réparation automatique, récap toutes les 3 heures, filtre ADX.\n- 23 au 25 octobre, v4.2 à v4.2.6 : prise de gain partielle, suivi des ordres par identifiant, entrées limite avec délai, calcul du capital total pour le kill switch.\n- 28 octobre, v4.2.7 puis v4.3.0 : le moteur ne touche plus jamais aux positions manuelles, filtres de tendance, risque à 3 %. Je le renomme Kairo 1.",
-        "Le même jour, je commence [[bitixe|Soul Tracker]], et Kairo s'arrête là. Le 15 novembre, je fais le ménage dans le dépôt et je l'archive. Le README le précise : ce n'est pas fait pour trader de l'argent réel.",
+        "Le même jour, je commence [[bitixe|Bitixe]], et Kairo s'arrête là. Le 15 novembre, je fais le ménage dans le dépôt et je l'archive. Le README le précise : ce n'est pas fait pour trader de l'argent réel.",
       ],
       en: [
         "On the evening of 20 October 2026 I started v4.0 of my trading engine, first in paper mode (no real money). It was still called Trading v4. It runs in Python on a VPS, around the clock, and trades BTCUSDT on Bitunix.",
         "It computes indicators (EMA, RSI, ATR, VWAP, ADX, OBV), looks for setups (breakout, pullback, RSI), and reports to a team of AI agents: scalper, intraday, swing, risk and journal.",
         "## Eight days of versions",
         "- 21 October, v4.0.1: going live.\n- 22 October, v4.0-stable then v4.1: per-trade stop and take profit with automatic repair, a recap every 3 hours, an ADX filter.\n- 23 to 25 October, v4.2 to v4.2.6: partial profit-taking, order tracking by ID, limit entries with a timeout, total equity for the kill switch.\n- 28 October, v4.2.7 then v4.3.0: the engine never touches manual positions, trend filters, 3% risk. I renamed it Kairo 1.",
-        "That same day I started [[bitixe|Soul Tracker]], and Kairo stopped there. On 15 November I cleaned up the repo and archived it. The README says so: it's not meant for trading real money.",
+        "That same day I started [[bitixe|Bitixe]], and Kairo stopped there. On 15 November I cleaned up the repo and archived it. The README says so: it's not meant for trading real money.",
       ],
     },
   },
   {
     slug: "bitixe",
     date: "2026-10-29",
-    title: { fr: "Soul Tracker, ma plateforme de trading", en: "Soul Tracker, my trading platform" },
+    title: { fr: "Bitixe, ma plateforme de trading", en: "Bitixe, my trading platform" },
     description: {
       fr: "Commencée le 28 octobre 2026. Sa sortie n'a pas encore été programmée.",
       en: "Started on 28 October 2026. Its release hasn't been scheduled yet.",
@@ -829,18 +829,18 @@ export const posts: Post[] = [
     image: bitixeShot,
     paragraphs: {
       fr: [
-        "Le 28 octobre 2026 au matin, je commence un nouveau projet, qui s'appelle d'abord Essaim. Un peu plus d'une heure après, je le renomme Bitixe (aujourd'hui Soul Tracker). L'idée : rendre le trading crypto simple, en français.",
+        "Le 28 octobre 2026 au matin, je commence un nouveau projet, qui s'appelle d'abord Essaim. Un peu plus d'une heure après, je le renomme Bitixe. L'idée : rendre le trading crypto simple, en français.",
         "Le serveur est en Python (Flask, SQLite, waitress, derrière Nginx), et l'interface en JavaScript, HTML et CSS. Le compte se crée avec Google, Apple ou un e-mail, et c'est un portefeuille non custodial : les fonds restent à l'utilisateur.",
         "## Deux semaines de versions",
-        "- 29 octobre, v0.9.0-beta : nouvel accueil et première bêta. Le soir même, v0.10 et v0.11 : connexion des portefeuilles (EIP-6963, WalletConnect), copy trading avec page détail, parrainage, classement, prix de liquidation estimé.\n- 30 octobre, de la v0.11.5 à la v0.12.28 : graphiques avec les positions, portefeuille complet, compte Soul Tracker avec portefeuille intégré, achat par carte ou virement, échanges entre réseaux, et les actions, matières premières et obligations en plus des cryptos.\n- 2 et 3 novembre : nouvelle page d'accueil, l'appli passe sur app.bitixe.com, et des tests de frais de réseau offerts sur le réseau de test.\n- 11 novembre, v0.13 : TP/SL simplifiés, gain estimé, partage d'un trade avec une carte de résultat, appli installable sur le téléphone.",
-        "Le 8 décembre 2026 était la date affichée pour l'ouverture. Au 24 décembre, la sortie de [Soul Tracker](https://bitixe.com) n'a pas encore été programmée. Bitixe OÜ, la société estonienne qui doit porter Soul Tracker, est toujours en cours de création. Il est né juste après [[kairo|Kairo]], mais le moteur Kairo n'est pas dedans.",
+        "- 29 octobre, v0.9.0-beta : nouvel accueil et première bêta. Le soir même, v0.10 et v0.11 : connexion des portefeuilles (EIP-6963, WalletConnect), copy trading avec page détail, parrainage, classement, prix de liquidation estimé.\n- 30 octobre, de la v0.11.5 à la v0.12.28 : graphiques avec les positions, portefeuille complet, compte Bitixe avec portefeuille intégré, achat par carte ou virement, échanges entre réseaux, et les actions, matières premières et obligations en plus des cryptos.\n- 2 et 3 novembre : nouvelle page d'accueil, l'appli passe sur app.bitixe.com, et des tests de frais de réseau offerts sur le réseau de test.\n- 11 novembre, v0.13 : TP/SL simplifiés, gain estimé, partage d'un trade avec une carte de résultat, appli installable sur le téléphone.",
+        "Le 8 décembre 2026 était la date affichée pour l'ouverture. Au 24 décembre, la sortie de [Bitixe](https://bitixe.com) n'a pas encore été programmée. Bitixe OÜ, la société estonienne qui doit porter Bitixe, est toujours en cours de création. Il est né juste après [[kairo|Kairo]], mais le moteur Kairo n'est pas dedans.",
       ],
       en: [
-        "On the morning of 28 October 2026 I started a new project, first called Essaim. A little over an hour later I renamed it Bitixe (now Soul Tracker). The idea: make crypto trading simple, in French.",
+        "On the morning of 28 October 2026 I started a new project, first called Essaim. A little over an hour later I renamed it Bitixe. The idea: make crypto trading simple, in French.",
         "The server is Python (Flask, SQLite, waitress, behind Nginx), and the interface is JavaScript, HTML and CSS. You sign up with Google, Apple or an email, and it's a non-custodial wallet: the funds stay with the user.",
         "## Two weeks of versions",
-        "- 29 October, v0.9.0-beta: a new home page and the first beta. That same evening, v0.10 and v0.11: wallet connection (EIP-6963, WalletConnect), copy trading with a detail page, referrals, a leaderboard, estimated liquidation price.\n- 30 October, v0.11.5 to v0.12.28: charts showing positions, a full portfolio, a Soul Tracker account with a built-in wallet, buying by card or bank transfer, cross-chain swaps, and stocks, commodities and bonds on top of crypto.\n- 2 and 3 November: a new home page, the app moves to app.bitixe.com, and tests of sponsored network fees on the testnet.\n- 11 November, v0.13: simpler TP/SL, estimated profit, sharing a trade as a result card, an app you can install on your phone.",
-        "8 December 2026 was the date shown for the opening. As of 24 December, the release of [Soul Tracker](https://bitixe.com) hasn't been scheduled yet. Bitixe OÜ, the Estonian company meant to run Soul Tracker, is still being incorporated. It was born right after [[kairo|Kairo]], but the Kairo engine isn't in it.",
+        "- 29 October, v0.9.0-beta: a new home page and the first beta. That same evening, v0.10 and v0.11: wallet connection (EIP-6963, WalletConnect), copy trading with a detail page, referrals, a leaderboard, estimated liquidation price.\n- 30 October, v0.11.5 to v0.12.28: charts showing positions, a full portfolio, a Bitixe account with a built-in wallet, buying by card or bank transfer, cross-chain swaps, and stocks, commodities and bonds on top of crypto.\n- 2 and 3 November: a new home page, the app moves to app.bitixe.com, and tests of sponsored network fees on the testnet.\n- 11 November, v0.13: simpler TP/SL, estimated profit, sharing a trade as a result card, an app you can install on your phone.",
+        "8 December 2026 was the date shown for the opening. As of 24 December, the release of [Bitixe](https://bitixe.com) hasn't been scheduled yet. Bitixe OÜ, the Estonian company meant to run Bitixe, is still being incorporated. It was born right after [[kairo|Kairo]], but the Kairo engine isn't in it.",
       ],
     },
   },
@@ -862,11 +862,11 @@ export const posts: Post[] = [
     paragraphs: {
       fr: [
         "Le 2 novembre 2026, je crée un dépôt privé, shaiscompany, pour mettre à jour le site de [[shai-company|Shaï Company]] sans repartir du code React : un script Python, `patch.py`, modifie directement le site compilé, puis le dossier `dist/` part en ligne derrière Nginx.",
-        "Le soir même, je passe le site en version statique optimisée, j'ajoute les nouvelles apps, le vrai logo de Bitixe (le B avec une bougie) et un aperçu de l'appli Soul Tracker en trois captures. Le 9 novembre, Love Map a ses propres pages de confidentialité et de CGU.",
+        "Le soir même, je passe le site en version statique optimisée, j'ajoute les nouvelles apps, le vrai logo de Bitixe (le B avec une bougie) et un aperçu de l'appli Bitixe en trois captures. Le 9 novembre, Love Map a ses propres pages de confidentialité et de CGU.",
       ],
       en: [
         "On 2 November 2026 I created a private repo, shaiscompany, to update the [[shai-company|Shaï Company]] site without going back to the React code: a Python script, `patch.py`, edits the built site directly, then the `dist/` folder goes live behind Nginx.",
-        "That evening I switched the site to an optimised static build, added the new apps, the real Bitixe logo (the B with a candle) and a three-screenshot preview of the Soul Tracker app. On 9 November, Love Map got its own privacy and terms pages.",
+        "That evening I switched the site to an optimised static build, added the new apps, the real Bitixe logo (the B with a candle) and a three-screenshot preview of the Bitixe app. On 9 November, Love Map got its own privacy and terms pages.",
       ],
     },
   },
@@ -1105,14 +1105,14 @@ export const posts: Post[] = [
       fr: [
         "Je fais le point au 24 décembre 2026, sans gonfler.",
         "NotiaNote est présenté sur [notianote.fr](https://notianote.fr) pour iPhone, Android et le web. Notia tourne sur [ia.notianote.fr](https://ia.notianote.fr). Left to Live est toujours sur l’App Store. Fuel Tracker aussi, avec le site [fueltracker.fr](https://fueltracker.fr). ProbaGoal est sur [probagoal.com](https://probagoal.com).",
-        "La sortie de [Soul Tracker](https://bitixe.com) n’a pas encore été programmée. Bitixe OÜ est en cours de création. Love Map, 1 jour 1 fait et AutoTracker sont encore en construction. NotiaNote Éducation est en préparation.",
+        "La sortie de [Bitixe](https://bitixe.com) n’a pas encore été programmée. Bitixe OÜ est en cours de création. Love Map, 1 jour 1 fait et AutoTracker sont encore en construction. NotiaNote Éducation est en préparation.",
         "Shai Company reste un nom commercial. SHAI COMPANY FRANCE SASU porte NotiaNote App, NotiaNote IA et Left to Live. Le détail est sur le [Plan](/plan/). shaicompany.com est disponible et accessible. Snowbound est toujours ouvert pour les fêtes.",
         "Côté perso, KubePlaza est sorti le 22 décembre, et ce site change de peau pour coller au nouveau style. Les chiffres GitHub de @Dontbyshai se lisent maintenant à l’ouverture de la page, plus seulement au dernier déploiement.",
       ],
       en: [
         "A plain status note on 24 December 2026.",
         "NotiaNote is listed on [notianote.fr](https://notianote.fr) for iPhone, Android and the web. Notia runs at [ia.notianote.fr](https://ia.notianote.fr). Left to Live is still on the App Store. So is Fuel Tracker, with [fueltracker.fr](https://fueltracker.fr). ProbaGoal is at [probagoal.com](https://probagoal.com).",
-        "The release of [Soul Tracker](https://bitixe.com) hasn’t been scheduled yet. Bitixe OÜ is being incorporated. Love Map, 1 jour 1 fait and AutoTracker are still in development. NotiaNote Éducation is in preparation.",
+        "The release of [Bitixe](https://bitixe.com) hasn’t been scheduled yet. Bitixe OÜ is being incorporated. Love Map, 1 jour 1 fait and AutoTracker are still in development. NotiaNote Éducation is in preparation.",
         "Shai Company remains a trade name. SHAI COMPANY FRANCE SASU runs NotiaNote App, NotiaNote IA and Left to Live. The breakdown is on the [Map](/plan/). shaicompany.com is available and open to everyone. Snowbound is still open for the holidays.",
         "On the personal side, KubePlaza shipped on 22 December, and this site is changing skin to match the new style. GitHub figures for @Dontbyshai now load when the page opens, not only at the last deploy.",
       ],
