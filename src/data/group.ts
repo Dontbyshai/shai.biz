@@ -269,8 +269,8 @@ export const personalProjects: GroupProject[] = [
     name: "Serpentix",
     icon: "/images/serpentix-icon.svg",
     slug: "serpentix",
-    href: "https://github.com/Dontbyshai/serpentix",
-    note: { fr: "Jeu Snake 1v1 en ligne", en: "Online 1v1 Snake game" },
+    href: "https://shai.biz/serpentix/",
+    note: { fr: "Jeu Snake 1v1, jouable en ligne sur shai.biz", en: "1v1 Snake game, playable online at shai.biz" },
     status: "live",
   },
   {
