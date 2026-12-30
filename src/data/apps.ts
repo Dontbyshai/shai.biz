@@ -76,8 +76,8 @@ export const apps: AppItem[] = [
     href: "https://bitixe.com",
     entity: { fr: "Bitixe OÜ (en création)", en: "Bitixe OÜ (incorporating)" },
     category: "shai-company",
-    status: "live",
-    statusLabel: { fr: "En ligne", en: "Live" },
+    status: "soon",
+    statusLabel: { fr: "Bientôt", en: "Soon" },
     platform: { fr: "Web", en: "Web" },
     summary: {
       fr: "Plateforme de trading crypto pensée pour aller vite : marchés, graphiques et ordres au même endroit, portée par Bitixe OÜ.",
