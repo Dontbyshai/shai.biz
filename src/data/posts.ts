@@ -1069,29 +1069,6 @@ export const posts: Post[] = [
     },
   },
   {
-    slug: "nsi-refont",
-    date: "2026-12-14",
-    title: { fr: "La refonte NSI est en ligne", en: "The NSI rewrite is live" },
-    description: {
-      fr: "La version 5 de NSI-refont est en ligne sur nsi.shai.biz : toutes les pages sont interactives.",
-      en: "Version 5 of NSI-refont is live at nsi.shai.biz: every page is interactive.",
-    },
-    links: [
-      { href: "https://nsi.shai.biz", label: { fr: "nsi.shai.biz", en: "nsi.shai.biz" } },
-      { href: "https://github.com/Dontbyshai/NSI-refont", label: { fr: "Dépôt GitHub", en: "GitHub repo" } },
-    ],
-    paragraphs: {
-      fr: [
-        "Le 14 décembre 2026, j’ouvre le dépôt NSI-refont. C’est la suite du travail de NSI, après le QCM de l’an dernier et Serpentix en novembre.",
-        "La version 5 est en ligne sur [nsi.shai.biz](https://nsi.shai.biz). Le README le dit : toutes les pages sont en ligne et interactives. Le 18 décembre, je pousse encore des mises à jour sur le dépôt.",
-      ],
-      en: [
-        "On 14 December 2026 I opened the NSI-refont repo. It follows the earlier NSI work, after last year’s quiz and Serpentix in November.",
-        "Version 5 is live at [nsi.shai.biz](https://nsi.shai.biz). The README says every page is live and interactive. On 18 December I pushed more updates to the repo.",
-      ],
-    },
-  },
-  {
     slug: "kubeplaza",
     date: "2026-12-22",
     title: { fr: "KubePlaza, un serveur Minecraft mini-jeux", en: "KubePlaza, a Minecraft minigame server" },

@@ -57,7 +57,6 @@ export const repos: Repo[] = [
     language: "CSS",
     created: "2026-12-14",
     site: "https://nsi.shai.biz",
-    blogSlug: "nsi-refont",
   },
   {
     name: "NotiaNote Connexion",
