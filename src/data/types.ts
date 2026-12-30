@@ -1,6 +1,6 @@
 export type Locale = "fr" | "en"
 
-export type Localized = Record<Locale, string>
+export type Localized<T = string> = Record<Locale, T>
 
 export type PostImage = {
   src: string

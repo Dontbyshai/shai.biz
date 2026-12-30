@@ -1,0 +1,415 @@
+---
+import Base from "@/layouts/Base.astro"
+import "@/styles/mail.css"
+import type { Locale } from "@/data/types"
+import { t } from "@/i18n/ui"
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const fr = locale === "fr"
+---
+
+<Base
+  locale={locale}
+  path="/subdomain/"
+  title={t(locale, "subdomainTitle")}
+  description={t(locale, "subdomainLede")}
+>
+  <div class="page">
+    <header class="page-head rise" style="--i:0">
+      <p class="eyebrow">shai.biz / {fr ? "sous-domaine" : "subdomain"}</p>
+      <h1 class="display">
+        {fr ? <>Un sous-domaine <em>.shai.biz</em></> : <>A <em>.shai.biz</em> subdomain</>}
+      </h1>
+      <p class="lede">
+        {
+          fr
+            ? "Tu veux un sous-domaine personnalisé en *.shai.biz pour héberger ou rediriger ton projet ? Choisis-le, précise ta cible, et je valide moi-même chaque demande par mail."
+            : "Want a custom *.shai.biz subdomain for your project? Pick a name, set your target, and I manually review every request by email."
+        }
+      </p>
+    </header>
+
+    <div class="sub-grid">
+      <section class="tile m-card form-card rise" style="--i:1" aria-labelledby="sub-form-title">
+        <div class="preview" aria-live="polite">
+          <p class="m-kicker" id="sub-form-title">{fr ? "Ton sous-domaine" : "Your subdomain"}</p>
+          <p class="addr"><span data-sub-preview>mon-projet</span><span class="dom">.shai.biz</span></p>
+          <p class="avail" data-sub-avail></p>
+        </div>
+
+        <form data-sub-form data-locale={locale} novalidate>
+          <div class="m-field">
+            <label class="m-label" for="sub-slug">{fr ? "Le sous-domaine que tu veux" : "Desired subdomain"}</label>
+            <div class="m-suffix">
+              <input
+                class="m-input"
+                id="sub-slug"
+                name="slug"
+                required
+                minlength="2"
+                maxlength="32"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="mon-projet"
+              />
+              <span>.shai.biz</span>
+            </div>
+            <p class="m-hint">
+              {fr
+                ? "2 à 32 caractères : lettres minuscules, chiffres et tirets au milieu."
+                : "2 to 32 characters: lowercase letters, digits and hyphens in the middle."}
+            </p>
+          </div>
+
+          <div class="sub-two">
+            <div class="m-field">
+              <label class="m-label" for="sub-type">{fr ? "Type de cible" : "Target type"}</label>
+              <select class="m-input" id="sub-type" name="type">
+                <option value="CNAME">CNAME</option>
+                <option value="URL">{fr ? "Redirection URL" : "URL redirect"}</option>
+                <option value="GitHub Pages">GitHub Pages</option>
+                <option value="Vercel">Vercel</option>
+                <option value="IP (A / AAAA)">IP (A / AAAA)</option>
+                <option value="Autre">{fr ? "Autre" : "Other"}</option>
+              </select>
+            </div>
+            <div class="m-field">
+              <label class="m-label" for="sub-target">{fr ? "Cible (URL, CNAME ou IP)" : "Target (URL, CNAME or IP)"}</label>
+              <input
+                class="m-input"
+                id="sub-target"
+                name="target"
+                required
+                maxlength="200"
+                placeholder="username.github.io"
+              />
+            </div>
+          </div>
+
+          <div class="m-field">
+            <label class="m-label" for="sub-desc">{fr ? "Courte description du projet" : "Short project description"}</label>
+            <textarea
+              class="m-textarea"
+              id="sub-desc"
+              name="description"
+              required
+              minlength="10"
+              maxlength="500"
+              placeholder={fr ? "Ce que fait ton projet, pourquoi tu veux ce sous-domaine…" : "What your project does, why you want this subdomain…"}
+            ></textarea>
+            <p class="m-hint"><span data-sub-count>0</span> / 500</p>
+          </div>
+
+          <div class="m-field">
+            <label class="m-label" for="sub-contact">{fr ? "Ton adresse mail de contact" : "Your contact email"}</label>
+            <input
+              class="m-input"
+              id="sub-contact"
+              name="contact"
+              type="email"
+              required
+              maxlength="254"
+              autocomplete="email"
+              placeholder={fr ? "toi@exemple.fr" : "you@example.com"}
+            />
+            <p class="m-hint">
+              {fr
+                ? "C'est là que je te réponds avec la confirmation et les infos DNS."
+                : "I will reply there with confirmation and DNS instructions."}
+            </p>
+          </div>
+
+          <div class="m-hp" aria-hidden="true">
+            <label for="sub-site">Ne pas remplir</label>
+            <input id="sub-site" name="site" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="m-row">
+            <button class="m-btn" type="submit" data-sub-submit>
+              {fr ? "Envoyer ma demande" : "Send request"}
+            </button>
+          </div>
+          <p class="m-msg" data-sub-msg role="alert"></p>
+        </form>
+
+        <div class="done" data-sub-done hidden>
+          <p class="m-kicker">{fr ? "Demande envoyée" : "Request sent"}</p>
+          <p class="m-title">{fr ? "Merci !" : "Thank you!"}</p>
+          <p class="m-sub">
+            {fr ? "Ta demande pour " : "Your request for "}
+            <strong data-sub-done-host></strong>
+            {fr
+              ? " a bien été transmise à Shaï. Tu recevras une réponse par mail avec la validation et les infos DNS."
+              : " has been sent to Shaï. You will receive an email reply with confirmation and DNS details."}
+          </p>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="tile m-card rise" style="--i:2">
+          <p class="m-kicker">{fr ? "Comment ça marche" : "How it works"}</p>
+          <ol class="how">
+            <li>
+              <b>{fr ? "Tu choisis le nom" : "Pick a name"}</b>
+              <span>{fr ? "Vérifie le format et la disponibilité en direct." : "Check format and availability live."}</span>
+            </li>
+            <li>
+              <b>{fr ? "Tu indiques ta cible" : "Set your target"}</b>
+              <span>{fr ? "GitHub Pages, Vercel, CNAME, IP ou redirection." : "GitHub Pages, Vercel, CNAME, IP or redirect."}</span>
+            </li>
+            <li>
+              <b>{fr ? "Je valide par mail" : "Manual review"}</b>
+              <span>{fr ? "Je reçois ta demande sur mon mail et je configure l'entrée DNS." : "I review your request by email and set up the DNS record."}</span>
+            </li>
+            <li>
+              <b>{fr ? "Ton projet est en ligne" : "Go live"}</b>
+              <span>{fr ? "Je te renvoie la confirmation dès que ton sous-domaine répond." : "I reply once your subdomain is live."}</span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="tile m-card rise" style="--i:3">
+          <p class="m-kicker">{fr ? "Règles rapides" : "Quick rules"}</p>
+          <ul class="perks">
+            <li>{fr ? "Lettres minuscules, chiffres et tirets (2 à 32 caractères)" : "Lowercase letters, digits and hyphens (2–32 chars)"}</li>
+            <li>{fr ? "Noms réservés (www, mail, api, admin, nsi, perso…) indisponibles" : "Reserved names (www, mail, api, admin, nsi, perso…) unavailable"}</li>
+            <li>{fr ? "Validation manuelle par Shaï, réponse directe par e-mail" : "Manual approval by Shaï, direct email reply"}</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { api, solveChallenge } from "@/lib/mail-api"
+
+  const RESERVED = new Set([
+    "www", "mail", "webmail", "smtp", "imap", "pop", "ftp", "api", "admin", "root",
+    "nsi", "perso", "serpentix", "blog", "cdn", "static", "assets", "dev", "staging",
+    "test", "status", "auth", "login", "sso", "vpn", "ssh", "dns", "mx", "ns1", "ns2",
+  ])
+
+  const form = document.querySelector<HTMLFormElement>("[data-sub-form]")
+  if (form) {
+    const fr = form.dataset.locale !== "en"
+    const slugIn = form.querySelector<HTMLInputElement>("#sub-slug")!
+    const typeIn = form.querySelector<HTMLSelectElement>("#sub-type")!
+    const targetIn = form.querySelector<HTMLInputElement>("#sub-target")!
+    const descIn = form.querySelector<HTMLTextAreaElement>("#sub-desc")!
+    const contactIn = form.querySelector<HTMLInputElement>("#sub-contact")!
+    const siteIn = form.querySelector<HTMLInputElement>("#sub-site")!
+    const preview = document.querySelector<HTMLElement>("[data-sub-preview]")!
+    const avail = document.querySelector<HTMLElement>("[data-sub-avail]")!
+    const count = document.querySelector<HTMLElement>("[data-sub-count]")!
+    const msg = document.querySelector<HTMLElement>("[data-sub-msg]")!
+    const submitBtn = document.querySelector<HTMLButtonElement>("[data-sub-submit]")!
+    const done = document.querySelector<HTMLElement>("[data-sub-done]")!
+    const doneHost = document.querySelector<HTMLElement>("[data-sub-done-host]")!
+
+    const cleanSlug = (v: string) => v.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 32)
+    const validSlug = (s: string) => /^[a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])?$/.test(s)
+
+    const updateSlug = () => {
+      const s = cleanSlug(slugIn.value)
+      if (slugIn.value !== s) slugIn.value = s
+      preview.textContent = s || "mon-projet"
+      if (!s) {
+        avail.textContent = ""
+        avail.className = "avail"
+      } else if (RESERVED.has(s)) {
+        avail.textContent = fr ? "✗ Sous-domaine déjà réservé" : "✗ Reserved subdomain"
+        avail.className = "avail no"
+      } else if (!validSlug(s)) {
+        avail.textContent = fr ? "✗ 2–32 car., sans tiret au début/fin" : "✗ 2–32 chars, no leading/trailing hyphen"
+        avail.className = "avail no"
+      } else {
+        avail.textContent = fr ? "✓ Disponible (format valide)" : "✓ Available (valid format)"
+        avail.className = "avail ok"
+      }
+    }
+
+    slugIn.addEventListener("input", updateSlug)
+    descIn.addEventListener("input", () => {
+      count.textContent = String(descIn.value.length)
+    })
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault()
+      msg.textContent = ""
+      const slug = cleanSlug(slugIn.value)
+      if (!validSlug(slug) || RESERVED.has(slug)) {
+        msg.textContent = RESERVED.has(slug)
+          ? (fr ? "Ce sous-domaine est réservé." : "This subdomain is reserved.")
+          : (fr ? "Choisis un sous-domaine valide (2 à 32 caractères)." : "Please enter a valid subdomain (2–32 chars).")
+        slugIn.focus()
+        return
+      }
+      const target = targetIn.value.trim()
+      const description = descIn.value.trim()
+      const contact = contactIn.value.trim()
+      if (!target || description.length < 10 || !contact.includes("@")) {
+        msg.textContent = fr
+          ? "Merci de remplir la cible, une description (10 car. min.) et une adresse mail valide."
+          : "Please fill in the target, a description (10+ chars) and a valid email."
+        return
+      }
+
+      submitBtn.disabled = true
+      const host = `${slug}.shai.biz`
+      try {
+        const pow = await solveChallenge()
+        const r = await api("/sous-domaine", {
+          method: "POST",
+          body: JSON.stringify({
+            slug,
+            type: typeIn.value,
+            target,
+            description,
+            contact,
+            site: siteIn.value,
+            pow,
+          }),
+        })
+        if (!r.ok) throw new Error(r.error || "API error")
+        form.hidden = true
+        doneHost.textContent = host
+        done.hidden = false
+      } catch {
+        const subject = encodeURIComponent(`[shai.biz] Demande de sous-domaine : ${host}`)
+        const body = encodeURIComponent(
+          `Sous-domaine souhaité : ${host}\nType : ${typeIn.value}\nCible : ${target}\nDescription : ${description}\nContact : ${contact}`
+        )
+        window.location.href = `mailto:hello@shai.biz?subject=${subject}&body=${body}`
+        msg.textContent = fr
+          ? "Ouverture de ton client mail pour envoyer la demande directement à hello@shai.biz."
+          : "Opening your email client to send the request directly to hello@shai.biz."
+      } finally {
+        submitBtn.disabled = false
+      }
+    })
+  }
+</script>
+
+<style>
+  .page-head em {
+    font-style: italic;
+    color: var(--accent-ink);
+  }
+  .sub-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 1.15rem;
+    align-items: start;
+  }
+  .side {
+    display: grid;
+    gap: 1.15rem;
+  }
+  .preview {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.35rem;
+    border-bottom: 1px dashed var(--line-strong);
+  }
+  .addr {
+    font-size: clamp(1.65rem, 3.3vw, 2.45rem);
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-top: 0.35rem;
+    word-break: break-all;
+  }
+  .addr .dom {
+    color: var(--accent-ink);
+  }
+  .avail {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    min-height: 1.2em;
+    margin-top: 0.45rem;
+  }
+  .avail.ok { color: #22c55e; }
+  .avail.no { color: #ef4444; }
+  .sub-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    align-items: end;
+    margin-bottom: 1rem;
+  }
+  .how {
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    gap: 0.9rem;
+    margin: 0.85rem 0 0;
+    padding: 0;
+  }
+  .how li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    row-gap: 0.12rem;
+    align-items: baseline;
+  }
+  .how li::before {
+    content: counter(step);
+    grid-row: span 2;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 999px;
+    background: var(--tile-2);
+    border: 1px solid var(--line);
+    color: var(--accent-ink);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: grid;
+    place-items: center;
+  }
+  .how b {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .how span {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .perks {
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+    margin: 0.85rem 0 0;
+    padding: 0;
+    font-size: 0.84rem;
+    color: var(--ink-2);
+    line-height: 1.45;
+  }
+  .perks li {
+    display: grid;
+    grid-template-columns: 0.5rem minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: baseline;
+  }
+  .perks li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    transform: translateY(-1px);
+  }
+  @media (max-width: 860px) {
+    .sub-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .sub-two { grid-template-columns: 1fr; }
+  }
+</style>

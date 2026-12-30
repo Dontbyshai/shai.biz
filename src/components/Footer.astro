@@ -1,88 +1,42 @@
 ---
 import Icon from "@/components/Icon.astro"
+import Logo from "@/components/Logo.astro"
+import { SOCIALS } from "@/data/site"
 import type { Locale } from "@/data/types"
+import { localizedPath } from "@/lib/paths"
 
 interface Props {
   locale: Locale
   path: string
 }
-const links = [
-  { href: "https://github.com/Dontbyshai", label: "GitHub", icon: "github" },
-  { href: "https://twitter.com/Dontbyshai", label: "X", icon: "x" },
-  { href: "https://www.linkedin.com/in/shai-chomette-dugat-276a542a0/", label: "LinkedIn", icon: "linkedin" },
-  { href: "https://www.instagram.com/dontbyshai/", label: "Instagram", icon: "instagram" },
-  { href: "mailto:hello@shai.biz", label: "E-mail", icon: "mail" },
-] as const
+const { locale } = Astro.props
+const L = (p: string) => localizedPath(locale, p)
 ---
 
 <footer class="foot">
-  <p>
-    <span class="mark">shai.biz</span>
-    <span class="copy">© 2026 Shaï Chomette-Dugat</span>
-  </p>
-  <ul>
-    {
-      links.map((l) => (
-        <li>
-          <a href={l.href} aria-label={l.label} title={l.label} rel={l.href.startsWith("http") ? "me noopener" : undefined}>
-            <Icon name={l.icon} size={16} />
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  <div class="foot-simple">
+    <div class="foot-id">
+      <a class="brand" href={L("/")} aria-label="shai.biz">
+        <Logo size={20} />
+      </a>
+      <span class="foot-copy">© 2026 Shaï Chomette-Dugat</span>
+    </div>
+    <ul class="foot-socials">
+      {
+        SOCIALS.map((s) => (
+          <li>
+            <a
+              href={s.href}
+              aria-label={s.label}
+              title={s.label}
+              target={s.href.startsWith("http") ? "_blank" : undefined}
+              rel={s.href.startsWith("http") ? "me noopener noreferrer" : undefined}
+            >
+              <Icon name={s.icon} size={17} />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </footer>
-
-<style>
-  .foot {
-    margin-top: 3.5rem;
-    padding-top: 1.125rem;
-    border-top: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    color: var(--muted);
-    font-size: .8125rem;
-  }
-  p {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-  }
-  .mark {
-    font-family: var(--font-serif);
-    font-size: .9375rem;
-    font-style: italic;
-    color: var(--ink);
-    padding: 1px .5rem .125rem;
-    background: var(--tile-2);
-    border: 1px solid var(--line);
-    border-radius: .375rem;
-  }
-  ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    gap: .25rem;
-  }
-  a {
-    width: 2rem;
-    height: 2rem;
-    display: grid;
-    place-items: center;
-    border-radius: .5rem;
-    color: var(--muted);
-    transition:
-      color 0.2s,
-      background 0.2s,
-      transform 0.3s var(--ease);
-  }
-  a:hover {
-    color: var(--accent-ink);
-    background: var(--tile-2);
-    transform: translateY(-.125rem);
-  }
-</style>

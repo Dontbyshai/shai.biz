@@ -1,6 +1,4 @@
 ---
-import "@fontsource-variable/newsreader/opsz.css"
-import "@fontsource-variable/newsreader/opsz-italic.css"
 import "@fontsource-variable/geist"
 import "@fontsource-variable/geist-mono"
 import "@/styles/global.css"
@@ -18,12 +16,12 @@ interface Props {
   description?: string
   image?: string
   wide?: boolean
-  /** Pages sans version anglaise (adresses @shai.biz) */
   frOnly?: boolean
   noindex?: boolean
+  hero?: boolean
 }
 
-const { locale, path, title, description, image, wide = false, frOnly = false, noindex = false } = Astro.props
+const { locale, path, title, description, image, frOnly = false, noindex = false } = Astro.props
 const fullTitle = title ? `${title} · shai.biz` : "Shaï Chomette-Dugat · shai.biz"
 const desc = description ?? SITE.description[locale]
 const canonical = new URL(localizedPath(locale, path), Astro.site)
@@ -35,7 +33,7 @@ const ogImage = new URL(image ?? "/apple-touch-icon.png", Astro.site).href
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -52,70 +50,57 @@ const ogImage = new URL(image ?? "/apple-touch-icon.png", Astro.site).href
     <meta property="og:image" content={ogImage} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@Dontbyshai" />
-    <meta name="theme-color" content="#f3eee5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)" />
+    <meta name="twitter:site" content="@dontbyshai" />
+    <meta name="theme-color" content="#f8fafc" />
     <script is:inline>
-      ;(() => {
-        const saved = localStorage.getItem("theme")
-        const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches
-        document.documentElement.dataset.theme = dark ? "dark" : "light"
+      ;(function () {
+        try {
+          var saved = localStorage.getItem("shai-theme") || localStorage.getItem("theme")
+          var theme = saved === "dark" || saved === "light" ? saved : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+          document.documentElement.dataset.theme = theme
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#f7f7f8")
+        } catch (e) {}
+      })()
+    </script>
+      <script is:inline>
+      ;(function () {
+        try {
+          if (localStorage.getItem("shai_lang_pref")) return
+          var p = location.pathname || "/"
+          if (p.indexOf("/en/") === 0 || p === "/en" || p.indexOf("/mail") === 0) return
+          var tz = ""
+          try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "" } catch (e) {}
+          var langs = navigator.languages && navigator.languages.length ? Array.from(navigator.languages) : [navigator.language || ""]
+          var isFr = tz === "Europe/Paris" || langs.some(function (l) { return String(l).toLowerCase().indexOf("fr") === 0 })
+          if (!isFr) {
+            var target = "/en" + (p.charAt(0) === "/" ? p : "/" + p)
+            location.replace(target + location.search + location.hash)
+          }
+        } catch (e) {}
       })()
     </script>
   </head>
   <body>
+    <canvas class="pixel-bg" data-pixel-bg aria-hidden="true"></canvas>
     <a class="skip" href="#main">{t(locale, "skip")}</a>
     <div class="frame">
       <Sidebar locale={locale} path={path} frOnly={frOnly} />
       <div class="column">
-        <main id="main" class:list={["main", { wide }]}>
+        <main id="main" class:list={["main", { "page-mail": path.startsWith("/mail") }]}>
           <slot />
         </main>
         <Footer locale={locale} path={path} />
       </div>
     </div>
-    <script is:inline>
-      document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const root = document.documentElement
-          const next = root.dataset.theme === "dark" ? "light" : "dark"
-          document.body.classList.add("theme-anim")
-          root.dataset.theme = next
-          localStorage.setItem("theme", next)
-          setTimeout(() => document.body.classList.remove("theme-anim"), 400)
-        })
-      })
+    <script>
+      import { mountDome } from "@/scripts/dome"
+      import { initSiteMotion } from "@/scripts/motion"
+      import { mountPixelBackdrop } from "@/scripts/pixel-bg"
+      initSiteMotion()
+      const bg = document.querySelector<HTMLCanvasElement>("[data-pixel-bg]")
+      if (bg) mountPixelBackdrop(bg)
+      document.querySelectorAll<HTMLCanvasElement>("[data-dome]").forEach((c) => mountDome(c))
     </script>
   </body>
 </html>
-
-<style>
-  .frame {
-    display: grid;
-    grid-template-columns: var(--side) minmax(0, 1fr);
-    max-width: 117.5rem;
-    margin: 0 auto;
-    min-height: 100vh;
-    min-height: 100dvh;
-  }
-  .column {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    padding: 2.25rem clamp(1.5rem, 3vw, 3.5rem) 1.75rem .25rem;
-  }
-  .main {
-    flex: 1;
-    width: 100%;
-    container-type: inline-size;
-    container-name: main;
-  }
-  @media (max-width: 860px) {
-    .frame {
-      grid-template-columns: 1fr;
-    }
-    .column {
-      padding: 1.125rem 1rem 1.5rem;
-    }
-  }
-</style>

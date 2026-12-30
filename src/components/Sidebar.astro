@@ -12,23 +12,25 @@ interface Props {
 }
 const { locale, path, frOnly = false } = Astro.props
 const here = localizedPath(locale, path)
+const other = otherLocale(locale)
+const switchHref = frOnly ? localizedPath(other, "/") : localizedPath(other, path)
+
 const items = [
-  { href: localizedPath(locale, "/blog/"), label: t(locale, "blog") },
   { href: localizedPath(locale, "/work/"), label: t(locale, "work") },
   { href: localizedPath(locale, "/plan/"), label: t(locale, "plan") },
+  { href: localizedPath(locale, "/blog/"), label: t(locale, "blog") },
   { href: localizedPath(locale, "/about/"), label: t(locale, "about") },
-  ...(locale === "fr" ? [{ href: "/mail/", label: t(locale, "mail") }] : []),
+  { href: "/mail/", label: t(locale, "mail") },
+  { href: localizedPath(locale, "/subdomain/"), label: t(locale, "subdomain") },
 ]
-const other = otherLocale(locale)
 ---
 
 <aside class="side">
   <div class="side-inner">
-    <a class="brand" href={localizedPath(locale, "/")} aria-label="shai.biz">
+    <a class="brand" href={localizedPath(locale, "/")} aria-label="shai.biz — Accueil">
       <Logo />
-      <span class="wm">shai<span>.biz</span></span>
     </a>
-    <nav aria-label={t(locale, "nav")}>
+    <nav class="side-nav" aria-label={t(locale, "nav")}>
       <ul>
         {
           items.map((item) => (
@@ -41,168 +43,39 @@ const other = otherLocale(locale)
         }
       </ul>
     </nav>
-    <div class="tools">
-      <a class="tool lang" href={frOnly ? localizedPath(other, "/") : localizedPath(other, path)} hreflang={other} lang={other} title={t(locale, "langSwitch")}>
-        {t(locale, "langShort")}
-      </a>
-      <button class="tool" type="button" data-theme-toggle aria-label={t(locale, "theme")} title={t(locale, "theme")}>
-        <Icon name="sun" size={16} class="i-sun" />
-        <Icon name="moon" size={16} class="i-moon" />
-      </button>
+    <div class="side-foot">
+      <div class="tools">
+        <a
+          class="lang-pill"
+          href={switchHref}
+          hreflang={other}
+          lang={other}
+          data-lang-switch={other}
+          title={locale === "fr" ? "Switch to English" : "Passer en français"}
+          aria-label={locale === "fr" ? "Switch to English" : "Passer en français"}
+        >
+          <span class:list={{ active: locale === "fr" }}>FR</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span class:list={{ active: locale === "en" }}>EN</span>
+        </a>
+        <button class="tool" type="button" data-theme-toggle aria-label={locale === "fr" ? "Changer de thème" : "Toggle theme"} title={locale === "fr" ? "Changer de thème" : "Toggle theme"}>
+          <Icon name="sun" size={15} class="i-sun" />
+          <Icon name="moon" size={15} class="i-moon" />
+        </button>
+      </div>
     </div>
   </div>
 </aside>
 
-<style>
-  .side {
-    position: relative;
-  }
-  .side-inner {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    padding: 2.25rem 1.5rem 1.75rem 1.75rem;
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: .8125rem;
-    font-weight: 600;
-    font-size: .9375rem;
-    padding: .125rem 0;
-    letter-spacing: -0.01em;
-    width: fit-content;
-  }
-  .wm span {
-    color: var(--muted);
-    font-weight: 400;
-  }
-  nav ul {
-    list-style: none;
-    margin: 2.25rem 0 0;
-    padding: 0;
-    display: grid;
-    gap: .25rem;
-  }
-  nav a {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    padding: .375rem 0;
-    color: var(--ink-2);
-    font-size: .9375rem;
-    transition:
-      color 0.2s,
-      transform 0.3s var(--ease);
-  }
-  nav a::before {
-    content: "";
-    width: .375rem;
-    height: .375rem;
-    border-radius: 6.1875rem;
-    background: var(--accent);
-    margin-right: 0;
-    transform: scale(0);
-    width: 0;
-    transition:
-      transform 0.3s var(--ease),
-      width 0.3s var(--ease),
-      margin 0.3s var(--ease);
-  }
-  nav a:hover {
-    color: var(--ink);
-    transform: translateX(.125rem);
-  }
-  nav a[aria-current="page"] {
-    color: var(--ink);
-  }
-  nav a[aria-current="page"]::before {
-    transform: scale(1);
-    width: .375rem;
-    margin-right: .625rem;
-  }
-  .tools {
-    margin-top: auto;
-    display: flex;
-    gap: .375rem;
-  }
-  .tool {
-    height: 2rem;
-    min-width: 2rem;
-    padding: 0 .5rem;
-    display: inline-grid;
-    place-items: center;
-    border-radius: .5rem;
-    border: 1px solid var(--line);
-    background: var(--tile);
-    color: var(--ink-2);
-    font-family: var(--font-mono);
-    font-size: .71875rem;
-    font-weight: 500;
-    transition:
-      border-color 0.2s,
-      color 0.2s,
-      background 0.2s;
-  }
-  .tool:hover {
-    border-color: var(--line-strong);
-    color: var(--accent-ink);
-  }
-  .tool :global(.i-moon) {
-    display: none;
-  }
-  :global([data-theme="dark"]) .tool :global(.i-sun) {
-    display: none;
-  }
-  :global([data-theme="dark"]) .tool :global(.i-moon) {
-    display: block;
-  }
-
-  @media (max-width: 860px) {
-    .side {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
-      backdrop-filter: blur(.875rem) saturate(1.4);
-      -webkit-backdrop-filter: blur(.875rem) saturate(1.4);
-      border-bottom: 1px solid var(--line);
-    }
-    .side-inner {
-      position: static;
-      height: auto;
-      flex-direction: row;
-      align-items: center;
-      gap: .375rem;
-      padding: .625rem 1rem;
-    }
-    .brand .wm {
-      display: none;
-    }
-    nav {
-      flex: 1;
-    }
-    nav ul {
-      margin: 0 0 0 .875rem;
-      display: flex;
-      gap: clamp(.625rem, 3.4vw, 1.125rem);
-    }
-    nav a {
-      padding: .375rem 0;
-      font-size: .90625rem;
-      white-space: nowrap;
-    }
-    nav a::before {
-      display: none;
-    }
-    nav a[aria-current="page"] {
-      box-shadow: inset 0 -.125rem 0 var(--accent);
-    }
-    .tools {
-      margin: 0;
-    }
-  }
-</style>
+<script is:inline>
+  ;(function () {
+    document.querySelectorAll("[data-lang-switch]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        try {
+          var target = el.getAttribute("data-lang-switch")
+          if (target === "fr" || target === "en") localStorage.setItem("shai_lang_pref", target)
+        } catch (e) {}
+      })
+    })
+  })()
+</script>
