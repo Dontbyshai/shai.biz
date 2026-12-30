@@ -2972,3 +2972,9 @@ a.tile:hover .go {
   .bx-head .status-text { grid-column: 1 / -1; margin-left: 0; justify-self: start; }
   .bx-id .eyebrow { font-size: 10px; }
 }
+
+/* Plan : élément verrouillé au clic droit */
+.o-node.is-locked {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
