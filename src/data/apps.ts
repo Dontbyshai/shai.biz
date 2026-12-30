@@ -70,7 +70,7 @@ export const apps: AppItem[] = [
     featured: true,
   },
   {
-    name: "Bitixe",
+    name: "Soul Tracker",
     icon: "/images/bitixe-icon.webp",
     slug: "bitixe",
     href: "https://bitixe.com",

@@ -29,12 +29,12 @@ export const sasu = {
   facts: {
     fr: [
       "Société mère française fondée et présidée par Shaï Chomette-Dugat",
-      "Exploite le nom commercial Shai Company et détient les sociétés filles Kesag et Bitixe OÜ",
+      "Exploite le nom commercial Shai Company et détient la société fille Kesag SAS",
       "Base juridique centrale des activités logicielles et applicatives",
     ],
     en: [
       "French parent company founded and chaired by Shaï Chomette-Dugat",
-      "Operates the Shai Company trade name and owns subsidiaries Kesag and Bitixe OÜ",
+      "Operates the Shai Company trade name and owns the subsidiary Kesag SAS",
       "Central legal entity for software and app operations",
     ],
   },
@@ -53,12 +53,12 @@ export const branches: Branch[] = [
     facts: {
       fr: [
         "Nom commercial exploité par SHAI COMPANY FRANCE SAS",
-        "Porte NotiaNote (NotiaNote App + NotiaNote IA) et Left to Live",
+        "Porte NotiaNote (NotiaNote App + NotiaNote IA), Left to Live et Soul Tracker",
         "Site vitrine sur shaicompany.com",
       ],
       en: [
         "Trade name operated by SHAI COMPANY FRANCE SAS",
-        "Carries NotiaNote (NotiaNote App + NotiaNote IA) and Left to Live",
+        "Carries NotiaNote (NotiaNote App + NotiaNote IA), Left to Live and Soul Tracker",
         "Showcase website at shaicompany.com",
       ],
     },
@@ -114,11 +114,23 @@ export const branches: Branch[] = [
         },
         status: "live",
       },
+      {
+        id: "bitixe",
+        name: "Soul Tracker",
+        icon: "/images/bitixe-icon.webp",
+        slug: "bitixe",
+        href: "https://bitixe.com",
+        note: {
+          fr: "Plateforme de trading crypto rapide : marchés, graphiques et ordres au même endroit, sur bitixe.com.",
+          en: "Fast crypto trading platform: markets, charts and orders in one place, at bitixe.com.",
+        },
+        status: "soon",
+      },
     ],
   },
   {
     id: "ndf",
-    name: "Kesag",
+    name: "Kesag SAS",
     kind: {
       fr: "Société fille de SHAI COMPANY FRANCE SAS",
       en: "Subsidiary of SHAI COMPANY FRANCE SAS",
@@ -213,40 +225,6 @@ export const branches: Branch[] = [
         note: {
           fr: "Un fait court et sourcé par jour, pensé pour être lu en trente secondes.",
           en: "One short, sourced fact a day, built to read in thirty seconds.",
-        },
-        status: "live",
-      },
-    ],
-  },
-  {
-    id: "bitixe-ou",
-    name: "Bitixe OÜ",
-    kind: {
-      fr: "Société fille de SHAI COMPANY FRANCE SAS · en création",
-      en: "Subsidiary of SHAI COMPANY FRANCE SAS · being formed",
-    },
-    status: "soon",
-    facts: {
-      fr: [
-        "Société fille de SHAI COMPANY FRANCE SAS, en cours de création en Estonie (OÜ)",
-        "Dédiée à l’exploitation de Bitixe sur bitixe.com",
-      ],
-      en: [
-        "Subsidiary of SHAI COMPANY FRANCE SAS, being incorporated in Estonia (OÜ)",
-        "Dedicated to operating Bitixe at bitixe.com",
-      ],
-    },
-    links: [{ label: "bitixe.com", href: "https://bitixe.com", external: true }],
-    projects: [
-      {
-        id: "bitixe",
-        name: "Bitixe",
-        icon: "/images/bitixe-icon.webp",
-        slug: "bitixe",
-        href: "https://bitixe.com",
-        note: {
-          fr: "Plateforme de trading crypto rapide : marchés, graphiques et ordres au même endroit, sur bitixe.com.",
-          en: "Fast crypto trading platform: markets, charts and orders in one place, at bitixe.com.",
         },
         status: "live",
       },
