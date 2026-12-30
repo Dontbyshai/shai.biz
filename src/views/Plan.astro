@@ -385,47 +385,18 @@ for (const p of openSourceProjects) addProjectInfo(p, "Open source")
       }
     }
 
-    // Mode verrouillage : clic droit sur un élément = on le fige, le survol ne change plus rien.
-    // Clic droit ailleurs = on déverrouille.
-    let locked = false
-    const setLock = (id: string | null) => {
-      locked = id !== null
-      org.classList.toggle("is-locked", locked)
-      nodes.forEach((n, k) => n.classList.toggle("is-locked", k === id))
-      if (id !== null) {
-        selected = id
-        paint(id)
-      }
-    }
-
     nodes.forEach((el, id) => {
       el.addEventListener("click", () => {
         selected = id
         paint(id)
-        if (locked) setLock(id)
-      })
-      el.addEventListener("contextmenu", (e) => {
-        e.preventDefault()
-        e.stopPropagation()
-        setLock(id)
       })
       el.addEventListener("mouseenter", () => {
-        if (locked) return
         if (!window.matchMedia("(hover: hover)").matches) return
         paint(id)
       })
-      el.addEventListener("focus", () => {
-        if (locked) return
-        paint(id)
-      })
+      el.addEventListener("focus", () => paint(id))
     })
     org.addEventListener("mouseleave", () => paint(selected))
-    document.addEventListener("contextmenu", (e) => {
-      if (!locked) return
-      e.preventDefault()
-      setLock(null)
-      paint(selected)
-    })
 
     const run = () => {
       layout()
