@@ -37,7 +37,7 @@ const allProjects = [
     icon: p.icon,
     meta: fr ? "Projet personnel" : "Personal project",
     summary: p.note[locale],
-    status: "live" as const,
+    status: (p.id === "kubeplaza" ? "gh" : "live") as "live" | "gh",
     slug: p.slug,
     href: p.href,
     tags: [fr ? "Perso" : "Personal"],
