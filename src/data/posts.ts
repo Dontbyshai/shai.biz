@@ -710,8 +710,8 @@ export const posts: Post[] = [
     date: "2026-09-23",
     title: { fr: "Fuel Tracker", en: "Fuel Tracker" },
     description: {
-      fr: "Une appli pour trouver le carburant ou la recharge au meilleur prix. Sur l'App Store depuis le 19 novembre 2026. Gratuite, avec des publicités.",
-      en: "An app to find fuel or charging at the best price. On the App Store since 19 November 2026. Free, with ads.",
+      fr: "Une appli pour trouver le carburant ou la recharge au meilleur prix. Sur l'App Store depuis le 19 novembre 2026. Gratuite.",
+      en: "An app to find fuel or charging at the best price. On the App Store since 19 November 2026. Free.",
     },
     links: [
       {
@@ -737,15 +737,15 @@ export const posts: Post[] = [
         "Fuel Tracker — Prix Carburant, c'est une appli iPhone, iPad et web pour trouver le carburant ou la recharge électrique au meilleur prix. Elle affiche sur une carte les stations autour de soi, en vert quand c'est moins cher et en rouge quand c'est plus cher.",
         "On peut chercher une ville ou une station, voir les bornes électriques, ouvrir la fiche d'une station et lancer l'itinéraire, garder des favoris sans compte (et un widget sur l'écran d'accueil), et calculer un plein. Depuis la v1.2, on peut aussi planifier un trajet. Elle couvre plusieurs pays européens, existe en cinq langues, et a un mode sombre.",
         "## Le chemin",
-        "- 23 septembre 2026 : premier commit, avec create-expo.\n- 5 octobre : publicités AdMob et connexion Google native.\n- 2 novembre : plus de pays, préparation de la sortie Play Store.\n- 13 novembre : corrections demandées par la review d'Apple (règles 4.3 et 4.2.6) : suppression de compte dans les réglages, localisation seulement pendant l'utilisation, publicités qui respectent le suivi (ATT), manifeste de confidentialité. Et des règles de sécurité Firestore.\n- 15 novembre : tag v1.0.0-release.\n- 19 novembre : sortie sur l'App Store, sur iPhone et iPad.\n- 28 novembre : v1.2, avec le planificateur de trajet. L'appli web est sur app.fueltracker.fr.",
-        "C'est du TypeScript, avec Expo, Firebase et AdMob. L'appli est gratuite, avec des publicités. Elle est sur l'App Store depuis le 19 novembre 2026, et sur le web. Google Play n'est pas encore public. CarPlay est prêt, en attente d'Apple. J'ai raconté la sortie dans l'article du [[fuel-tracker-app-store|19 novembre]].",
+        "- 23 septembre 2026 : premier commit, avec create-expo.\n- 5 octobre : connexion Google native.\n- 2 novembre : plus de pays, préparation de la sortie Play Store.\n- 13 novembre : corrections demandées par la review d'Apple (règles 4.3 et 4.2.6) : suppression de compte dans les réglages, localisation seulement pendant l'utilisation, manifeste de confidentialité. Et des règles de sécurité Firestore.\n- 15 novembre : tag v1.0.0-release.\n- 19 novembre : sortie sur l'App Store, sur iPhone et iPad.\n- 28 novembre : v1.2, avec le planificateur de trajet. L'appli web est sur app.fueltracker.fr.",
+        "C'est du TypeScript, avec Expo et Firebase. L'appli est gratuite. Elle est sur l'App Store depuis le 19 novembre 2026, et sur le web. Google Play n'est pas encore public. CarPlay est prêt, en attente d'Apple. J'ai raconté la sortie dans l'article du [[fuel-tracker-app-store|19 novembre]].",
       ],
       en: [
         "Fuel Tracker — Prix Carburant is an iPhone, iPad and web app to find fuel or electric charging at the best price. It maps the stations around you, in green when it's cheaper and in red when it's more expensive.",
         "You can search for a city or a station, see charging points, open a station's page and start directions, keep favourites without an account (and a home-screen widget), and work out the cost of a fill-up. Since v1.2 you can also plan a trip. It covers several European countries, comes in five languages, and has a dark mode.",
         "## The road so far",
-        "- 23 September 2026: first commit, with create-expo.\n- 5 October: AdMob ads and native Google sign-in.\n- 2 November: more countries, getting ready for the Play Store.\n- 13 November: fixes asked for by Apple's review (guidelines 4.3 and 4.2.6): account deletion in settings, location only while in use, ads that respect tracking (ATT), a privacy manifest. Plus Firestore security rules.\n- 15 November: tag v1.0.0-release.\n- 19 November: it ships on the App Store, for iPhone and iPad.\n- 28 November: v1.2, with the trip planner. The web app is at app.fueltracker.fr.",
-        "It's TypeScript, with Expo, Firebase and AdMob. The app is free, with ads. It's been on the App Store since 19 November 2026, and on the web. It isn't public on Google Play yet. CarPlay is ready, waiting on Apple. I wrote about the launch in the [[fuel-tracker-app-store|19 November]] post.",
+        "- 23 September 2026: first commit, with create-expo.\n- 5 October: native Google sign-in.\n- 2 November: more countries, getting ready for the Play Store.\n- 13 November: fixes asked for by Apple's review (guidelines 4.3 and 4.2.6): account deletion in settings, location only while in use, a privacy manifest. Plus Firestore security rules.\n- 15 November: tag v1.0.0-release.\n- 19 November: it ships on the App Store, for iPhone and iPad.\n- 28 November: v1.2, with the trip planner. The web app is at app.fueltracker.fr.",
+        "It's TypeScript, with Expo and Firebase. The app is free. It's been on the App Store since 19 November 2026, and on the web. It isn't public on Google Play yet. CarPlay is ready, waiting on Apple. I wrote about the launch in the [[fuel-tracker-app-store|19 November]] post.",
       ],
     },
   },
@@ -977,8 +977,8 @@ export const posts: Post[] = [
     date: "2026-11-19",
     title: { fr: "Fuel Tracker sort sur l'App Store", en: "Fuel Tracker is out on the App Store" },
     description: {
-      fr: "Le 19 novembre 2026, Fuel Tracker - Prix Carburant est sur l'App Store. Gratuite, avec des publicités. Une v1.2 le 28 novembre.",
-      en: "On 19 November 2026, Fuel Tracker - Prix Carburant went live on the App Store. Free, with ads. Version 1.2 followed on 28 November.",
+      fr: "Le 19 novembre 2026, Fuel Tracker - Prix Carburant est sur l'App Store. Gratuite. Une v1.2 le 28 novembre.",
+      en: "On 19 November 2026, Fuel Tracker - Prix Carburant went live on the App Store. Free. Version 1.2 followed on 28 November.",
     },
     links: [
       {
@@ -997,12 +997,12 @@ export const posts: Post[] = [
     image: fuelIcon,
     paragraphs: {
       fr: [
-        "Le 19 novembre 2026, [Fuel Tracker - Prix Carburant](https://apps.apple.com/fr/app/fuel-tracker-prix-carburant/id6818145924) sort sur l'App Store. L'appli est gratuite, avec des publicités. Elle marche sur iPhone et iPad.",
+        "Le 19 novembre 2026, [Fuel Tracker - Prix Carburant](https://apps.apple.com/fr/app/fuel-tracker-prix-carburant/id6818145924) sort sur l'App Store. L'appli est gratuite. Elle marche sur iPhone et iPad.",
         "Elle affiche sur une carte les stations autour de soi, en vert quand c'est moins cher et en rouge quand c'est plus cher. On peut chercher une ville ou une station, voir les bornes électriques, lancer un itinéraire, garder des favoris sans compte, avec un widget, et calculer un plein. Cinq langues, mode sombre, plusieurs pays européens.",
         "Le 28 novembre, la v1.2 ajoute un planificateur de trajet. CarPlay est prêt, en attente d'Apple. Google Play n'est pas encore public. Le site est [fueltracker.fr](https://fueltracker.fr), et l'appli web est sur [app.fueltracker.fr](https://app.fueltracker.fr).",
       ],
       en: [
-        "On 19 November 2026, [Fuel Tracker - Prix Carburant](https://apps.apple.com/fr/app/fuel-tracker-prix-carburant/id6818145924) went live on the App Store. The app is free, with ads. It runs on iPhone and iPad.",
+        "On 19 November 2026, [Fuel Tracker - Prix Carburant](https://apps.apple.com/fr/app/fuel-tracker-prix-carburant/id6818145924) went live on the App Store. The app is free. It runs on iPhone and iPad.",
         "It maps the stations around you, in green when it's cheaper and in red when it's more expensive. You can search for a city or a station, see charging points, start directions, keep favourites without an account, with a widget, and work out a fill-up. Five languages, dark mode, several European countries.",
         "On 28 November, v1.2 added a trip planner. CarPlay is ready, waiting on Apple. It isn't public on Google Play yet. The site is [fueltracker.fr](https://fueltracker.fr), and the web app is at [app.fueltracker.fr](https://app.fueltracker.fr).",
       ],
@@ -1052,12 +1052,12 @@ export const posts: Post[] = [
     paragraphs: {
       fr: [
         "Le 30 novembre 2026, j'ouvre les adresses mail en @shai.biz. Si tu en veux une, tu la demandes sur [shai.biz/mail](/mail/) : tu choisis le nom, tu dis en deux lignes pourquoi tu la veux, et je valide moi-même chaque demande.",
-        "Une fois l'adresse activée, tu lis et tu envoies tes mails ici sur shai.biz, ou dans l'app mail de ton téléphone. Il n'y a pas de publicité.",
+        "Une fois l'adresse activée, tu lis et tu envoies tes mails ici sur shai.biz, ou dans l'app mail de ton téléphone.",
         "Pour m'écrire, mon adresse de contact reste [hello@shai.biz](mailto:hello@shai.biz).",
       ],
       en: [
         "On 30 November 2026 I opened @shai.biz email addresses. If you want one, you request it at [shai.biz/mail](/mail/): you pick the name, you write in two lines why you want it, and I review every request myself.",
-        "Once the address is activated, you read and send mail here on shai.biz, or in the mail app on your phone. There are no ads.",
+        "Once the address is activated, you read and send mail here on shai.biz, or in the mail app on your phone.",
         "To write to me, my contact address remains [hello@shai.biz](mailto:hello@shai.biz).",
       ],
     },
