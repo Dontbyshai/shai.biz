@@ -140,7 +140,7 @@ export const branches: Branch[] = [
         id: "notianote-education",
         name: "NotiaNote Éducation",
         icon: "/images/notianote-icon.webp",
-        href: "https://notianote.fr",
+        href: "https://education.notianote.fr",
         note: {
           fr: "Déclinaison établissement et équipes pédagogiques.",
           en: "School and teaching-staff edition.",

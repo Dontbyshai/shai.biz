@@ -123,7 +123,7 @@ export const apps: AppItem[] = [
   {
     name: "NotiaNote Éducation",
     icon: "/images/notianote-icon.webp",
-    href: "https://notianote.fr/edu/",
+    href: "https://education.notianote.fr",
     entity: { fr: "Kesag", en: "Kesag" },
     category: "ndf",
     status: "live",
@@ -133,7 +133,7 @@ export const apps: AppItem[] = [
       fr: "L'édition de NotiaNote faite pour les établissements et les équipes pédagogiques.",
       en: "The NotiaNote edition built for schools and teaching teams.",
     },
-    note: { fr: "notianote.fr/edu", en: "notianote.fr/edu" },
+    note: { fr: "education.notianote.fr", en: "education.notianote.fr" },
   },
   {
     name: "Love Map",
