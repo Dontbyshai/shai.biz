@@ -817,8 +817,8 @@ export const posts: Post[] = [
     date: "2026-10-29",
     title: { fr: "Bitixe, ma plateforme de trading", en: "Bitixe, my trading platform" },
     description: {
-      fr: "Commencée le 28 octobre 2026. Au 24 décembre, bitixe.com affiche encore coming soon.",
-      en: "Started on 28 October 2026. As of 24 December, bitixe.com still says coming soon.",
+      fr: "Commencée le 28 octobre 2026. Sa sortie n'a pas encore été programmée.",
+      en: "Started on 28 October 2026. Its release hasn't been scheduled yet.",
     },
     links: [
       {
@@ -833,14 +833,14 @@ export const posts: Post[] = [
         "Le serveur est en Python (Flask, SQLite, waitress, derrière Nginx), et l'interface en JavaScript, HTML et CSS. Le compte se crée avec Google, Apple ou un e-mail, et c'est un portefeuille non custodial : les fonds restent à l'utilisateur.",
         "## Deux semaines de versions",
         "- 29 octobre, v0.9.0-beta : nouvel accueil et première bêta. Le soir même, v0.10 et v0.11 : connexion des portefeuilles (EIP-6963, WalletConnect), copy trading avec page détail, parrainage, classement, prix de liquidation estimé.\n- 30 octobre, de la v0.11.5 à la v0.12.28 : graphiques avec les positions, portefeuille complet, compte Bitixe avec portefeuille intégré, achat par carte ou virement, échanges entre réseaux, et les actions, matières premières et obligations en plus des cryptos.\n- 2 et 3 novembre : nouvelle page d'accueil, l'appli passe sur app.bitixe.com, et des tests de frais de réseau offerts sur le réseau de test.\n- 11 novembre, v0.13 : TP/SL simplifiés, gain estimé, partage d'un trade avec une carte de résultat, appli installable sur le téléphone.",
-        "Le 8 décembre 2026 était la date affichée pour l'ouverture. Au 24 décembre, [bitixe.com](https://bitixe.com) montre encore « Coming soon » : le site public n'est pas ouvert. Bitixe OÜ, la société estonienne qui doit porter Bitixe, est toujours en cours de création. Il est né juste après [[kairo|Kairo]], mais le moteur Kairo n'est pas dedans.",
+        "Le 8 décembre 2026 était la date affichée pour l'ouverture. Au 24 décembre, la sortie de [Bitixe](https://bitixe.com) n'a pas encore été programmée. Bitixe OÜ, la société estonienne qui doit porter Bitixe, est toujours en cours de création. Il est né juste après [[kairo|Kairo]], mais le moteur Kairo n'est pas dedans.",
       ],
       en: [
         "On the morning of 28 October 2026 I started a new project, first called Essaim. A little over an hour later I renamed it Bitixe. The idea: make crypto trading simple, in French.",
         "The server is Python (Flask, SQLite, waitress, behind Nginx), and the interface is JavaScript, HTML and CSS. You sign up with Google, Apple or an email, and it's a non-custodial wallet: the funds stay with the user.",
         "## Two weeks of versions",
         "- 29 October, v0.9.0-beta: a new home page and the first beta. That same evening, v0.10 and v0.11: wallet connection (EIP-6963, WalletConnect), copy trading with a detail page, referrals, a leaderboard, estimated liquidation price.\n- 30 October, v0.11.5 to v0.12.28: charts showing positions, a full portfolio, a Bitixe account with a built-in wallet, buying by card or bank transfer, cross-chain swaps, and stocks, commodities and bonds on top of crypto.\n- 2 and 3 November: a new home page, the app moves to app.bitixe.com, and tests of sponsored network fees on the testnet.\n- 11 November, v0.13: simpler TP/SL, estimated profit, sharing a trade as a result card, an app you can install on your phone.",
-        "8 December 2026 was the date shown for the opening. As of 24 December, [bitixe.com](https://bitixe.com) still says “Coming soon”: the public site is not open. Bitixe OÜ, the Estonian company meant to run Bitixe, is still being incorporated. It was born right after [[kairo|Kairo]], but the Kairo engine isn't in it.",
+        "8 December 2026 was the date shown for the opening. As of 24 December, the release of [Bitixe](https://bitixe.com) hasn't been scheduled yet. Bitixe OÜ, the Estonian company meant to run Bitixe, is still being incorporated. It was born right after [[kairo|Kairo]], but the Kairo engine isn't in it.",
       ],
     },
   },
@@ -1105,14 +1105,14 @@ export const posts: Post[] = [
       fr: [
         "Je fais le point au 24 décembre 2026, sans gonfler.",
         "NotiaNote est présenté sur [notianote.fr](https://notianote.fr) pour iPhone, Android et le web. Notia tourne sur [ia.notianote.fr](https://ia.notianote.fr). Left to Live est toujours sur l’App Store. Fuel Tracker aussi, avec le site [fueltracker.fr](https://fueltracker.fr). ProbaGoal est sur [probagoal.com](https://probagoal.com).",
-        "Bitixe n’est pas ouvert au public : [bitixe.com](https://bitixe.com) affiche encore coming soon, alors que le 8 décembre est passé. Bitixe OÜ est en cours de création. Love Map, 1 jour 1 fait et AutoTracker sont encore en construction. NotiaNote Éducation est en préparation.",
+        "La sortie de [Bitixe](https://bitixe.com) n’a pas encore été programmée. Bitixe OÜ est en cours de création. Love Map, 1 jour 1 fait et AutoTracker sont encore en construction. NotiaNote Éducation est en préparation.",
         "Shai Company reste un nom commercial. SHAI COMPANY FRANCE SASU porte NotiaNote App, NotiaNote IA et Left to Live. Le détail est sur le [Plan](/plan/). shaicompany.com est disponible et accessible. Snowbound est toujours ouvert pour les fêtes.",
         "Côté perso, KubePlaza est sorti le 22 décembre, et ce site change de peau pour coller au nouveau style. Les chiffres GitHub de @Dontbyshai se lisent maintenant à l’ouverture de la page, plus seulement au dernier déploiement.",
       ],
       en: [
         "A plain status note on 24 December 2026.",
         "NotiaNote is listed on [notianote.fr](https://notianote.fr) for iPhone, Android and the web. Notia runs at [ia.notianote.fr](https://ia.notianote.fr). Left to Live is still on the App Store. So is Fuel Tracker, with [fueltracker.fr](https://fueltracker.fr). ProbaGoal is at [probagoal.com](https://probagoal.com).",
-        "Bitixe is not open to the public: [bitixe.com](https://bitixe.com) still says coming soon, even though 8 December has passed. Bitixe OÜ is being incorporated. Love Map, 1 jour 1 fait and AutoTracker are still in development. NotiaNote Éducation is in preparation.",
+        "The release of [Bitixe](https://bitixe.com) hasn’t been scheduled yet. Bitixe OÜ is being incorporated. Love Map, 1 jour 1 fait and AutoTracker are still in development. NotiaNote Éducation is in preparation.",
         "Shai Company remains a trade name. SHAI COMPANY FRANCE SASU runs NotiaNote App, NotiaNote IA and Left to Live. The breakdown is on the [Map](/plan/). shaicompany.com is available and open to everyone. Snowbound is still open for the holidays.",
         "On the personal side, KubePlaza shipped on 22 December, and this site is changing skin to match the new style. GitHub figures for @Dontbyshai now load when the page opens, not only at the last deploy.",
       ],
