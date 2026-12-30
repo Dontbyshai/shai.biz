@@ -244,28 +244,26 @@ const statusLabels =
         <img src="/images/fuel-tracker-icon.webp" alt="" width="36" height="36" loading="lazy" />
         <div class="bx-id">
           <p class="bx-name">Fuel Tracker</p>
-          <p class="mono eyebrow">iOS · fueltracker.fr</p>
+          <p class="mono eyebrow">App Store · fueltracker.fr</p>
         </div>
         <span class="status-text status-text--live">{locale === "fr" ? "En ligne" : "Live"}</span>
       </div>
-      <div class="bx-chart" aria-hidden="true">
-        <svg viewBox="0 0 160 44" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="bx-area" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stop-color="var(--accent)" stop-opacity="0.35" />
-              <stop offset="1" stop-color="var(--accent)" stop-opacity="0" />
-            </linearGradient>
-          </defs>
-          <g class="bx-grid"><line x1="0" x2="160" y1="11" y2="11"/><line x1="0" x2="160" y1="22" y2="22"/><line x1="0" x2="160" y1="33" y2="33"/></g>
-          <path class="bx-area" d="M0 34 L12 30 L24 32 L36 26 L48 28 L60 22 L72 24 L84 18 L96 20 L108 14 L120 16 L132 10 L144 12 L156 7 L160 8 L160 44 L0 44 Z" fill="url(#bx-area)" />
-          <path class="bx-line" d="M0 34 L12 30 L24 32 L36 26 L48 28 L60 22 L72 24 L84 18 L96 20 L108 14 L120 16 L132 10 L144 12 L156 7 L160 8" />
-        </svg>
-        <span class="mono bx-chart-note">{locale === "fr" ? "Aperçu d'interface" : "Interface preview"}</span>
+      <p class="ft-pitch">{locale === "fr" ? "Le prix des carburants autour de toi et le suivi de tes pleins, dans une seule app." : "Fuel prices around you and your fill-up history, in one app."}</p>
+      <div class="ft-stats">
+        <div><strong>5,0 ★</strong><span>App Store</span></div>
+        <div><strong>10</strong><span>{locale === "fr" ? "pays" : "countries"}</span></div>
+        <div><strong>v1.3</strong><span>{locale === "fr" ? "depuis la v1.0" : "since v1.0"}</span></div>
       </div>
+      <ul class="ft-feats">
+        <li>{locale === "fr" ? "Calculateur de plein" : "Fill-up calculator"}</li>
+        <li>{locale === "fr" ? "Scanner de prix" : "Price scanner"}</li>
+        <li>{locale === "fr" ? "Suivi des pleins" : "Fill-up tracking"}</li>
+        <li>{locale === "fr" ? "Mode hors ligne" : "Offline mode"}</li>
+        <li>{locale === "fr" ? "Bornes électriques" : "EV chargers"}</li>
+        <li>{locale === "fr" ? "Onglet Trajet" : "Trip tab"}</li>
+      </ul>
       <div class="bx-tags">
-        <span>{locale === "fr" ? "Prix des carburants" : "Fuel prices"}</span>
-        <span>{locale === "fr" ? "Stations proches" : "Nearby stations"}</span>
-        <span>{locale === "fr" ? "10 pays" : "10 countries"}</span>
+        <span>Gazole</span><span>SP95-E10</span><span>SP98</span><span>E85</span><span>GPLc</span>
       </div>
       <span class="go">↗</span>
     </a>

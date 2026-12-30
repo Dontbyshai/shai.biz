@@ -2972,3 +2972,13 @@ a.tile:hover .go {
   .bx-head .status-text { grid-column: 1 / -1; margin-left: 0; justify-self: start; }
   .bx-id .eyebrow { font-size: 10px; }
 }
+
+/* Fuel Tracker tile */
+.ft-pitch { font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.ft-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.ft-stats div { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px; background: var(--tile-2); }
+.ft-stats strong { font-size: 17px; font-weight: 650; letter-spacing: -0.01em; color: var(--ink); }
+.ft-stats span { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.ft-feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+.ft-feats li { position: relative; padding-left: 12px; font-size: 12.5px; color: var(--ink-2); }
+.ft-feats li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 5px; height: 5px; border-radius: 2px; background: var(--accent); }
