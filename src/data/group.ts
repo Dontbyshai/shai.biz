@@ -24,17 +24,17 @@ export interface Branch {
 
 export const sasu = {
   id: "sasu",
-  name: "SHAI COMPANY FRANCE SASU",
+  name: "SHAI COMPANY FRANCE SAS",
   kind: { fr: "Société mère · France", en: "Parent company · France" } as Localized,
   facts: {
     fr: [
       "Société mère française fondée et présidée par Shaï Chomette-Dugat",
-      "Exploite le nom commercial Shai Company et détient les sociétés filles NDF et Bitixe OÜ",
+      "Exploite le nom commercial Shai Company et détient les sociétés filles Kesag et Bitixe OÜ",
       "Base juridique centrale des activités logicielles et applicatives",
     ],
     en: [
       "French parent company founded and chaired by Shaï Chomette-Dugat",
-      "Operates the Shai Company trade name and owns subsidiaries NDF and Bitixe OÜ",
+      "Operates the Shai Company trade name and owns subsidiaries Kesag and Bitixe OÜ",
       "Central legal entity for software and app operations",
     ],
   },
@@ -46,18 +46,18 @@ export const branches: Branch[] = [
     id: "shai-company",
     name: "Shai Company",
     kind: {
-      fr: "Nom commercial de SHAI COMPANY FRANCE SASU",
-      en: "Trade name of SHAI COMPANY FRANCE SASU",
+      fr: "Nom commercial de SHAI COMPANY FRANCE SAS",
+      en: "Trade name of SHAI COMPANY FRANCE SAS",
     },
     status: "live",
     facts: {
       fr: [
-        "Nom commercial exploité par SHAI COMPANY FRANCE SASU",
+        "Nom commercial exploité par SHAI COMPANY FRANCE SAS",
         "Porte NotiaNote (NotiaNote App + NotiaNote IA) et Left to Live",
         "Site vitrine sur shaicompany.com",
       ],
       en: [
-        "Trade name operated by SHAI COMPANY FRANCE SASU",
+        "Trade name operated by SHAI COMPANY FRANCE SAS",
         "Carries NotiaNote (NotiaNote App + NotiaNote IA) and Left to Live",
         "Showcase website at shaicompany.com",
       ],
@@ -118,22 +118,23 @@ export const branches: Branch[] = [
   },
   {
     id: "ndf",
-    name: "NDF",
+    name: "Kesag",
     kind: {
-      fr: "Société fille de SHAI COMPANY FRANCE SASU",
-      en: "Subsidiary of SHAI COMPANY FRANCE SASU",
+      fr: "Société fille de SHAI COMPANY FRANCE SAS",
+      en: "Subsidiary of SHAI COMPANY FRANCE SAS",
     },
     status: "live",
     facts: {
       fr: [
-        "Société fille de SHAI COMPANY FRANCE SASU",
+        "Société fille de SHAI COMPANY FRANCE SAS",
         "Regroupe NotiaNote Éducation, Tracker (Fuel Tracker + AutoTracker), ProbaGoal, Love Map et 1 jour 1 fait",
       ],
       en: [
-        "Subsidiary of SHAI COMPANY FRANCE SASU",
+        "Subsidiary of SHAI COMPANY FRANCE SAS",
         "Holds NotiaNote Éducation, Tracker (Fuel Tracker + AutoTracker), ProbaGoal, Love Map and 1 jour 1 fait",
       ],
     },
+    links: [{ label: "kesag.com", href: "https://kesag.com", external: true }],
     projects: [
       {
         id: "notianote-education",
@@ -221,17 +222,17 @@ export const branches: Branch[] = [
     id: "bitixe-ou",
     name: "Bitixe OÜ",
     kind: {
-      fr: "Société fille de SHAI COMPANY FRANCE SASU · en création",
-      en: "Subsidiary of SHAI COMPANY FRANCE SASU · being formed",
+      fr: "Société fille de SHAI COMPANY FRANCE SAS · en création",
+      en: "Subsidiary of SHAI COMPANY FRANCE SAS · being formed",
     },
     status: "soon",
     facts: {
       fr: [
-        "Société fille de SHAI COMPANY FRANCE SASU, en cours de création en Estonie (OÜ)",
+        "Société fille de SHAI COMPANY FRANCE SAS, en cours de création en Estonie (OÜ)",
         "Dédiée à l’exploitation de Bitixe sur bitixe.com",
       ],
       en: [
-        "Subsidiary of SHAI COMPANY FRANCE SASU, being incorporated in Estonia (OÜ)",
+        "Subsidiary of SHAI COMPANY FRANCE SAS, being incorporated in Estonia (OÜ)",
         "Dedicated to operating Bitixe at bitixe.com",
       ],
     },

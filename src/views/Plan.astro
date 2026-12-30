@@ -19,12 +19,12 @@ const me = {
   facts: fr
     ? [
         "18 ans, lycéen en terminale (spécialité NSI) et développeur indépendant en Auvergne (Puy-de-Dôme, 63)",
-        "Fondateur et président de SHAI COMPANY FRANCE SASU",
+        "Fondateur et président de SHAI COMPANY FRANCE SAS",
         "Arbitre officiel de football FFF (District 63 et Ligue Auvergne-Rhône-Alpes)",
       ]
     : [
         "18, high-school senior (computer science track) and independent developer in Auvergne, France (Puy-de-Dôme, 63)",
-        "Founder and president of SHAI COMPANY FRANCE SASU",
+        "Founder and president of SHAI COMPANY FRANCE SAS",
         "Official FFF football referee (District 63 and Auvergne-Rhône-Alpes League)",
       ],
 }
@@ -56,8 +56,8 @@ const info: Record<string, Info> = {
     kind: fr ? "Hors société" : "Personal",
     trail: me.full,
     facts: fr
-      ? ["Projets personnels indépendants menés en dehors de SHAI COMPANY FRANCE SASU", personalProjects.map((p) => p.name).join(" · ")]
-      : ["Independent personal projects outside SHAI COMPANY FRANCE SASU", personalProjects.map((p) => p.name).join(" · ")],
+      ? ["Projets personnels indépendants menés en dehors de SHAI COMPANY FRANCE SAS", personalProjects.map((p) => p.name).join(" · ")]
+      : ["Independent personal projects outside SHAI COMPANY FRANCE SAS", personalProjects.map((p) => p.name).join(" · ")],
     links: [],
   },
   oss: {
@@ -111,8 +111,8 @@ for (const p of openSourceProjects) addProjectInfo(p, "Open source")
       <p class="lede">
         {
           fr
-            ? "Architecture de mes sociétés (SHAI COMPANY FRANCE SASU, filiales NDF & Bitixe OÜ), projets personnels et open source."
-            : "Structure of my companies (SHAI COMPANY FRANCE SASU, subsidiaries NDF & Bitixe OÜ), personal and open-source projects."
+            ? "Architecture de mes sociétés (SHAI COMPANY FRANCE SAS, filiales Kesag & Bitixe OÜ), projets personnels et open source."
+            : "Structure of my companies (SHAI COMPANY FRANCE SAS, subsidiaries Kesag & Bitixe OÜ), personal and open-source projects."
         }
       </p>
       <p class="eyebrow">{fr ? "Survolez ou sélectionnez un élément pour voir son rattachement." : "Hover or select any item to inspect its attachment."}</p>
@@ -131,7 +131,7 @@ for (const p of openSourceProjects) addProjectInfo(p, "Open source")
           </div>
 
           <div class="o-kids">
-            <!-- 1. SHAI COMPANY FRANCE SASU -->
+            <!-- 1. SHAI COMPANY FRANCE SAS -->
             <div class="o-item o-d1">
               <div class="o-slot">
                 <button class="o-node o-mid" type="button" data-node="sasu" data-parent="me">
