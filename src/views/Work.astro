@@ -16,7 +16,7 @@ const fr = locale === "fr"
 
 const statusText = (s: "live" | "soon" | "wip" | "gh") => {
   if (s === "live") return fr ? "En ligne" : "Live"
-  if (s === "soon") return fr ? "Sortie pas encore programmée" : "Release not scheduled yet"
+  if (s === "soon") return fr ? "Bientôt" : "Soon"
   if (s === "gh") return "Open source"
   return fr ? "En construction" : "In progress"
 }
